@@ -1,0 +1,700 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="Brandstorm 2027｜我們的賽前功課"><meta property="og:description" content="要過幾關、萊雅要什麼、別人做過什麼"><meta property="og:image" content="https://b09901017.github.io/brandstorm-2027-team-notes/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><title>影片拆解</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap"><style>/* 五頁共用：顏色、字、導覽。規格在 ../../DESIGN.md */
+:root{
+  color-scheme:light;
+  --wall:#FBFCFC; --ink:#22313A; --soft:#5A6A73; --line:#C9D2D6; --teal:#1B666D; --wash:#EAF0F1;
+  --glass:#A9D3C8; --glass-deep:#5D9A8C; --glass-ink:#1D4A42; --no:#B3412E;
+  --c0:#EADDE3; --c1:#DCE5EC; --c2:#D6E5E0; --c3:#F0E4D3; --c4:#E2DFEE; --c5:#F1DEDA; --c6:#E3E8D6; --c7:#DDE8EC;
+  --out:cubic-bezier(.16,1,.3,1); --move:cubic-bezier(.45,0,.1,1);
+  --pad:max(40px,calc((100vw - 1760px)/2)); --nav:60px;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--wall);-webkit-text-size-adjust:100%;scrollbar-color:var(--line) transparent}
+body{color:var(--ink);font:400 16px/1.55 "Hanken Grotesk","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;text-autospace:normal;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+::selection{background:#CFE3E3}
+ul,ol{list-style:none;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+svg{display:block}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.nav{position:sticky;top:0;z-index:5;height:var(--nav);display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wall);border-bottom:1px solid var(--line)}
+.nav a{min-height:44px;display:flex;align-items:center;padding:0 18px;color:var(--soft);text-decoration:none;white-space:nowrap;transition:color .15s}
+.nav a span{padding:6px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .28s var(--out)}
+.nav a[aria-current]{color:var(--ink);font-weight:500}
+.nav a[aria-current] span{background-size:100% 2px}
+h1{font-size:28px;font-weight:500;line-height:1.3}
+h2{font-weight:500;line-height:1.3;text-wrap:balance}
+
+.film{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px 0 18px;border-radius:6px;background:var(--ink);color:#fff;text-decoration:none;transition:transform .15s,background-color .15s}
+.film svg{width:16px;height:16px}
+.film:active{transform:scale(.97)}
+@media (hover:hover){.nav a:hover{color:var(--ink)}.film:hover{background:var(--teal)}}
+@media (max-width:719px){
+  :root{--pad:20px;--nav:52px}
+  .nav{justify-content:space-between;gap:0;padding:0 8px}
+  .nav a{padding:0 6px;font-size:14px}
+  .nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.nav a{flex:none}.nav a[aria-current]{scroll-margin-inline:80px}
+  h1{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* 出處 */
+.ev{display:flex;align-items:center;gap:5px;font-size:15px;margin:0}
+.ev i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--teal)}
+.ev i+i{margin-right:4px}
+.e2 i,.e1 i:first-child{background:var(--teal)}
+.e0{color:var(--soft)}.e0 i{border-style:dashed;border-color:var(--soft)}
+.srcs{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
+.srcs a{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 10px;border-radius:4px;background:color-mix(in oklab,var(--teal) 8%,#fff);color:var(--teal);font-size:14px;text-decoration:none;transition:background .15s}
+.srcs b{font-weight:500;color:var(--ink)}
+.srcs .weak a{background:none;outline:1.5px dashed var(--line);outline-offset:-1.5px}
+.srcs span{display:none;font-size:14px;line-height:1.5;color:var(--soft);margin:4px 0 6px}
+.srcs.all{display:block}.srcs.all span{display:block}
+.evm{min-height:36px;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+@media (hover:hover){.srcs a:hover{background:color-mix(in oklab,var(--teal) 18%,#fff)}.evm:hover{color:var(--ink)}}
+@media (max-width:719px){.srcs a{min-height:44px}.evm{min-height:44px}}
+
+/* 一段一個顏色：深淺也錯開，色盲看得出來（dataviz 驗過相鄰 ΔE ≥ 17） */
+:root{--p:#E98CA2;--i:#1F8075;--u:#C6EEE0;--t:#6FAEE3;--b:#EBBD68;--c:#E7D5F0;--n:#8A66AD;--o:#E6EBED;--q:#30414C;
+  --lab:214px;--rh:42px;--gap:11px}
+html,body{overflow-x:clip}
+main{padding:26px var(--pad) 72px}
+h1,h2{font-size:20px}
+.tri{width:14px;height:14px;flex:none}
+
+/* ── 時間牆 ── */
+.say1{font-size:28px;font-weight:500;line-height:1.3;padding:30px 0 22px;text-wrap:balance}
+@media (max-width:719px){.say1{font-size:21px;padding:20px 0 12px}}
+.grp{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);row-gap:var(--gap);align-items:center}
+#near+.grp,.grp+.grp{margin-top:26px}
+.grp>h1,.grp>h2{align-self:end;height:30px;display:flex;align-items:center;gap:8px}
+.axis{position:relative;height:30px;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.axis span{position:absolute;bottom:3px;transform:translateX(-50%);line-height:18px;transition:opacity .15s}
+.axis span:first-child{transform:none}
+.axis .three{color:var(--ink);font-weight:600}
+#wall{position:relative}
+.rule{position:absolute;width:1px;background:var(--line);pointer-events:none;top:30px;bottom:0}
+.rule.three{width:2px;background:var(--ink);z-index:2}
+.who{display:flex;align-items:center;gap:12px;min-height:44px;text-align:left;border-radius:6px;line-height:1.3;width:100%}
+.pic{position:relative;width:72px;height:var(--rh);border-radius:4px;overflow:hidden;background:var(--wash);flex:none;transition:transform .28s var(--out)}
+.pic svg,.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who b{display:flex;align-items:center;gap:7px;font-weight:500;white-space:nowrap}
+.who small{display:block;font-size:14px;color:var(--soft);white-space:nowrap}
+.flag{width:18px;height:12px;border-radius:2px;box-shadow:0 0 0 1px rgba(34,49,58,.14);flex:none;overflow:hidden}
+.lane{position:relative;height:var(--rh)}
+.sg{position:absolute;top:0;bottom:0;display:block;border-radius:3px;background:var(--k);color:var(--ink);text-decoration:none;font-size:14px;line-height:var(--rh);overflow:hidden;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -8px 12px -8px rgba(34,49,58,.2);transition:opacity .22s var(--out),transform .22s var(--out)}
+.sg.dk{color:#fff}
+.sg em{font-style:normal;display:block;padding:0 9px;opacity:0}
+.sg .flag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.sg:focus-visible{z-index:6;outline-offset:2px}
+.run{position:absolute;top:0;line-height:var(--rh);font-size:15px;text-align:center;pointer-events:none;white-space:nowrap;z-index:1;transition:opacity .15s}
+.run.dk{color:#fff}
+/* 摺起來的尾巴：一摺一題 */
+.sg.fold{border-radius:0;box-shadow:inset 7px 0 8px -5px rgba(255,255,255,.4),inset -5px 0 6px -4px rgba(0,0,0,.4)}
+.sg.fold:nth-child(even){transform:translateY(3px)}
+.est .sg:last-of-type{border-right:2px dashed var(--soft)}
+/* 走到那一秒：亮的抽出來，其他退後 */
+.scan .grp.s .sg,.scan .grp.s .run{opacity:.2}
+.scan .grp.s .run{opacity:0}
+.sg.on{opacity:1!important;z-index:4}
+.grp.s .sg.on,.lane.solo .sg.on{width:auto!important;min-width:var(--w);transform:translateY(-2px)}
+.sg.on em{opacity:1}
+.sg.on.fold{transform:translateY(-2px);border-radius:3px}
+.lane.solo .sg{opacity:.3}.lane.solo .run{opacity:0}
+
+#head{position:absolute;top:0;bottom:0;left:0;width:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .15s}
+.scan #head{opacity:1}
+#head::before{content:"";position:absolute;left:-1px;top:28px;bottom:0;width:2px;background:var(--ink)}
+#head b{position:absolute;top:2px;left:0;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:4px;padding:0 8px;line-height:26px;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+#go{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;position:relative;transition:background-color .15s,transform .15s}
+#go::after{content:"";position:absolute;inset:-7px}
+#go:active{transform:scale(.94)}
+#go .b{display:none}#go.on .a{display:none}#go.on .b{display:block}
+
+#tip{position:fixed;z-index:30;display:none;align-items:center;gap:10px;max-width:440px;background:var(--ink);color:#fff;border-radius:6px;padding:8px 14px;font-size:15px;line-height:1.45;pointer-events:none;text-decoration:none}
+#tip.on{display:flex}
+#tip i{font-style:normal;font-variant-numeric:tabular-nums;color:#BFD0D4}
+#tip b{display:none;font-weight:500}
+
+/* ── 評審會問 ── */
+#ask{margin-top:76px;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);column-gap:56px;align-items:end}
+#ask h2{margin-bottom:8px}
+#ask h2 small{display:block;font-size:15px;font-weight:400;color:var(--soft);margin-top:6px}
+.sw{display:flex;gap:6px;justify-self:end;align-self:start}
+.sw button{min-height:44px;padding:0 14px;color:var(--soft)}
+.sw span{padding:6px 0;background:linear-gradient(var(--teal),var(--teal)) 0 100%/0 2px no-repeat;transition:background-size .28s}
+.sw [aria-pressed=true]{color:var(--ink);font-weight:500}.sw [aria-pressed=true] span{background-size:100% 2px}
+.pile:disabled{opacity:.35;pointer-events:none}
+.shelf{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative}
+.pile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:324px;text-align:center}
+.stack{position:relative;z-index:2;width:72%;max-width:92px;margin-bottom:-15px;transition:transform .28s var(--out)}
+.stack i{display:block;height:5px;margin-top:0;border-radius:1px;background:linear-gradient(90deg,rgba(34,49,58,.1),rgba(255,255,255,.35) 22%,rgba(255,255,255,0) 60%,rgba(34,49,58,.14)),var(--k);border-bottom:1px solid rgba(34,49,58,.3);transform:translateX(var(--x))}
+.stack .lid{height:30px;border:0;border-radius:0;transform:translateX(var(--x));background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.1)),var(--k);clip-path:polygon(13% 0,87% 0,100% 100%,0 100%)}
+.stack :is(.lid,.lid+i){transition:translate .28s var(--out)}
+.glass{width:100%;position:relative;z-index:1}
+.glass u{display:block;height:26px;background:linear-gradient(rgba(255,255,255,.35),rgba(226,243,238,.85) 60%,rgba(196,226,218,.95))}
+.glass span{display:block;height:28px;line-height:28px;font-size:15px;font-weight:500;color:var(--glass-ink);font-variant-numeric:tabular-nums;background:linear-gradient(#f7fffc 0,#f7fffc 1.5px,#d6ede6 2px,#b7dbd1 55%,#93c4b7 92%,#6ba797 100%)}
+.pile:first-child u{clip-path:polygon(16px 0,100% 0,100% 100%,0 100%)}
+.pile:last-child u{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 100%,0 100%)}
+.pile:first-child .glass span{border-radius:0 0 0 4px}.pile:last-child .glass span{border-radius:0 0 4px 0}
+.pile p{height:48px;display:flex;align-items:center;color:var(--soft);white-space:nowrap;transition:color .15s}
+.pile p::after{content:"";position:absolute;left:50%;bottom:8px;width:28px;height:2px;margin-left:-14px;background:var(--ink);transform:scaleX(0);transition:transform .28s var(--out)}
+.pile[aria-pressed=true] p{color:var(--ink);font-weight:500}
+.pile[aria-pressed=true] p::after{transform:none}
+.pile[aria-pressed=true] :is(.lid,.lid+i){translate:0 -9px}
+.pile:focus-visible{outline-offset:-2px;border-radius:6px}
+.desk{display:flex;flex-direction:column;gap:18px;align-items:center;perspective:1400px}
+#card{position:relative;width:100%;max-width:440px;height:272px;transform-style:preserve-3d;transition:transform .55s var(--out);border-radius:10px;text-align:left}
+#card.flip{transform:rotateY(180deg)}
+#card>span{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;padding:30px 32px 26px;display:flex;flex-direction:column;overflow:hidden}
+#card .fr{background:linear-gradient(158deg,rgba(255,255,255,.62),rgba(255,255,255,.08) 62%),var(--k);font-size:27px;line-height:1.5;font-weight:500;justify-content:center;word-break:keep-all;overflow-wrap:anywhere;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 0 0 2px rgba(34,49,58,.06)}
+#card .bk{transform:rotateY(180deg);background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font-size:20px;line-height:1.6;justify-content:space-between;text-wrap:pretty}
+#card .bk small{font-size:15px;color:var(--soft);display:flex;align-items:center;gap:8px;justify-content:space-between}
+.mark{display:inline-flex;align-items:center;gap:7px}
+.mark svg{width:20px;height:20px}
+.btns{display:flex;gap:12px;align-items:center;min-height:48px}
+.ghost{height:48px;padding:0 20px;border-radius:6px;display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);transition:background-color .15s,transform .15s}
+.ghost:active{transform:scale(.97)}
+button.film:focus-visible{outline-offset:3px}
+
+/* ── 點進去：玻璃台 ── */
+body.in #room{transform:scale(.97);opacity:.5;filter:blur(7px)}
+body.in .nav{opacity:.22;filter:blur(7px)}.nav{transition:opacity .4s var(--out),filter .4s var(--out)}
+#room{transition:transform .5s var(--out),opacity .4s var(--out),filter .4s var(--out);transform-origin:50% 40vh}
+#hand{position:fixed;inset:0;z-index:20;display:none;overflow:auto;overscroll-behavior:contain}
+#hand.on{display:block}
+#hand::before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(247,241,243,.8) 25%,rgba(244,237,239,.95) 60%);opacity:0;transition:opacity .4s var(--out)}
+#hand.in::before{opacity:1}
+.view{position:relative;min-height:100%;width:min(1200px,100% - 160px);margin:auto;display:grid;grid-template-columns:1.06fr 1fr;column-gap:76px;align-content:center;align-items:center;padding:56px 0 40px}
+.stand{position:relative;opacity:0;transform:translateY(14px) scale(.97);transition:opacity .4s var(--out),transform .55s var(--out)}
+.info,.full{opacity:0;transform:translateY(12px);transition:opacity .35s var(--out) .12s,transform .5s var(--out) .12s}
+#hand.in :is(.stand,.info,.full){opacity:1;transform:none}
+.scr{display:block;position:relative;z-index:2;width:86%;margin:auto;aspect-ratio:16/9;border-radius:10px;padding:7px;background:linear-gradient(100deg,#8d949c,#f5f7f8 12%,#b9c0c6 30%,#fbfcfd 50%,#a8b0b6 74%,#eceff1 90%,#858c94);color:#fff}
+.scr>span{position:absolute;inset:7px;border-radius:5px;overflow:hidden;background:#dfe8e8}
+.scr svg.fb,.scr img,.mir img,.mir svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scr .pl{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:rgba(34,49,58,.86);display:grid;place-items:center;transition:transform .2s var(--out),background-color .15s}
+.scr .pl svg{width:24px;height:24px;margin-left:3px}
+.foot{width:22%;height:20px;margin:-1px auto -12px;position:relative;z-index:2;background:linear-gradient(90deg,#868d95,#f3f5f6 22%,#b3bac0 50%,#f4f6f7 76%,#868d95);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.ped .top{position:relative;height:54px;overflow:hidden;clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 100%,0 100%);background:linear-gradient(rgba(255,255,255,.5),rgba(226,243,238,.9) 60%,rgba(196,226,218,.95))}
+.mir{position:absolute;left:7%;right:7%;top:16px;aspect-ratio:16/9;transform:scaleY(-1);opacity:.3;filter:blur(1.5px);border-radius:8px;overflow:hidden}
+.ped .face{height:50px;border-radius:0 0 5px 5px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px;color:var(--glass-ink);background:linear-gradient(#fbfffe 0,#fbfffe 2px,#dcf0ea 3px,#bfe0d7 60%,#96c7ba 96%,#6ba797);box-shadow:0 22px 34px -14px rgba(92,52,70,.26),0 34px 50px -12px rgba(120,180,165,.34)}
+.info h2{font-size:38px;outline:0}
+.hook{font-size:21px;line-height:1.6;margin-top:10px;color:#4E434D;text-wrap:pretty}
+.take{margin-top:28px;display:grid;gap:14px;font-size:17px}
+.take li{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start;line-height:26px}
+.take svg{width:26px;height:26px}
+.take .no{color:var(--no);margin-top:6px}
+.info .film{margin-top:30px}
+.full{grid-column:1/-1;margin-top:38px;padding-bottom:30px}
+.full .lane{--rh:46px}
+.full .end{position:absolute;top:calc(100% + 6px);font-size:14px;color:#5F525B;font-variant-numeric:tabular-nums}
+.ic{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;transition:background-color .15s,transform .15s}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic:active{transform:scale(.94)}
+#x{position:fixed;right:28px;top:18px;z-index:3}
+#prev,#next{position:fixed;top:50%;margin-top:-24px;z-index:3}
+#prev{left:20px}#next{right:20px}
+
+@media (hover:hover){
+  .who:hover .pic{transform:scale(1.07)}
+  .pile:hover p{color:var(--ink)}.pile:not([aria-pressed=true]):hover :is(.lid,.lid+i){translate:0 -5px}
+  .ghost:hover{background:var(--wash)}.ic:hover{background:rgba(255,255,255,.85)}#go:hover,.scr:hover .pl{background:var(--teal)}.scr:hover .pl{transform:scale(1.07)}
+}
+@media (max-width:1180px){
+  #ask{grid-template-columns:1fr;row-gap:36px}
+  .view{grid-template-columns:1fr;width:min(640px,100% - 120px);row-gap:34px;align-content:start}.full{margin-top:0}
+}
+/* 手機：名字在上、時間條滿版；三分鐘剛好一個螢幕寬，後面的摺起來 */
+@media (max-width:719px){
+  :root{--rh:44px;--gap:0px}
+  main{padding:14px var(--pad) calc(48px + env(safe-area-inset-bottom))}
+  .grp{grid-template-columns:1fr}
+  .grp+.grp{margin-top:26px}
+  .grp>h1,.grp>h2{height:34px}
+  .who{min-height:44px;gap:9px}.who .pic{width:40px;height:26px}
+  .who b{font-size:15px}.who small{margin-left:auto}
+  .who>span:last-child{display:flex;align-items:center;flex:1}
+  .lane{margin-bottom:4px;touch-action:pan-y}
+  .run{font-size:14px}
+  .rule{display:none}
+  #go{position:absolute;right:0;top:0;width:34px;height:34px}
+  .axis{height:26px}
+  #head::before{display:none}#head b{display:none}
+  .scan .axis.main span{opacity:.25}
+  .ph{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);z-index:3;pointer-events:none;display:none}
+  .scan .ph{display:block}
+  #tip{left:12px!important;right:12px;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom));max-width:none;padding:10px 10px 10px 18px;border-radius:10px;min-height:68px;pointer-events:auto;justify-content:space-between}
+  #tip b{display:block}
+  #tip .tri{box-sizing:content-box;padding:17px;background:rgba(255,255,255,.14);border-radius:50%}
+  #tip span{flex:1}
+  #ask{margin-top:48px;row-gap:26px}.sw{justify-self:start;margin-left:-14px}
+  .shelf{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8px}
+  .pile{height:218px}.pile:nth-child(n+5){height:130px}
+  .stack{width:68%}.stack i{height:3.4px}.stack .lid{height:20px}.stack{margin-bottom:-10px}
+  .glass u{height:18px}.glass span{height:24px;line-height:24px;font-size:14px}
+  .pile p{height:40px;font-size:14px}.pile p::after{bottom:5px}
+  .pile:nth-child(4n+1) u{clip-path:polygon(12px 0,100% 0,100% 100%,0 100%)}.pile:nth-child(4n) u{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%)}
+  #card{height:228px}#card>span{padding:22px 24px 20px}#card .fr{font-size:22px}#card .bk{font-size:18px}
+  .btns{width:100%}.btns>*{flex:1;justify-content:center}.btns [hidden]{display:none}
+  .view{width:calc(100% - 40px);padding:60px 0 calc(36px + env(safe-area-inset-bottom));row-gap:24px}
+  .scr{width:88%}.ped .top{height:34px;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 100%,0 100%)}.ped .face{height:38px;font-size:15px}
+  .foot{height:14px;margin-bottom:-8px}.scr .pl{width:54px;height:54px;margin:-27px}
+  .info h2{font-size:27px}.hook{font-size:18px;margin-top:4px}.take{margin-top:20px;font-size:16px;gap:10px}
+  .info .film{display:flex;justify-content:center;margin-top:22px}
+  #x{right:8px;top:6px}#prev,#next{position:absolute;top:8px;margin:0}#prev{left:-12px}#next{left:36px;right:auto}
+}
+.btns [hidden]{display:none}
+@media (prefers-reduced-motion:reduce){body.in #room,.stand,.info,.full,.sg,.lid{transform:none!important}}
+.axis .tell{left:0;transform:none;white-space:nowrap;font-size:15px}
+</style></head><body><nav class="nav" aria-label="全部頁面"><a href="index.html"><span>總覽</span></a><a href="route.html"><span>晉級路線</span></a><a href="loreal.html"><span>萊雅要什麼</span></a><a href="works.html"><span>歷年作品</span></a><a href="taiwan.html"><span>台灣隊伍</span></a><a href="films.html" aria-current=page><span>影片拆解</span></a><a href="lessons.html"><span>參賽心得</span></a></nav><script>{const n=document.querySelector(".nav"),a=n.querySelector("[aria-current]");if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}</script>
+<svg id="defs" aria-hidden="true" style="position:absolute;width:0;height:0"></svg>
+<main id="room"><p class="say1">近兩屆冠軍：先講痛點，剛好 3 分鐘講完</p><div id="wall"></div><section id="ask" aria-label="評審會問"><h2 id="askh"></h2><div class="sw" role="group" aria-label="哪一種比賽"><button data-n="1" aria-pressed="true"><span>國家賽</span></button><button data-n="0" aria-pressed="false"><span>國際賽</span></button></div><div class="shelf"></div><div class="desk">
+<button id="card" aria-live="polite"><span class="fr"></span><span class="bk"></span></button>
+<div class="btns"><button class="film" id="deal">下一題</button><a class="ghost" id="hear" target="_blank" rel="noopener" hidden><svg class="tri" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.2v11.6a.8.8 0 0 0 1.2.7l9.3-5.8a.8.8 0 0 0 0-1.4L4.7 1.5a.8.8 0 0 0-1.2.7Z" fill="currentColor"/></svg><span>聽他們答</span></a></div></div></section></main>
+<a id="tip" target="_blank" rel="noopener" tabindex="-1"></a>
+<div id="hand" role="dialog" aria-modal="true" aria-labelledby="nm"><div class="view"></div>
+<button class="ic" id="x" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
+<script>
+const defs = [];
+let uid = 0;
+const INK = '#33212c';
+const mix = (h, a) => { // a>0 變亮、a<0 往帶梅色的深處走
+  const c = [1,3,5].map(i => parseInt(h.slice(i,i+2),16)), t = a > 0 ? [255,252,250] : [52,28,48], k = Math.abs(a);
+  return '#' + c.map((v,i) => Math.round(v+(t[i]-v)*k).toString(16).padStart(2,'0')).join('');
+};
+const stopsOf = s => s.map(([o,c,a]) => `<stop offset="${o}" stop-color="${c}"${a!=null?` stop-opacity="${a}"`:''}/>`).join('');
+const G = (stops, dir='h') => { // 線性漸層
+  const id = 'g' + (++uid), d = {h:'x2="1" y2="0"', v:'x2="0" y2="1"', d:'x2="1" y2="1"'}[dir];
+  defs.push(`<linearGradient id="${id}" ${d}>${stopsOf(stops)}</linearGradient>`);
+  return `url(#${id})`;
+};
+const R = (stops, at='cx=".38" cy=".3" r=".75"') => { // 放射漸層
+  const id = 'g' + (++uid);
+  defs.push(`<radialGradient id="${id}" ${at}>${stopsOf(stops)}</radialGradient>`);
+  return `url(#${id})`;
+};
+const clip = s => { const id = 'c' + (++uid); defs.push(`<clipPath id="${id}">${s}</clipPath>`); return `url(#${id})`; };
+const matte = c => G([[0,mix(c,-.26)],[.16,mix(c,-.06)],[.38,mix(c,.2)],[.66,c],[1,mix(c,-.3)]]);
+const gloss = c => G([[0,mix(c,-.3)],[.1,c],[.17,mix(c,.62)],[.25,mix(c,.1)],[.7,c],[.88,mix(c,-.2)],[.95,mix(c,.22)],[1,mix(c,-.3)]]);
+const ball = c => R([[0,mix(c,.55)],[.45,c],[1,mix(c,-.28)]]);
+const CHROME = G([[0,'#868b98'],[.14,'#f6f7fa'],[.3,'#b5bac6'],[.48,'#fdfdff'],[.72,'#a4a9b6'],[.9,'#e8eaef'],[1,'#7d828f']]);
+const GOLD = G([[0,'#9b6a52'],[.14,'#f6dcc6'],[.32,'#d2a184'],[.48,'#fdeee0'],[.74,'#c8926f'],[.9,'#f0cfb5'],[1,'#8f5f49']]);
+const PORC = G([[0,'#cdb3b0'],[.16,'#ecdcd8'],[.4,'#fffaf8'],[.68,'#f2e5e1'],[1,'#c9aeac']]);
+const PORCV = R([[0,'#fffdfc'],[.5,'#f5e9e5'],[1,'#cfb5b3']], 'cx=".42" cy=".34" r=".72"');
+const GLASS = G([[0,'#ffffff',.95],[.05,'#cfe6e4',.55],[.12,'#ffffff',.12],[.5,'#ffffff',.04],[.86,'#ffffff',.14],[.95,'#b9d8d5',.55],[1,'#ffffff',.9]]);
+const SHADOW = R([[0,'#4b2a3a',.42],[.6,'#4b2a3a',.16],[1,'#4b2a3a',0]], 'cx=".5" cy=".5" r=".5"');
+const BUB = R([[0,'#ffffff',.85],[.6,'#dff1f4',.55],[1,'#a9d3dc',.75]]);
+const FOAM = R([[0,'#ffffff'],[.6,'#f7fbf6'],[1,'#cfe6db']]);
+const FILM = c => G([[0,mix(c,.5),.72],[.5,c,.6],[1,mix(c,-.05),.82]],'d');
+const sh = (cx, rx) => `<ellipse cx="${cx}" cy="277.5" rx="${rx}" ry="5.5" fill="${SHADOW}"/>`;
+const rr = (x,y,w,h,r,f,x2='') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${x2}/>`;
+const shine = (d,o=.6,w=3) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
+const dropD = (x,y,s) => `M${x} ${y-s*1.5}C${x+s*.5} ${y-s*.7} ${x+s} ${y-s*.2} ${x+s} ${y+s*.25}A${s} ${s} 0 1 1 ${x-s} ${y+s*.25}C${x-s} ${y-s*.2} ${x-s*.5} ${y-s*.7} ${x} ${y-s*1.5}Z`;
+const drop = (x,y,s,f) => `<path d="${dropD(x,y,s)}" fill="${f}"/>`;
+const bub = (x,y,r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${BUB}" stroke="#fff" stroke-width=".8" stroke-opacity=".9"/><circle cx="${x-r*.35}" cy="${y-r*.4}" r="${r*.2}" fill="#fff"/>`;
+const fade = (a,b) => { const id = 'm' + (++uid); // 上下淡出的遮罩（在物件自己的框裡）
+  defs.push(`<mask id="${id}" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="${G(a < b ? [[a,'#000'],[b,'#fff']] : [[b,'#fff'],[a,'#000']],'v')}"/></mask>`); return `mask="url(#${id})"`; };
+const PALM = fade(0,.34), NECK = fade(.95,.4);
+/* 專櫃的白瓷手：手腕在原點、手指朝上 */
+const hand = t => `<g transform="${t}">
+  <g transform="translate(17 -15) rotate(36)">${rr(-7,-46,14,60,7,PORC)}</g>
+  ${rr(-25.5,-99,12.5,74,6.25,PORC)}${rr(-12.5,-114,13,88,6.5,PORC)}${rr(1,-110,13,84,6.5,PORC)}${rr(14.5,-94,12,70,6,PORC)}
+  <path d="M-17 4C-18 -12 -27 -22 -25.5 -50Q-25 -58 -19 -58H20Q26 -58 26.5 -50C27 -38 32 -20 17 4Z" fill="${PORC}" ${PALM}/>
+  <path d="M-13 -50V-64M.6 -50V-66M14.2 -49V-62" stroke="#a98789" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+  <path d="M20 -38C9 -36 3 -22 5 -6M-20 -38C-10 -33 2 -36 13 -44" fill="none" stroke="#c2a3a3" stroke-width="1.2" stroke-linecap="round" opacity=".6"/></g>`;
+const phone = (x,y,w,h,screen) => { const c = clip(`<rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" rx="${w*.1}"/>`);
+  return rr(x-1.5,y+h*.2,3,h*.1,1.5,'#8e8290') + rr(x,y,w,h,w*.14,CHROME) + rr(x+1.8,y+1.8,w-3.6,h-3.6,w*.13,'#2c1d29') +
+  `<g clip-path="${c}">${screen}<path d="M${x+w*.62} ${y}L${x+w} ${y}L${x+w} ${y+h*.5}Z" fill="#fff" opacity=".1"/></g>` + rr(x+w/2-11,y+9,22,5,2.5,'#2c1d29'); };
+/* 上妝、掃描用的臉 */
+const face = (cx,cy,s,skin,hair,made) => `<g transform="translate(${cx} ${cy}) scale(${s})">
+  <path d="M-46 62C-54 8 -48 -56 0 -58C48 -56 54 8 46 62Z" fill="${hair}"/>
+  <path d="M-13 30H13V52C26 58 44 62 52 78H-52C-44 62 -26 58 -13 52Z" fill="${mix(skin,-.1)}"/>
+  <path d="M-33 -12C-33 -42 33 -42 33 -12C33 18 18 43 0 43C-18 43 -33 18 -33 -12Z" fill="${skin}"/>
+  <path d="M-36 -2C-38 -36 -18 -38 2 -38C22 -38 38 -36 36 -2C32 -18 20 -24 6 -29C-8 -22 -30 -20 -36 -2Z" fill="${hair}"/>
+  ${made||`<path d="M-22 -2q7 5 14 0M8 -2q7 5 14 0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><path d="M-8 23q8 6 16 0" fill="none" stroke="#a85f5c" stroke-width="2.6" stroke-linecap="round"/>`}
+  <path d="M1 2C3 8 4 11 -1 12" fill="none" stroke="${mix(skin,-.3)}" stroke-width="1.6" stroke-linecap="round"/></g>`;
+
+
+/* ───── 步驟小圖的筆 ───── */
+const T = {a:'#f4b98a',r:'#eba3b3',g:'#a8d5c9',b:'#a9cbe6',y:'#f8d77d',s:'#f6dccb',p:'#cdb4dc',o:'#f2a55e',w:'#fffdfd'};
+const f = (d,c) => `<path d="${d}" fill="${c}"/>`;
+const L = d => `<path d="${d}"/>`;
+const C = (x,y,r,c='none') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const Bx = (x,y,w,h,r,c='none') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+const dr = (x,y,s,c) => f(dropD(x,y,s),c);
+const tilt = (a,x,y,s) => `<g transform="rotate(${a} ${x} ${y})">${s}</g>`;
+const mPh = s => Bx(19,10,26,46,5,T.w)+s;
+const mFace = (x,y,s=1) => `<g transform="translate(${x} ${y}) scale(${s})">${f('M-11 -4C-11 -15 11 -15 11 -4C11 6 6 13 0 13C-6 13 -11 6 -11 -4Z',T.s)}${L('M-11 -5C-4 -6 1 -8 3 -12C5 -8 8 -6 11 -5M-5 1v.5M5 1v.5M-3 7q3 2 6 0')}</g>`;
+const mArm = s => f('M14 56C16 42 20 32 20 22V16Q20 10 26 10H38Q44 10 44 16V22C44 32 48 42 50 56Z',T.s)+s;
+const mBox = (c,s) => f('M22 36V14Q27 10 32 14T42 14V36Z',s)+Bx(12,34,40,22,4,c)+L('M19 39h26');
+const mMelt = c => mArm(f('M22 24H42V34C42 38 39 37 39 41S35 45 34 40S30 38 30 43S25 47 25 41S22 38 22 35Z',c)+dr(32,51,2,c));
+const mHead = s => f('M16 56V46C10 38 10 12 32 12S54 38 48 46V56Z',T.s)+s;
+const mScan = L('M12 20v-8h8M52 20v-8h-8M12 44v8h8M52 44v8h-8');
+
+/* ───────── 國旗 ───────── */
+const star = (x,y,r,c) => `<path d="${[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.42:r;return (i?'L':'M')+(x+Math.cos(a)*q).toFixed(2)+' '+(y+Math.sin(a)*q).toFixed(2)}).join('')}Z" fill="${c}"/>`;
+const jack = '<path d="M0 0L12 8M12 0L0 8" stroke="#fff" stroke-width="2"/><path d="M0 0L12 8M12 0L0 8" stroke="#c8303c" stroke-width=".8"/><path d="M6 0V8M0 4H12" stroke="#fff" stroke-width="3"/><path d="M6 0V8M0 4H12" stroke="#c8303c" stroke-width="1.6"/>';
+const box = c => `<rect width="24" height="16" fill="${c}"/>`;
+const FLAG = {
+ 美國:[box('#fff')+[0,2,4,6].map(i=>`<rect y="${i*2.3}" width="24" height="2.3" fill="#c03744"/>`).join('')+'<rect width="11" height="9" fill="#2f4780"/>'+[[2,2],[5.5,2],[9,2],[3.7,4.5],[7.3,4.5],[2,7],[5.5,7],[9,7]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".75" fill="#fff"/>`).join('')],
+ 韓國:[box('#fff')+'<circle cx="12" cy="8" r="4.2" fill="#c8303c"/><path d="M7.8 8A2.1 2.1 0 0 1 12 8A2.1 2.1 0 0 0 16.2 8A4.2 4.2 0 0 1 7.8 8Z" fill="#2a4b94"/><path d="M3.5 5L6 2M18 2L20.5 5M3.5 11L6 14M18 14L20.5 11" stroke="#333039" stroke-width="2" stroke-dasharray="1.1 .5"/>'],
+ 紐澳:[box('#233f86')+jack+star(6,12,2.4,'#fff')+star(18,3.5,1.4,'#fff')+star(18,13,1.4,'#fff')+star(15,7.5,1.4,'#fff')+star(21.5,7,1.4,'#fff'), box('#233f86')+jack+[[18,3.5],[15,8],[21,7],[18,13]].map(([x,y])=>star(x,y,2.1,'#fff')+star(x,y,1.5,'#c8303c')).join('')],
+ 智利:[box('#fff')+'<rect y="8" width="24" height="8" fill="#cc3a3f"/><rect width="8" height="8" fill="#2b4f9b"/>'+star(4,4,2.5,'#fff')],
+ 法國:[box('#fff')+'<rect width="8" height="16" fill="#2b4792"/><rect x="16" width="8" height="16" fill="#d43c48"/>'],
+ 台灣:[box('#cf3340')+'<rect width="12" height="8" fill="#24408c"/>'+[...Array(12)].map((_,i)=>`<path d="M6 1.1L6.7 4H5.3Z" fill="#fff" transform="rotate(${i*30} 6 4)"/>`).join('')+'<circle cx="6" cy="4" r="1.7" fill="#fff" stroke="#24408c" stroke-width=".4"/>'],
+ 菲律賓:[box('#2b4fa0')+'<rect y="8" width="24" height="8" fill="#cb3340"/><path d="M0 0L13 8L0 16Z" fill="#fff"/><circle cx="4.4" cy="8" r="2.2" fill="#f2bf3d"/>'],
+ 瑞士:[box('#d23a3f')+'<path d="M12 3.5V12.5M7.5 8H16.5" stroke="#fff" stroke-width="3"/>'],
+ 印尼:[box('#fff')+'<rect width="24" height="8" fill="#d0323f"/>']
+};
+const flags = c => (FLAG[c]||String(c).split(/[／、與]/).flatMap(x=>FLAG[x]||[])).map(s=>`<svg class="flag" viewBox="0 0 24 16" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`).join('');
+
+
+const ART={},STEP={};
+
+(()=>{const IDS='prada maestro memoire regrow protect washer urmodel uglyveg pocket shake ezband dust'.split(' ');
+const A=[
+/* 香水片：白瓷手腕上正在化開的一片＋抽取盒 */
+() => { const a = '#ef9a5c', fm = FILM(a), edge = 'stroke="#fff" stroke-width="1.2"';
+  return sh(78,52)+sh(184,52)+
+  rr(38,268,82,10,4,GOLD)+
+  `<path d="M61 146C60 190 52 220 49 269H109C106 220 97 190 95 146Z" fill="${PORC}"/>`+hand('translate(78 148)')+
+  `<path d="M56 164L98 159L101 190C101 196 97 197 96 203C95 212 90 212 89 205C88 199 84 199 83 206C82 221 75 221 74 207C73 200 69 201 68 205C66 211 61 209 60 202Z" fill="${fm}" ${edge}/>`+
+  shine('M62 168L92 164',.7)+drop(78,232,4.5,a)+drop(91,222,3,a)+drop(66,220,2.6,a)+
+  `<g transform="rotate(-9 168 210)">${rr(142,132,46,96,4,FILM('#e88aa6'),edge)}</g>`+
+  `<g transform="rotate(7 196 210)">${rr(178,138,46,90,4,FILM('#8fb7dc'),edge)}</g>`+
+  rr(160,118,46,104,4,FILM(a),edge)+shine('M167 128V180',.75,3.5)+
+  rr(140,204,90,74,9,gloss('#3f7267'))+rr(140,204,90,9,4.5,GOLD)+rr(153,206.5,64,3.5,1.75,'#4b2f33')+
+  `<circle cx="185" cy="245" r="13" fill="none" stroke="#e9c9ae" stroke-width="1.6"/>`+drop(185,247,5,'#e9c9ae'); },
+/* 靜音貼片：頸部展示座＋手機靜音 */
+() => { const scr = G([[0,'#4b3152'],[1,'#2d1c33']],'v');
+  const wave = (x,y) => `<path d="M${x} ${y}c-9 -10 9 -18 0 -28s9 -18 0 -28" fill="none" stroke="#c98a4e" stroke-width="4" stroke-linecap="round" opacity=".9"/>`;
+  return sh(84,82)+sh(188,40)+
+  `<path d="M60 96C64 126 62 150 50 164C32 182 8 182 4 222L2 278H166L164 222C160 182 136 182 118 164C106 150 104 126 108 96Z" fill="${PORCV}"/>
+   <path d="M60 96C64 126 62 150 50 164H118C106 150 104 126 108 96Z" fill="${G([[0,'#b99a9b',.35],[.3,'#b99a9b',0],[.6,'#b99a9b',0],[1,'#a98588',.6]])}" ${NECK}/>
+   <ellipse cx="84" cy="96" rx="24" ry="6.5" fill="#e2cdc9"/><ellipse cx="84" cy="95" rx="20" ry="4.6" fill="#f8efec"/>
+   <path d="M28 200C50 196 70 204 82 218C94 204 114 196 140 200" fill="none" stroke="#c9acab" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`+
+  wave(60,82)+wave(84,76)+wave(108,82)+
+  `<path d="M40 74L128 26" stroke="#fbf4f6" stroke-width="13" stroke-linecap="round"/><path d="M40 74L128 26" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`+
+  `<circle cx="85" cy="181" r="22" fill="#b89a98" opacity=".45"/><circle cx="84" cy="178" r="22" fill="${GOLD}"/><circle cx="84" cy="178" r="17.5" fill="${ball('#e7b98f')}"/>
+   <g transform="translate(82 178) scale(.62)" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-13 -5H-6L3 -13V13L-6 5H-13Z" fill="${INK}"/><path d="M9 -6L19 6M19 -6L9 6"/></g>`+
+  phone(140,104,92,174, rr(140,104,92,174,0,scr)+
+   `<path d="M152 142h68" stroke="#e7b98f" stroke-width="3" stroke-linecap="round" opacity=".9"/><path d="M152 156h44M152 130h56" stroke="#e7b98f" stroke-width="3" stroke-linecap="round" opacity=".28"/>
+    <circle cx="186" cy="212" r="31" fill="#fff" opacity=".1"/><circle cx="186" cy="212" r="25" fill="${ball('#e9b584')}"/>
+    <g transform="translate(184 212) scale(.95)" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-13 -5H-6L3 -13V13L-6 5H-13Z" fill="${INK}"/><path d="M8 -5.5L18 5.5M18 -5.5L8 5.5"/></g>`); },
+/* 照片變香水：相片與瓶中的同一片海 */
+() => { const sky = G([[0,'#8fb4d6'],[.5,'#f2c3b4'],[1,'#fbdfae']],'v'), sea = G([[0,'#f0a978'],[.18,'#5aa0a8'],[1,'#235a70']],'v');
+  const scene = (x,y,w,h,lv) => `<rect x="${x}" y="${y}" width="${w}" height="${h*lv+1}" fill="${sky}"/><circle cx="${x+w*.63}" cy="${y+h*lv-h*.07}" r="${w*.15}" fill="#fff3cf"/>
+   <path d="M${x} ${y+h*lv}V${y+h*(lv-.2)}L${x+w*.16} ${y+h*(lv-.33)}L${x+w*.3} ${y+h*(lv-.17)}L${x+w*.4} ${y+h*(lv-.24)}L${x+w*.58} ${y+h*lv}Z" fill="#7a6b94"/><path d="M${x+w*.16} ${y+h*(lv-.33)}L${x+w*.3} ${y+h*(lv-.17)}L${x+w*.4} ${y+h*(lv-.24)}L${x+w*.58} ${y+h*lv}H${x+w*.24}Z" fill="#5f527e"/>
+   <rect x="${x}" y="${y+h*lv}" width="${w}" height="${h*(1-lv)}" fill="${sea}"/><path d="M${x+w*.5} ${y+h*(lv+.07)}h${w*.27}M${x+w*.55} ${y+h*(lv+.14)}h${w*.18}M${x+w*.59} ${y+h*(lv+.21)}h${w*.09}" stroke="#fff0cc" stroke-width="${w*.028}" stroke-linecap="round" opacity=".85"/>`;
+  const c = clip('<rect x="107" y="132" width="112" height="126" rx="9"/>'), p = clip('<rect x="12" y="120" width="82" height="82" rx="1.5"/>');
+  return sh(60,50)+sh(163,74)+
+  `<path d="M36 236L22 277M72 234L86 277" stroke="#a9adb9" stroke-width="3" stroke-linecap="round"/>
+   <g transform="rotate(-8 52 278)"><rect x="6" y="115" width="100" height="124" rx="3" fill="#5c3446" opacity=".14"/>${rr(3,111,100,124,3,G([[0,'#ffffff'],[1,'#efe4e6']],'d'))}<g clip-path="${p}">${scene(12,120,82,82,.58)}<path d="M60 112L100 112L100 170Z" fill="#fff" opacity=".2"/></g></g>`+
+  rr(97,116,132,162,16,'#e9f3f3','opacity=".75"')+`<g clip-path="${c}">${scene(107,132,112,126,.46)}</g>`+
+  `<path d="M107 190Q110 187 163 187T219 190" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>`+
+  rr(97,116,132,162,16,GLASS,'stroke="#fff" stroke-width="1.5"')+rr(107,132,112,126,9,'none','stroke="#fff" stroke-opacity=".55" stroke-width="1.2"')+
+  shine('M104 136V246',.85,4)+shine('M213 142V190',.45,3)+`<path d="M112 268H214" stroke="#a6cfca" stroke-width="4" stroke-linecap="round" opacity=".7"/>`+
+  rr(149,102,28,16,2,CHROME)+rr(137,44,52,60,7,matte('#8a5d73'))+rr(137,97,52,6,2,CHROME)+shine('M147 54V88',.35,4); },
+/* 生髮：從稀疏長到濃密的頭＋滴管精華 */
+() => { let hair = ''; const N = 44;
+  for (let row = 0; row < 5; row++) for (let i = 0; i <= N; i++) { const t = i/N, an = Math.PI*(1.07 - 1.14*t), k = 1 - row*.095;
+    if (t < .5 && (i*7+row*5)%5 > t*9) continue;
+    const n = ((i*37+row*61)%29)/29, x = 82 + Math.cos(an)*60*k, y = 112 - Math.sin(an)*56*k, L = (3 + Math.pow(t,1.5)*27)*(.82+n*.36), lean = an - .28 - n*.3;
+    hair += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}q${(Math.cos(an)*L*.5).toFixed(1)} ${(-Math.sin(an)*L*.65).toFixed(1)} ${(Math.cos(lean)*L).toFixed(1)} ${(-Math.sin(lean)*L).toFixed(1)}" stroke="${['#3b2733','#5a3d47','#4a303c'][(i+row)%3]}" stroke-width="${(1.5+t*3.2).toFixed(1)}"/>`; }
+  return sh(84,56)+sh(200,34)+
+  rr(42,268,84,10,4,CHROME)+`<path d="M58 178C58 214 52 240 46 269H122C116 240 108 214 108 178Z" fill="${PORC}"/><path d="M58 206C72 222 96 222 108 204V182H58Z" fill="#b79a9c" opacity=".35"/>
+   <path d="M20 128C13 122 10 134 14 146C17 156 23 158 27 154ZM144 128C151 122 154 134 150 146C147 156 141 158 137 154Z" fill="${PORCV}"/>
+   <path d="M22 112C22 34 142 34 142 112C142 136 140 160 128 182C114 206 98 214 82 214C66 214 50 206 36 182C24 160 22 136 22 112Z" fill="${PORCV}"/>
+   <path d="M44 128q12 -7 24 -1M96 127q12 -6 24 1" fill="none" stroke="#6a4b57" stroke-width="4" stroke-linecap="round"/><path d="M47 143q9 6 18 0M99 143q9 6 18 0" fill="none" stroke="#8c6b73" stroke-width="2.6" stroke-linecap="round"/>
+   <path d="M83 140C86 154 91 163 80 165" fill="none" stroke="#c19d9c" stroke-width="2.6" stroke-linecap="round"/><path d="M67 184q15 9 30 0" fill="none" stroke="#a9787b" stroke-width="3" stroke-linecap="round"/>
+   <g fill="none" stroke-linecap="round">${hair}</g>`+
+  rr(190,122,20,34,10,matte('#6f4c5b'))+rr(184,150,32,20,3,CHROME)+`<path d="M190 170H210C212 180 228 182 228 196V268Q228 278 218 278H182Q172 278 172 268V196C172 182 188 180 190 170Z" fill="${matte('#34566f')}"/>`+
+  rr(180,206,40,48,3,'#f6eef0')+`<path d="M188 244v-7M196 244v-14M204 244v-21M212 244v-28" stroke="#34566f" stroke-width="4" stroke-linecap="round"/>`+shine('M179 198V262',.35,3); },
+/* 髮型師的感測器：彎掉的手腕＋警示＋沙龍消毒罐 */
+() => { const liq = G([[0,'#3f93b8',.85],[.2,'#7cc3dd',.75],[.6,'#4ea4c6',.8],[1,'#2c7699',.9]]), comb = '#4a3246';
+  let teeth=''; for(let i=0;i<19;i++) teeth += `<path d="M0 ${(i*5.2).toFixed(1)}h13" stroke="${comb}" stroke-width="2.3"/>`;
+  return sh(104,42)+sh(188,44)+
+  rr(62,268,84,10,4,CHROME)+`<path d="M88 152C86 196 78 226 74 269H134C130 226 122 196 121 152Z" fill="${PORC}"/>`+
+  `<path d="M104 130V26" stroke="#8d7480" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 8"/>`+
+  `<g transform="translate(104 152) rotate(-62) scale(-1 1)">${hand('scale(.96)')}</g><circle cx="104" cy="150" r="17" fill="${PORCV}"/>`+
+  `<path d="M104 60A92 92 0 0 0 40 84" fill="none" stroke="#e58a2c" stroke-width="5" stroke-linecap="round"/><path d="M48.5 69L37 86.5L58 88" fill="none" stroke="#e58a2c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`+
+  rr(81,168,46,30,8,matte('#3d3350'))+rr(90,164,28,38,8,gloss('#4c4163'))+`<circle cx="104" cy="183" r="8" fill="${ball('#f5a544')}"/><circle cx="104" cy="183" r="11.5" fill="none" stroke="#f5a544" stroke-width="1.8" opacity=".7"/>
+   <path d="M74 174q-7 9 0 18M64 168q-11 15 0 30M134 174q7 9 0 18" fill="none" stroke="#e58a2c" stroke-width="3.6" stroke-linecap="round"/>`+
+  `<g transform="rotate(7 206 200)">${rr(203,74,9,180,2,comb)}<g transform="translate(192 84)">${teeth}</g></g>
+   <g transform="rotate(-9 172 200)"><path d="M184 126L171 176L160 254L177 180L188 128Z" fill="#b3b9c5" stroke="#858a98" stroke-width=".8" stroke-linejoin="round"/><path d="M163 128L176 180L190 254L182 176L168 126Z" fill="#dde1e8" stroke="#858a98" stroke-width=".8" stroke-linejoin="round"/><circle cx="176" cy="172" r="3.4" fill="#f6f7fa" stroke="#858a98" stroke-width="1"/><circle cx="163" cy="113" r="14" fill="none" stroke="#a6abb8" stroke-width="6"/><circle cx="188" cy="113" r="14" fill="none" stroke="#c3c8d2" stroke-width="6"/><circle cx="163" cy="113" r="14" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/><circle cx="188" cy="113" r="14" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/></g>`+
+  rr(152,192,76,78,4,liq)+rr(149,158,82,120,10,GLASS,'stroke="#fff" stroke-width="1.5"')+rr(146,152,88,11,3,CHROME)+rr(146,268,88,10,4,CHROME)+shine('M158 172V258',.8,4); },
+/* 自動洗頭機：躺著的人、機器手指、泡泡 */
+() => { const wh = G([[0,'#d9dfe4'],[.25,'#ffffff'],[.6,'#eef2f4'],[1,'#b9c3cb']]), whv = G([[0,'#ffffff'],[.6,'#e9eef1'],[1,'#b5c0c9']],'v'), rose = G([[0,'#d58ba0'],[1,'#a65a74']],'v'), cape = G([[0,'#f3d3da'],[1,'#d79cab']],'v');
+  return sh(112,108)+
+  `<path d="M82 228H128L136 270H74Z" fill="${wh}"/><path d="M190 232L198 268H180L174 232Z" fill="${CHROME}"/>${rr(44,267,172,11,5,CHROME)}`+
+  `<path d="M126 186C150 186 176 190 232 206Q240 209 238 217L236 228Q234 236 225 235C186 230 152 226 126 224Z" fill="${rose}"/>`+shine('M132 192C156 192 186 197 228 210',.35)+
+  `<path d="M10 178C6 92 60 60 112 66C132 68 142 76 146 88L128 110C112 92 52 96 48 178Z" fill="${wh}"/>`+
+  [[54,150,-72],[62,122,-48],[84,103,-22]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})">${rr(-5,-16,10,17,3,CHROME)}<circle cy="6" r="8" fill="${ball('#7fc4b4')}"/></g>`).join('')+
+  `<path d="M112 168C124 176 134 176 144 172L146 202H108Z" fill="#e6b495"/>
+   <path d="M130 182C138 166 150 168 160 173C180 178 196 185 214 192C222 196 222 206 214 207C184 206 152 206 124 202Z" fill="${cape}"/>
+   <path d="M70 168C66 142 82 130 98 131C104 131 108 128 111 125C114 122 118 126 117 132C117 135 122 134 124 137C126 140 124 142 126 145C128 149 125 152 128 156C132 162 128 170 120 176C112 190 98 200 86 196C76 192 72 182 70 168Z" fill="#efc2a4"/>
+   <path d="M97 139q4 4 8 1" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><path d="M118 143q-3 3 -1 6" fill="none" stroke="#b0605f" stroke-width="2.2" stroke-linecap="round"/>
+   <ellipse cx="97" cy="168" rx="6" ry="7.5" fill="#e0a587"/>
+   <path d="M86 130C62 136 52 160 62 184C70 200 88 202 96 194C86 188 82 176 84 160C85 150 92 142 92 132Z" fill="#54363f"/>`+
+  [[58,170,11],[66,150,12],[78,134,10],[52,188,10],[70,186,13],[86,188,9],[62,132,7],[92,124,6.5],[44,172,7],[46,154,5.5],[76,160,8]].map(a=>bub(...a)).join('')+
+  `<path d="M6 178H132Q140 178 138 188C134 220 112 238 74 238C34 238 8 214 6 178Z" fill="${whv}"/><path d="M6 178H132Q140 178 139 184H7Z" fill="#fff"/>`+shine('M18 194C24 214 42 226 64 228',.9,5)+
+  rr(84,200,32,14,7,'#33424a')+`<circle cx="92" cy="207" r="2.6" fill="#8fe0cb"/><path d="M99 207h11" stroke="#8fe0cb" stroke-width="2.6" stroke-linecap="round"/>`+
+  shine('M22 150C24 116 48 92 84 82',.95,5)+bub(34,52,8)+bub(54,40,5)+bub(20,70,4); },
+/* 模特兒就是你：手機裡半邊上妝＋口紅 */
+() => { const c = clip('<rect x="84" y="40" width="80" height="260"/>'), bg = G([[0,'#f6d9d4'],[1,'#e9b9bb']],'v'), bg2 = G([[0,'#d9bfe0'],[1,'#b98fbf']],'v');
+  const bare = `<path d="M-23 -2q7 -5 14 0M9 -2q7 -5 14 0" fill="none" stroke="${INK}" stroke-width="2"/><circle cx="-16" cy="-2" r="2.8" fill="${INK}"/><circle cx="16" cy="-2" r="2.8" fill="${INK}"/><path d="M-9 24q9 5 18 0" fill="none" stroke="#b97a70" stroke-width="3" stroke-linecap="round"/>`;
+  const done = `<path d="M6 -3C10 -14 24 -14 28 -6C22 -8 14 -6 8 -1Z" fill="#9c5fa6"/><path d="M8 -1q8 -7 16 -2l4 -4" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="-1" r="3.2" fill="${INK}"/><ellipse cx="22" cy="13" rx="9" ry="6" fill="#e2677f" opacity=".55"/><path d="M-12 23Q-5 17 0 20Q5 17 12 23Q0 36 -12 23Z" fill="#b53a63"/>`;
+  return sh(86,64)+sh(199,34)+
+  phone(22,44,124,234, rr(22,44,124,234,0,bg)+face(84,148,1.18,'#f0c5a8','#5b3a3c',bare)+`<g clip-path="${c}">${rr(84,44,62,234,0,bg2)}${face(84,148,1.18,'#f0c5a8','#5b3a3c',done)}</g>
+   <path d="M84 50V226" stroke="#fff" stroke-width="2.6"/><circle cx="84" cy="204" r="10" fill="#fff"/><path d="M81 200l-4 4l4 4M87 200l4 4l-4 4" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+   ${rr(22,228,124,50,0,'#fff8f9')}`+['#e8a08f','#d0637a','#b53a63','#8a3350'].map((q,i)=>`<circle cx="${48+i*24}" cy="248" r="${i==2?9:7.5}" fill="${ball(q)}"/>${i==2?`<circle cx="${48+i*24}" cy="248" r="12" fill="none" stroke="${INK}" stroke-width="1.8"/>`:''}`).join(''))+
+  `<path d="M184 170V126C184 108 204 96 214 92V170Z" fill="${gloss('#b53a63')}"/><path d="M184 126C184 108 204 96 214 92C215 108 204 124 184 126Z" fill="#da7d97"/>`+
+  rr(180,166,38,42,2,GOLD)+rr(173,204,52,74,5,gloss('#4a2b3d'))+rr(173,204,52,5,2,GOLD); },
+/* 醜蔬果：兩條腿的紅蘿蔔＋凹凸番茄＋面霜罐 */
+() => { const car = R([[0,'#ffc07a'],[.45,'#f08a35'],[1,'#c05a1c']],'cx=".36" cy=".24" r=".9"'), leaf = '#5f9a55', tom = R([[0,'#ffb08a'],[.4,'#e8694a'],[1,'#ab3a35']]);
+  return sh(62,54)+sh(172,62)+
+  `<g fill="none" stroke-linecap="round"><path d="M62 98C58 70 40 60 30 34" stroke="${mix(leaf,-.2)}" stroke-width="6"/><path d="M64 98C64 66 66 46 60 16" stroke="${leaf}" stroke-width="6.5"/><path d="M68 98C72 70 84 60 100 40" stroke="${mix(leaf,.15)}" stroke-width="6"/>
+   ${[[44,58,-34],[36,44,-30],[62,52,-4],[62,34,-3],[78,66,36],[90,50,38]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0C-10 -2 -13 -9 -14 -15M0 0C10 -2 13 -9 14 -15" stroke="${mix(leaf,(x%5)/14)}" stroke-width="6"/></g>`).join('')}</g>`+
+  `<path d="M94 150C108 146 120 152 132 140C137 135 144 142 139 149C128 164 108 166 92 166Z" fill="${car}"/>
+   <path d="M78 178C76 206 52 222 36 246C28 258 22 272 12 277C28 281 46 270 56 256C70 238 94 220 98 180Z" fill="${mix('#f08a35',-.14)}"/>
+   <path d="M30 120C30 98 46 92 64 94C86 92 102 102 102 122C102 146 104 166 98 190C90 196 78 190 72 186C76 214 92 232 98 254C101 266 104 274 96 278C84 280 80 266 74 252C62 226 38 200 34 168C32 150 30 136 30 120Z" fill="${car}"/>
+   <path d="M34 128q12 5 22 1M80 112q9 3 19 -1M38 160q9 4 18 1M82 146q8 3 18 0M60 206q8 -1 14 -6M78 240q6 -1 11 -5" fill="none" stroke="#b45418" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>`+shine('M42 112C39 126 41 140 43 150',.5,5)+
+  `<path d="M130 136C126 112 142 100 156 106C162 96 182 96 188 106C204 100 220 114 214 134C222 150 210 168 194 166C184 174 162 174 154 167C136 170 124 154 130 136Z" fill="${tom}"/>
+   <path d="M156 106C152 122 150 144 154 167M188 106C196 122 198 146 194 166" fill="none" stroke="#9c3030" stroke-width="2.6" stroke-linecap="round" opacity=".45"/><path d="M172 108C164 98 154 100 148 96C156 104 152 110 146 114C158 112 166 112 172 108C180 114 190 112 200 118C194 110 192 104 198 96C190 102 180 98 172 108Z" fill="${leaf}"/><path d="M172 107C171 100 174 92 180 88" fill="none" stroke="${mix(leaf,-.25)}" stroke-width="5" stroke-linecap="round"/>`+shine('M140 126C138 132 138 138 140 144',.6,5)+
+  rr(118,208,108,64,10,G([[0,'#f7b877'],[.4,'#ffdcae'],[1,'#ee9d55']]))+rr(112,192,120,86,15,GLASS,'stroke="#fff" stroke-width="1.5"')+rr(108,168,128,30,7,matte('#f4ece4'))+`<path d="M108 192H236" stroke="#c7b3a6" stroke-width="1.6" opacity=".7"/>`+shine('M121 208V262',.85,5)+`<path d="M130 273H214" stroke="#b7dcd6" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>`+
+  `<path d="M172 222C160 230 160 250 172 258C184 250 184 230 172 222Z" fill="none" stroke="#a9501c" stroke-width="2.6" stroke-linejoin="round"/><path d="M172 236V264" stroke="#a9501c" stroke-width="2.6" stroke-linecap="round"/>`; },
+/* 防曬紙：一張紙擋在太陽前面＋口袋盒 */
+() => { const sun = R([[0,'#fff3b8'],[.55,'#ffd257'],[1,'#f3a52c']],'cx=".42" cy=".4" r=".6"'), film = G([[0,'#ffffff',.86],[.4,'#cfe6f6',.74],[.62,'#f4fbff',.82],[1,'#9ccbea',.8]],'d'), wet = R([[0,'#ffffff'],[.4,'#c9e4f5'],[1,'#7fb7dd']]);
+  let rays=''; for(let i=0;i<16;i++){const a=i*Math.PI/8,q=i%2?71:77; rays+=`<path d="M${(158+Math.cos(a)*61).toFixed(1)} ${(78+Math.sin(a)*61).toFixed(1)}L${(158+Math.cos(a)*q).toFixed(1)} ${(78+Math.sin(a)*q).toFixed(1)}"/>`}
+  return sh(120,78)+`<g stroke="#f3ab34" stroke-width="5.5" stroke-linecap="round">${rays}</g><circle cx="158" cy="78" r="49" fill="${sun}"/>`+
+  `<g transform="rotate(5 120 220)">${rr(78,92,88,130,5,film,'stroke="#fff" stroke-width="1.6" opacity=".7"')}</g>
+   <path d="M66 224V128C66 121 73 124 75 117C77 109 70 106 74 99C78 93 85 98 89 92C93 85 88 78 95 73C101 69 105 76 111 72H143Q148 72 148 77V224Z" fill="${film}" stroke="#fff" stroke-width="2"/>`+
+  shine('M138 84V150',.8,4)+
+  [[62,108,7],[70,84,8.5],[88,66,6.5],[52,88,4.5],[58,66,5.5],[76,50,4.5],[42,72,3],[60,46,3],[46,52,2.2],[98,52,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${wet}"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.24}" fill="#fff"/>`).join('')+
+  rr(44,206,152,72,13,matte('#3f7fb8'))+rr(44,206,152,14,7,gloss('#f7f1ea'))+rr(58,210.5,124,5,2.5,'#2c4f70')+
+  `<g transform="translate(120 249)"><circle r="10" fill="#ffd257"/><g stroke="#ffd257" stroke-width="3" stroke-linecap="round">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M0 -14.5V-18.5" transform="rotate(${i*45})"/>`).join('')}</g></g>`+shine('M55 229V264',.35,4); },
+/* 搖搖洗髮粉：搖杯裡粉化成泡＋粉包 */
+() => { const c = clip('<path d="M50 84H152L143 264Q142 270 136 270H66Q60 270 59 264Z"/>'), wat = G([[0,'#8ed0c4'],[.35,'#c6ece3'],[1,'#6db9ab']]), g='#5f9e57';
+  const foam = [[58,132,13],[78,126,15],[100,130,14],[122,125,16],[144,132,13],[68,144,11],[90,144,12],[112,145,12],[134,146,11]];
+  return sh(101,56)+sh(202,36)+
+  `<g fill="none" stroke="#7fae78" stroke-width="5" stroke-linecap="round"><path d="M32 112C24 134 24 160 30 182"/><path d="M16 126C11 142 11 156 14 170" opacity=".6"/><path d="M170 92C177 108 179 124 178 138"/><path d="M186 100C191 112 192 120 192 130" opacity=".6"/></g>`+
+  `<g clip-path="${c}"><rect x="40" y="134" width="130" height="150" fill="${wat}"/>
+    <path d="M84 150C64 176 124 184 100 208C82 226 116 236 108 262" fill="none" stroke="#fffdf2" stroke-width="17" stroke-linecap="round" opacity=".72"/><path d="M120 156C136 180 84 196 112 222" fill="none" stroke="#eef6d8" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+    ${[[72,196,5],[132,206,6],[78,238,4],[128,240,4.5],[66,220,3],[140,182,3.5],[92,252,3]].map(a=>bub(...a)).join('')}
+    ${foam.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${FOAM}"/>`).join('')}
+    ${[[76,98],[90,106],[104,94],[118,104],[98,112],[128,96],[84,90],[112,88]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${1.8+i%3*.7}" fill="#b9cf8e"/>`).join('')}</g>`+
+  `<path d="M46 80H156L146 268Q145 278 135 278H67Q57 278 56 268Z" fill="${GLASS}" stroke="#fff" stroke-width="1.6"/><path d="M134 168h10M133 190h10M132 212h10M131 234h10" stroke="#3f7a70" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>`+shine('M58 94L66 252',.85,5)+
+  rr(88,20,26,22,6,matte(mix(g,-.15)))+`<path d="M52 60C54 42 66 38 78 38H124C136 38 148 42 150 60Z" fill="${matte(g)}"/>`+rr(40,58,122,28,7,matte(g))+`<path d="M42 79H160" stroke="${mix(g,-.35)}" stroke-width="2" opacity=".5"/>`+
+  `<path d="M174 186L178 182L182 186L186 182L190 186L194 182L198 186L202 182L206 186L210 182L214 186L218 182L222 186L226 182L230 186L232 272Q232 278 226 278H178Q172 278 172 272Z" fill="${G([[0,'#d9bf9b'],[.4,'#f1dfc3'],[1,'#c6a67d']])}"/><path d="M174 198H230" stroke="#b08f66" stroke-width="1.6" stroke-dasharray="3 3"/>
+   <path d="M202 254C184 246 184 224 202 212C220 224 220 246 202 254Z" fill="${ball(g)}"/><path d="M202 222V262M202 236l7 -6M202 243l-7 -6" fill="none" stroke="#fff8e8" stroke-width="2" stroke-linecap="round"/>`; },
+/* 小孩手環＋蠟筆乳霜 */
+() => { const cr = (x,top,w,c) => { const z = y => `M${x} ${y}q${w/8} -6 ${w/4} 0t${w/4} 0t${w/4} 0t${w/4} 0`;
+   return rr(x,top+38,w,240-top,3,matte(c))+`<path d="M${x+3} ${top+40}L${x+w*.36} ${top+7}Q${x+w/2} ${top-2} ${x+w*.64} ${top+7}L${x+w-3} ${top+40}Z" fill="${G([[0,mix(c,.35)],[.4,mix(c,.78)],[1,mix(c,.3)]])}"/>`+rr(x,top+38,w,6,2,mix(c,-.2))+
+   rr(x,top+66,w,62,0,matte(mix(c,.55)))+`<path d="${z(top+74)}${z(top+122)}" fill="none" stroke="${mix(c,-.25)}" stroke-width="2.6"/>`+drop(x+w/2,top+99,6,c)+shine(`M${x+7} ${top+52}V268`,.28,3); };
+  const bear = '#f2b65c';
+  return sh(72,66)+sh(186,52)+
+  `<path d="M18 278C10 220 12 150 30 122C40 108 104 108 114 122C132 150 134 220 126 278Z" fill="${R([[0,'#ffffff'],[.6,'#f3e6e8'],[1,'#cfb4bc']],'cx=".4" cy=".3" r=".85"')}"/>`+
+  `<path d="M51 112H93C97 160 98 230 96 278H48C46 230 47 160 51 112Z" fill="${matte('#58a99c')}"/>${[128,140,252,264].map(y=>`<ellipse cx="72" cy="${y}" rx="3.6" ry="2.6" fill="#2d6f65"/>`).join('')}`+
+  `<circle cx="42" cy="158" r="15" fill="${ball(bear)}"/><circle cx="102" cy="158" r="15" fill="${ball(bear)}"/><circle cx="42" cy="158" r="7.5" fill="#f9dca8"/><circle cx="102" cy="158" r="7.5" fill="#f9dca8"/>
+   <circle cx="72" cy="192" r="43" fill="${CHROME}"/><circle cx="72" cy="192" r="40" fill="${ball(bear)}"/>
+   <circle cx="57" cy="186" r="4.5" fill="${INK}"/><circle cx="87" cy="186" r="4.5" fill="${INK}"/><circle cx="58.5" cy="184.5" r="1.4" fill="#fff"/><circle cx="88.5" cy="184.5" r="1.4" fill="#fff"/><ellipse cx="72" cy="203" rx="16" ry="12" fill="#fdebc9"/><path d="M67 197.5h10l-5 5.5Z" fill="${INK}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M72 203v3q-4 5 -8 1M72 206q4 5 8 1" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/><ellipse cx="49" cy="200" rx="6" ry="4" fill="#ea8a6a" opacity=".6"/><ellipse cx="95" cy="200" rx="6" ry="4" fill="#ea8a6a" opacity=".6"/>`+shine('M44 174C50 164 60 160 68 159',.65,4)+
+  `<g fill="none" stroke="#e0913a" stroke-width="5" stroke-linecap="round"><path d="M36 96C46 84 58 79 72 79S98 84 108 96"/><path d="M24 80C38 64 54 58 72 58S106 64 120 80" opacity=".55"/></g>`+
+  cr(138,120,30,'#e57f73')+cr(204,104,30,'#5d8fce')+cr(171,74,30,'#8fbf5a'); },
+/* 看空氣顧皮膚：霾裡的城市＋掃臉 */
+() => { const sky = G([[0,'#c7a98f'],[.6,'#e0c7ac'],[1,'#efdcc6']],'v'), low = G([[0,'#e4f3ef'],[1,'#bfe2da']],'v');
+  const DUST = R([[0,'#8f6f60',.9],[.55,'#9c7d6d',.72],[1,'#a98b7b',.12]],'cx=".5" cy=".5" r=".5"'), dust = [[26,110,9],[44,82,6],[18,146,5],[40,138,11],[30,186,7],[50,52,8],[16,76,4],[70,34,5],[12,206,4],[46,170,4.5],[34,220,5],[92,22,3.5],[36,28,3.5],[8,122,3]];
+  const b = (x,y,w,c) => rr(x,y,w,170-y,1,c);
+  return sh(134,74)+
+  `<ellipse cx="46" cy="126" rx="56" ry="104" fill="${R([[0,'#b79a86',.55],[1,'#b79a86',0]],'cx=".5" cy=".5" r=".5"')}"/>`+
+  dust.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${DUST}"/>`).join('')+
+  rr(88,268,92,10,5,CHROME)+
+  phone(68,32,132,240, rr(68,32,132,120,0,sky)+
+   b(74,112,16,'#b49a8c')+b(92,94,14,'#a78b80')+b(108,106,20,'#b49a8c')+b(130,84,13,'#9d8179')+b(146,102,18,'#b09488')+b(166,92,12,'#a3877d')+b(180,110,20,'#b49a8c')+
+   `<path d="M62 124C90 112 112 130 140 122S186 114 206 126V154H62Z" fill="#efdcc6" opacity=".75"/>
+   <g fill="none" stroke-width="8" stroke-linecap="round"><path d="M104 88A30 30 0 0 1 113 67" stroke="#6fb39b"/><path d="M121 61A30 30 0 0 1 147 61" stroke="#f0bd55"/><path d="M155 67A30 30 0 0 1 164 88" stroke="#a8604f"/></g><path d="M134 90L152 74" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/><circle cx="134" cy="90" r="5.5" fill="${INK}"/>`+
+   rr(68,146,132,130,0,low)+face(134,208,.86,'#f0c5a8','#4f3540')+
+   `<path d="M92 172v-11h11M176 172v-11h-11M92 246v11h11M176 246v11h-11" fill="none" stroke="#2f7f70" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 214H180" stroke="#3fb39c" stroke-width="3" stroke-linecap="round"/><rect x="92" y="190" width="84" height="24" fill="#6fd6c0" opacity=".28"/>`); }
+];
+const P=[
+ [mBox(T.g,T.a), mMelt(T.a), tilt(-14,26,40,Bx(14,16,22,32,2,T.r))+tilt(12,40,40,Bx(29,16,22,32,2,T.b))+Bx(21,14,22,38,2,T.a)],
+ [mArm(C(32,32,9,T.a)+L('M28 32h8')), mPh(C(32,34,9,T.a)+L('M26 32.5h2.5l3.5 -3v9l-3.5 -3h-2.5ZM35 32.5l3 3M38 32.5l-3 3')), C(32,42,13,T.a)+L('M26 40.5h2.5l3.5 -3v9l-3.5 -3h-2.5ZM35.5 39q2.5 3 0 6M22 24c-4 -4 4 -7 0 -12M32 22c-4 -4 4 -7 0 -12M42 24c-4 -4 4 -7 0 -12')],
+ [tilt(-10,24,40,Bx(10,18,26,32,2,T.w))+Bx(25,14,28,36,2,T.w)+f('M29 18H49V38H29Z',T.b)+f('M29 38L36 27L41 33L44 30L49 38Z',T.g), f('M25 12H39M27 12V26L16 48Q13 56 21 56H43Q51 56 48 48L37 26V12',T.w)+f('M20.5 40H43.5L48 48Q51 56 43 56H21Q13 56 16 48Z',T.a)+C(28,47,1.8,T.w)+C(36,50,1.4,T.w)+L('M50 10v8M46 14h8'), Bx(19,28,26,28,4,T.p)+L('M26 28v-6h12v6M28 22v-8h8v8M26 43l4.5 4.5l8 -9')],
+ [mHead(L('M22 22q2 -3 5 -4M37 18q3 1 5 4')+C(33,28,10,T.w)+L('M40 36l8 8M30 27v3M34 25v5')), Bx(12,14,40,42,4,T.w)+f('M12 26V18Q12 14 16 14H48Q52 14 52 18V26Z',T.b)+L('M22 10v8M42 10v8M19 35l3 3l4 -5M32 35l3 3l4 -5M19 46l3 3l4 -5')+C(37,47,1.2), mHead(f('M13 30C10 16 22 8 32 8S54 16 51 30C46 24 40 24 34 20C28 25 18 23 13 30Z','#a98a86')+L('M25 37v.5M39 37v.5M27 46q5 4 10 0'))],
+ [mArm(Bx(17,30,30,11,3,T.p)+C(32,35.5,3,T.o)), f('M24 56V42C24 34 14 34 8 26L14 17C26 26 40 26 40 42V56Z',T.s)+L('M30 12Q42 14 46 24')+f('M47 28L58 46H36Z',T.y)+L('M47 35v5M47 43v.3'), C(32,15,5.5,T.s)+L('M32 21V40M32 40L24 56M32 40L40 56M32 27L18 14M32 27L46 14M10 22q-2 -5 1 -9M54 22q2 -5 -1 -9')],
+ [mHead(`<path d="M13 26H51V38H13Z" fill="${T.g}" stroke="none"/>`+L('M6 26H58')), Bx(12,14,40,36,5,T.w)+L('M26 56h12M32 50v6')+Bx(17,20,13,10,2,T.b)+Bx(34,20,13,10,2,T.r)+Bx(17,34,13,10,2,T.g)+Bx(34,34,13,10,2,T.y)+L('M37 39l2.5 2.5l4 -5'), mHead(C(20,18,6,T.w)+C(30,12,7,T.w)+C(42,14,6.5,T.w)+C(48,24,5,T.w)+L('M24 34q2.5 2 5 0M35 34q2.5 2 5 0M28 44q4 3 8 0'))],
+ [mPh(mFace(32,32,.85)+C(32,50,2)), f('M28 32V18L36 11V32Z',T.r)+Bx(26,32,13,24,2,T.p)+Bx(9,38,11,18,2,T.y)+Bx(45,38,11,18,2,T.b), L('M32 48v8M22 56h20')+C(32,28,20,T.w)+mFace(32,29)+`<path d="M28 35.5q4 -2.5 8 0q-4 5 -8 0Z" fill="#c9496f"/>`+C(25,32,.1)+`<circle cx="25.5" cy="32.5" r="2.6" fill="${T.r}" stroke="none"/><circle cx="38.5" cy="32.5" r="2.6" fill="${T.r}" stroke="none"/>`],
+ [f('M18 34C14 24 22 18 27 24C31 16 40 22 37 34Z',T.r)+f('M38 34L48 14Q54 12 53 20L46 34Z',T.o)+f('M10 34H54L50 56H14Z',T.y)+L('M12 45H52'), f('M22 8H42V26L35 34H29L22 26Z',T.w)+f('M22 18H42V26L35 34H29L22 26Z',T.o)+dr(32,45,3,T.o)+L('M22 56q10 -6 20 0'), Bx(14,32,36,24,5,T.o)+Bx(12,23,40,10,3,T.w)+L('M32 38c-5 4 -5 8 0 11c5 -3 5 -7 0 -11Z')],
+ [mBox(T.b,T.w), mMelt(T.b), Bx(12,38,40,18,4,T.b)+L('M18 43h28')+Bx(20,8,24,12,2,T.w)+L('M20 14h24M32 24v10M28 30l4 4l4 -4')],
+ [f('M16 32H42L39 56H19Z',T.w)+f('M17.5 46H40.5L39 56H19Z',T.y)+tilt(48,48,14,Bx(40,4,15,20,2,T.a))+L('M34 25v.5M31 31v.5M35 37v.5M30 41v.5'), f('M19 26H45L42 56H22Z',T.w)+f('M20.5 40H43.5L42 56H22Z',T.b)+dr(32,14,5,T.b)+dr(32,31,3,T.b), tilt(14,32,34,f('M22 22H42L40 54H24Z',T.g)+Bx(20,14,24,8,3,T.y)+C(29,34,2.5,T.w)+C(35,42,3,T.w)+C(34,30,1.5,T.w))+L('M12 22q-4 8 -1 16M54 26q4 8 0 16')],
+ [mArm(Bx(17,32,30,11,3,T.g)+C(32,37.5,8,T.y)+L('M29.5 36v.5M34.5 36v.5M30 40.5q2 1.5 4 0')), L('M28 46q4 8 8 0')+f('M18 46C22 42 20 36 21 30C22 20 42 20 43 30C44 36 42 42 46 46Z',T.y)+L('M32 22v-4M12 28q-3 -8 3 -13M52 28q3 -8 -3 -13'), L('M10 53q5 -8 10 -2t9 -1t8 2')+tilt(38,34,28,Bx(28,4,13,30,2,T.r)+f('M29 34L33 44H36L40 34Z',T.w))],
+ [f('M14 40C6 40 6 28 15 28C16 16 34 14 37 24C46 20 54 26 50 34C54 38 50 42 46 42H14Z','#d9c4b5')+L('M16 49v.5M26 48v.5M36 49v.5M46 48v.5M21 55v.5M31 54v.5M41 55v.5'), mScan+mFace(32,32,1.15)+L('M8 34h6M50 34h6'), mPh(dr(27,25,4,T.b)+f('M24 37H33V47H24Z',T.g)+L('M34 25h6M37 42h3'))]
+];
+IDS.forEach((k,i)=>{ART[k]=A[i];STEP[k]=P[i]});})();
+
+(()=>{
+const D={"note":"研究 26、29、52 的中文意譯與編輯分類。題目可拆分，時間可能有偏差。空白未評，標記非官方分數。","films":[{"id":"z57pD1V6qH0","name":"Three Notes","sub":"2026 全球冠軍","flag":"美國","grp":0,"a":34,"b":348,"p":214,"art":"prada","fa":0,"fb":348,"est":false,"hook":"每一瓶奢華香水，都在告訴你一個固定的身分。","steal":["被戳弱點先承認，再講換到什麼","一個名字同時接技術和故事","永續包容順口帶：無噴頭"],"avoid":"持香時數只是預估，沒有測試","segs":[{"s":0,"e":34,"g":"o","k":"開場","t":"主持人介紹","n":"主持人說三人賽前互不認識"},{"s":34,"e":60,"g":"p","k":"痛點","t":"問題：被定身分","n":"香水替你定身分；香水衣櫃最多8瓶"},{"s":60,"e":80,"g":"i","k":"點子","t":"解法一句話","n":"可溶香氛片，鋁盒180片三種花香"},{"s":80,"e":97,"g":"u","k":"用法","t":"怎麼用","n":"選香調、貼脈搏點、搓到溶化，可疊香"},{"s":97,"e":127,"g":"t","k":"技術","t":"獨家技術","n":"三種難萃取的啞花，靠萊雅 Osmo Bloom"},{"s":127,"e":155,"g":"t","k":"永續","t":"無噴頭無酒精","n":"無噴頭手沒力也能用；補充片45美元"},{"s":155,"e":192,"g":"b","k":"商業","t":"行銷","n":"戶外文案廣告「你不被定義」＋試用活動"},{"s":192,"e":214,"g":"b","k":"商業","t":"價格收尾","n":"185美元；收尾呼應開場「由你決定」"},{"s":214,"e":225,"g":"q","k":"問答","t":"評審開場","n":"主持人請評審提問"},{"s":225,"e":250,"g":"q","k":"問答","t":"問名字","n":"一個名字同時接上技術與故事"},{"s":250,"e":328,"g":"q","k":"問答","t":"問香味強度","n":"先承認不如酒精香水，再講換到持久"},{"s":328,"e":348,"g":"o","k":"頒獎","t":"評審講評","n":"評審說有詩意、完整、無法抗拒"}],"src":"https://youtu.be/z57pD1V6qH0"},{"id":"oKcW3lC6kl0","name":"CapiLab","sub":"2025 全球冠軍","flag":"智利","grp":0,"a":38,"b":334,"p":218,"art":"regrow","fa":0,"fb":750,"est":true,"hook":"我越來越孤單，從受歡迎變成不敢社交。","steal":["讓當事人自己開口，隊員後出場","翻轉：不是掉髮，是撐不下去","開場說的痛，中段專門回答"],"avoid":"法規說法未查證，別照抄","segs":[{"s":0,"e":38,"g":"o","k":"開場","t":"主持人介紹","n":"說他們走錯教室才發現比賽"},{"s":38,"e":59,"g":"p","k":"痛點","t":"當事人自述","n":"真人男性講掉髮後變孤單，隊員還沒開口"},{"s":59,"e":80,"g":"p","k":"痛點","t":"問題翻轉","n":"80%男性會遇到；問題是撐不下療程"},{"s":80,"e":95,"g":"i","k":"點子","t":"解法一句話","n":"一個裝置、一瓶精華、一個 App"},{"s":95,"e":138,"g":"u","k":"用法","t":"怎麼用","n":"掃頭皮、量油水溫、90天計畫、微針"},{"s":138,"e":150,"g":"t","k":"永續","t":"只換針頭","n":"機身耐用，90天換針頭，更衛生"},{"s":150,"e":161,"g":"i","k":"點子","t":"精華","n":"活化毛囊、鞏固生長的精華"},{"s":161,"e":186,"g":"u","k":"用法","t":"App 陪你撐","n":"提醒、追蹤、私密社群，對應開場孤單"},{"s":186,"e":193,"g":"t","k":"技術","t":"資料","n":"依 GDPR 蒐集資料，做個人化"},{"s":193,"e":218,"g":"o","k":"願景","t":"收尾","n":"頭髮沒消失，只是在等指示"},{"s":218,"e":275,"g":"q","k":"問答","t":"問微針法規","n":"評審先說自己也掉髮，再問醫材"},{"s":275,"e":334,"g":"q","k":"問答","t":"問走錯教室","n":"兩人先報名，找不熟的男同學補位"},{"s":334,"e":408,"g":"o","k":"頒獎","t":"獎盃","n":"主持人收尾，還剩十秒"},{"s":408,"e":528,"g":"o","k":"頒獎","t":"評審主席","n":"說評審吵得激烈，民主勝出"},{"s":528,"e":645,"g":"o","k":"頒獎","t":"宣布冠軍","n":"8:48 宣布智利"},{"s":645,"e":750,"g":"o","k":"頒獎","t":"主持人收尾","n":"感謝夥伴，邀大家續場慶祝"}],"src":"https://youtu.be/oKcW3lC6kl0"},{"id":"CcLzr_4NhMA","name":"Phoenix","sub":"2019 全球冠軍","flag":"印尼","grp":0,"a":3008,"b":3660,"p":3319,"art":"ezband","fa":2946,"fb":3660,"est":false,"hook":"每五個孩子就有一個得濕疹，全球約1.5億人。","steal":["以一個病、一個孩子開場","被問醫師角色：補足，不取代","評審丟點子就立刻接住"],"avoid":"偵測原理講不清、原型很弱","segs":[{"s":2946,"e":3008,"g":"o","k":"開場","t":"叫上台","n":"主持人介紹第四隊，5分鐘開始"},{"s":3008,"e":3059,"g":"p","k":"痛點","t":"孩子與家長","n":"無根治；家長沒時間、看不懂皮膚狀況"},{"s":3059,"e":3114,"g":"i","k":"點子","t":"濕疹手環","n":"感測皮膚與環境，症狀出現就通知"},{"s":3114,"e":3166,"g":"i","k":"點子","t":"蠟筆藥膏","n":"Lipikar 做成蠟筆，空了會通知"},{"s":3166,"e":3216,"g":"t","k":"技術","t":"家長 App","n":"聯邦式學習，資料留在裝置上"},{"s":3216,"e":3255,"g":"i","k":"點子","t":"手環交朋友","n":"碰手環集點、可捐贈，解心理社交"},{"s":3255,"e":3287,"g":"b","k":"商業","t":"行銷","n":"主題樂園升級票、聯名角色、社群"},{"s":3287,"e":3319,"g":"b","k":"商業","t":"賺錢","n":"起始包加會員；先美國泰國；第四年報酬15–21%"},{"s":3319,"e":3407,"g":"q","k":"問答","t":"建議：獎勵不抓","n":"評審提點子，隊員接說可播媽媽聲音"},{"s":3407,"e":3461,"g":"q","k":"問答","t":"問醫師角色","n":"補足醫師，不跟醫師競爭"},{"s":3461,"e":3535,"g":"q","k":"問答","t":"問何時就醫","n":"危急時 App 通知並轉介固定醫師"},{"s":3535,"e":3592,"g":"q","k":"問答","t":"問為何泰國","n":"新興加飽和兩種市場都有高盛行"},{"s":3592,"e":3660,"g":"q","k":"問答","t":"問怎麼偵測","n":"列感測器，坦承原型受成本限制很弱"}],"src":"https://youtu.be/CcLzr_4NhMA"},{"id":"4pDJJPLkdng","name":"Hairy Styles","sub":"2025 國際前六","flag":"韓國","grp":1,"a":0,"b":154,"p":154,"art":"","fa":0,"fb":154,"est":false,"hook":"老實說，我們沒有一個是男生，但做出來了。","steal":["開頭就自嘲，不自我介紹","一條好記的決策規則","題目原文打黑底字，一機位就夠"],"avoid":"企圖心偏空、沒有數字","segs":[{"s":0,"e":8,"g":"o","k":"開場","t":"自嘲開場","n":"說三人以前都不是男生"},{"s":8,"e":16,"g":"i","k":"點子","t":"作品名","n":"講出作品名 Take Care"},{"s":16,"e":50,"g":"p","k":"痛點","t":"美妝民主化","n":"男性護髮需求不分種族；要成日常"},{"s":50,"e":73,"g":"i","k":"點子","t":"點子都撞了","n":"網路研究、Notion整理、訪談男生"},{"s":73,"e":98,"g":"i","k":"點子","t":"一條規則","n":"若我們是男生會用嗎？一人說不就退一步"},{"s":98,"e":108,"g":"i","k":"點子","t":"問身邊男生","n":"問男生看法再分析回饋"},{"s":108,"e":129,"g":"c","k":"合作","t":"一人走不到","n":"一週超過一半時間在一起"},{"s":129,"e":154,"g":"o","k":"願景","t":"邀大家","n":"邀大家一起走向美妝民主化"}],"src":"https://youtu.be/4pDJJPLkdng"},{"id":"lUQVSQO5tCE","name":"Level Up","sub":"2025 澳紐五強","flag":"澳洲","grp":1,"a":0,"b":177,"p":177,"art":"","fa":0,"fb":177,"est":false,"hook":"我們是 Level Up，把男生保養變遊戲。","steal":["用社團經歷證明團隊互補","寫出「遊戲談不攏」的具體事件","訪真實男生再改App"],"avoid":"自介佔近一分鐘，後面太趕","segs":[{"s":0,"e":5,"g":"o","k":"開場","t":"隊名一句話","n":"打招呼加隊名加一句話"},{"s":5,"e":63,"g":"n","k":"自介","t":"三人自介","n":"社團會長、播客社、淨灘，各約20秒"},{"s":63,"e":73,"g":"c","k":"合作","t":"判斷方式","n":"一步步、回看題目、找回饋"},{"s":73,"e":97,"g":"c","k":"合作","t":"點子要收斂","n":"意外很多，開會保持正面"},{"s":97,"e":114,"g":"o","k":"願景","t":"目標","n":"目標進全球決賽，提早排時間"},{"s":114,"e":135,"g":"c","k":"合作","t":"遊戲談不攏","n":"App 選哪個遊戲，各取兩邊優點"},{"s":135,"e":155,"g":"c","k":"合作","t":"點子撞了","n":"撞到現有點子就退一步重讀題目"},{"s":155,"e":174,"g":"c","k":"合作","t":"怎麼學","n":"逛店、試新科技、看報告、互傳短影片"},{"s":174,"e":177,"g":"o","k":"願景","t":"墨爾本見","n":"以「墨爾本見」收尾"}],"src":"https://youtu.be/lUQVSQO5tCE"},{"id":"qgcYC3ocVHA","name":"AYLLU","sub":"2025","flag":"","grp":1,"a":0,"b":159,"p":159,"art":"","fa":0,"fb":159,"est":false,"hook":"我來自哥倫比亞，在念創意指導碩士班。","steal":["輪流當「聽的人」的決策規則","學到的事改了產品：全包變雙頭","隊名有來歷"],"avoid":"中段像產品廣告","segs":[{"s":0,"e":32,"g":"n","k":"自介","t":"三人自介","n":"各說國家、一個生活細節（煮飯、愛看書）"},{"s":32,"e":46,"g":"n","k":"自介","t":"隊名由來","n":"隊名是 Quechua 語的「家人」"},{"s":46,"e":63,"g":"c","k":"合作","t":"指定聆聽者","n":"兩人辯、第三人只聽並裁決，輪替"},{"s":63,"e":86,"g":"c","k":"合作","t":"課業與偏見","n":"課業重、保養懂得少，做訪談問卷"},{"s":86,"e":112,"g":"i","k":"點子","t":"男生保養","n":"講男生的社會壓力，想做隨身保養棒"},{"s":112,"e":136,"g":"c","k":"合作","t":"互相頂班","n":"累了就休息，一起煮飯、聊天"},{"s":136,"e":154,"g":"t","k":"技術","t":"全包改雙頭","n":"查到保濕與控油混合效果差，改雙頭設計"},{"s":154,"e":159,"g":"o","k":"願景","t":"迷路就問","n":"迷路就發問，換來新想法"}],"src":"https://youtu.be/qgcYC3ocVHA"},{"id":"8vpzRbk63IM","name":"Pineapple","sub":"2026","flag":"","grp":1,"a":0,"b":173,"p":173,"art":"","fa":0,"fb":173,"est":false,"hook":"一開始，我們被點子淹沒了。","steal":["點名三個丟掉的點子","企圖心有年份與三階段","承認三人太像，互相盯"],"avoid":"後半產品名講太多次","segs":[{"s":0,"e":8,"g":"o","k":"開場","t":"聊天室訊息","n":"以組隊訊息開始（沿用前批拆解）"},{"s":8,"e":38,"g":"i","k":"點子","t":"丟掉三方向","n":"丟掉聯名、性格配香、穿搭App；三個過濾問題"},{"s":38,"e":61,"g":"t","k":"技術","t":"卡在兩難","n":"智慧科技與便攜之間；瓶子就是機器"},{"s":61,"e":86,"g":"t","k":"技術","t":"不懂化學","n":"讀技術資料、拆解機器，套到自己裝置"},{"s":86,"e":113,"g":"o","k":"願景","t":"三階段 2028","n":"先限定體驗，再全球零售，再生態系"},{"s":113,"e":144,"g":"c","k":"合作","t":"三人太像","n":"沒人踩煞車，所以互相提醒"},{"s":144,"e":173,"g":"c","k":"合作","t":"分工收尾","n":"研究與原型簡報分工；互相督促"}],"src":"https://youtu.be/8vpzRbk63IM"},{"id":"ezG0RGEQkt4","name":"Emotique","sub":"2026","flag":"","grp":1,"a":0,"b":180,"p":180,"art":"","fa":0,"fb":180,"est":false,"hook":"三個人、三種觀點、一個任務，還有很多爭執。","steal":["衝突講出兩邊各要什麼","截止前幾小時求救的真事","用查到的事實結束爭執"],"avoid":"企圖心幾乎照抄題目","segs":[{"s":0,"e":14,"g":"o","k":"開場","t":"定調","n":"爭執，但讓我們更強"},{"s":14,"e":61,"g":"c","k":"合作","t":"退一步判斷","n":"不選邊，回到共同目標，合併成一個方向"},{"s":61,"e":99,"g":"c","k":"合作","t":"大容量vs私密","n":"人多會讓背景雜訊弄髒資料，才妥協"},{"s":99,"e":115,"g":"o","k":"願景","t":"企圖心","n":"重新定義奢華香氛體驗，近乎照抄題目"},{"s":115,"e":155,"g":"c","k":"合作","t":"截止前求救","n":"影片卡關，兩人各試一個設計工具"},{"s":155,"e":174,"g":"c","k":"合作","t":"用學校所學","n":"文學課「客觀對應物」用於情緒系統"},{"s":174,"e":180,"g":"c","k":"合作","t":"一起成長","n":"我們不只做點子，也一起成長"}],"src":"https://youtu.be/ezG0RGEQkt4"},{"id":"t5gronpoOjk","name":"異地三人","sub":"2026","flag":"","grp":1,"a":0,"b":180,"p":180,"art":"","fa":0,"fb":180,"est":false,"hook":"今年，我不再把夢想放一邊。","steal":["第10秒就秀出那封陌生訊息","異地用三格視訊誠實呈現","每人一句角色分工"],"avoid":"三分鐘約600字，太快","segs":[{"s":0,"e":18,"g":"o","k":"開場","t":"寄訊息組隊","n":"沒有隊，寫訊息給不認識的人"},{"s":18,"e":49,"g":"n","k":"自介","t":"異地三身分","n":"全職工作、研究助理兼學生、帶社團"},{"s":49,"e":99,"g":"c","k":"合作","t":"點子太多","n":"靠各自強項決定：消費者、技術、創意"},{"s":99,"e":121,"g":"c","k":"合作","t":"不懂香氛","n":"研究奢華香氛、品牌史、萊雅生態"},{"s":121,"e":138,"g":"o","k":"願景","t":"企圖心","n":"設計會隨使用者變化的香氛"},{"s":138,"e":174,"g":"c","k":"合作","t":"學會傾聽","n":"停下不急著回；不管天氣都見面"},{"s":174,"e":180,"g":"c","k":"合作","t":"互相提醒","n":"自我懷疑時，記起當初為何開始"}],"src":"https://youtu.be/t5gronpoOjk"},{"id":"FfyDORU7UAY","name":"九隊決賽","sub":"2022 剪輯版","flag":"","grp":2,"a":0,"b":2690,"p":2690,"art":"pocket","fa":0,"fb":2690,"est":false,"hook":"8.3萬人報名，今天只剩九隊決賽。","steal":["用數量比較回答永續質疑","一句話說清，解沒人想過的痛","備好影片示範，評審才看懂用法"],"avoid":"問客群卻答大品牌也在用","segs":[{"s":0,"e":222,"g":"o","k":"開場","t":"主持與評審","n":"主持人介紹評審團入場"},{"s":222,"e":598,"g":"o","k":"開場","t":"主席開幕","n":"83000人報名；公布兩項新消息"},{"s":598,"e":693,"g":"o","k":"開場","t":"規則","n":"七項評選：創新、有用、可行、可擴大…"},{"s":693,"e":850,"g":"i","k":"點子","t":"法國視障眼線","n":"蓋印眼線加AI語音，由使用者 Molly 帶入","f":"法國"},{"s":850,"e":890,"g":"q","k":"問答","t":"問相機","n":"問相機怎麼判斷畫得對不對"},{"s":890,"e":1075,"g":"i","k":"點子","t":"德奧好抓瓶","n":"問你想過身障者怎麼用日用品嗎","f":"德奧"},{"s":1075,"e":1124,"g":"q","k":"問答","t":"問補充瓶","n":"問補充或丟棄，答時間不夠沒做"},{"s":1124,"e":1224,"g":"i","k":"點子","t":"墨西哥上妝座","n":"「一覺醒來你會的事全變了」開場","f":"墨西哥"},{"s":1224,"e":1288,"g":"q","k":"問答","t":"問怎麼用","n":"分三種使用者逐步講，有影片示範"},{"s":1288,"e":1375,"g":"i","k":"點子","t":"菲律賓濕巾","n":"46%美國人沒固定擦防曬；溶成凝膠","f":"菲律賓"},{"s":1375,"e":1462,"g":"q","k":"問答","t":"問零廢棄","n":"一年4瓶變1盒加3包補充"},{"s":1462,"e":1548,"g":"i","k":"點子","t":"印度保濕粒","n":"固態保濕粒，主打永續","f":"印度"},{"s":1548,"e":1619,"g":"q","k":"問答","t":"問定位","n":"同架上怎麼跟現有面霜區隔"},{"s":1619,"e":1737,"g":"i","k":"點子","t":"阿根廷竹盒","n":"竹製防曬容器，掛理膚寶水","f":"阿根廷"},{"s":1737,"e":1803,"g":"q","k":"問答","t":"問有效日期","n":"只答可用10次，沒答日期標哪"},{"s":1803,"e":1965,"g":"i","k":"點子","t":"印尼荷爾蒙","n":"生理期皮膚差；驗荷爾蒙客製精華","f":"印尼"},{"s":1965,"e":1995,"g":"q","k":"問答","t":"問精華款式","n":"一台三匣，依荷爾蒙調劑量"},{"s":1995,"e":2108,"g":"i","k":"點子","t":"義大利微針","n":"家用微針貼片機","f":"義大利"},{"s":2108,"e":2145,"g":"q","k":"問答","t":"問技術存在","n":"答市面沒同款，未證明做得到"},{"s":2145,"e":2270,"g":"i","k":"點子","t":"美國智慧秤","n":"智慧秤加RFID自動補貨","f":"美國"},{"s":2270,"e":2329,"g":"q","k":"問答","t":"問頭一千人","n":"頭一千個客人是誰，沒正面答"},{"s":2329,"e":2391,"g":"o","k":"頒獎","t":"準決賽回顧","n":"開獎前先看線上準決賽"},{"s":2391,"e":2461,"g":"o","k":"頒獎","t":"宣布冠軍","n":"綠：菲律賓；包容：墨西哥；科技：印尼"},{"s":2461,"e":2690,"g":"o","k":"受訪","t":"冠軍受訪","n":"三隊分享得獎感想"}],"src":"https://youtu.be/FfyDORU7UAY"},{"id":"32Zta_TG4KY","name":"三冠軍","sub":"2022","flag":"","grp":2,"a":0,"b":2660,"p":2660,"art":"","fa":0,"fb":2660,"est":false,"hook":"各位好，歡迎收看2022冠軍問答。","steal":["每個點子先 Google 查有沒有","三頁簡報：問題、解法、產品圖","補小型使用者調查，別只靠二手"],"avoid":"只用二手數據，沒做使用者調查","segs":[{"s":0,"e":84,"g":"o","k":"開場","t":"主持人開場","n":"萊雅主持人歡迎觀眾"},{"s":84,"e":398,"g":"n","k":"自介","t":"三冠軍自介","n":"各隊介紹自己與作品"},{"s":398,"e":560,"g":"c","k":"合作","t":"學到什麼能力","n":"團隊合作、傾聽；問有沒有吵過"},{"s":560,"e":688,"g":"i","k":"點子","t":"為在地需求","n":"解法要貼自己國家需求；補充匣"},{"s":688,"e":1008,"g":"i","k":"點子","t":"點子怎麼來","n":"各賽道評分標準與靈感（時間碼抽樣）"},{"s":1008,"e":1268,"g":"t","k":"技術","t":"技術怎麼做","n":"問複雜技術與創新（時間碼抽樣）"},{"s":1268,"e":1744,"g":"c","k":"合作","t":"巴黎與萊雅","n":"約咖啡建人脈；萊雅創新文化"},{"s":1744,"e":1818,"g":"c","k":"合作","t":"三頁簡報","n":"問題、解法、產品圖；少即是多"},{"s":1818,"e":1913,"g":"c","k":"合作","t":"管理三人隊","n":"各人帶不同強項；三人都一起做"},{"s":1913,"e":1967,"g":"c","k":"合作","t":"最想重來","n":"沒做小型使用者調查，只有二手資料"},{"s":1967,"e":2147,"g":"o","k":"願景","t":"勸猶豫的人","n":"沒什麼好輸，多學一點"},{"s":2147,"e":2208,"g":"i","k":"點子","t":"夠新嗎","n":"Google 找得到就不算新點子"},{"s":2208,"e":2468,"g":"c","k":"合作","t":"一分鐘影片","n":"影片給沒看過的人看，再補內容"},{"s":2468,"e":2660,"g":"o","k":"願景","t":"各給一句建議","n":"天空是極限；做自己；踏出第一步；要有韌性"}],"src":"https://youtu.be/32Zta_TG4KY"},{"id":"hL_yvj1G3HM","name":"Vada Pav","sub":"2025 印度冠軍","flag":"印度","grp":2,"a":0,"b":1715,"p":1715,"art":"","fa":0,"fb":1715,"est":false,"hook":"要去巴黎時，你家人的反應是什麼？","steal":["別愛上解法，愛上問題","投影片極簡，講清楚靠問答","先花20天研究問題再做解法"],"avoid":"太晚才找學長姐求助","segs":[{"s":0,"e":65,"g":"o","k":"開場","t":"精華預告","n":"別愛上解法；簡報要精簡；夢想大一點"},{"s":65,"e":221,"g":"n","k":"自介","t":"三人自介","n":"MBA 三人，因案例賽拿到實習邀約"},{"s":221,"e":312,"g":"c","k":"合作","t":"五關歷程","n":"1月開始、2月交件；實習期最難"},{"s":312,"e":478,"g":"i","k":"點子","t":"DM Gym","n":"男性美容題；潮流加便利，臉部修整器"},{"s":478,"e":555,"g":"c","k":"合作","t":"先研究問題","n":"20天研究問題、5天解法、5天簡報"},{"s":555,"e":651,"g":"c","k":"合作","t":"三人角色","n":"觀察者、發想者、魔鬼代言人"},{"s":651,"e":838,"g":"c","k":"合作","t":"愛上問題","n":"別愛解法；讀題目暗示；先做實地研究"},{"s":838,"e":947,"g":"c","k":"合作","t":"簡報極簡","n":"評審只有3分鐘；解法要一句話講清"},{"s":947,"e":1101,"g":"c","k":"合作","t":"先懂品牌","n":"點子要貼公司產品線，別超出題目"},{"s":1101,"e":1208,"g":"c","k":"合作","t":"自己的錯","n":"太晚找人幫忙；簡報一開始太長"},{"s":1208,"e":1317,"g":"o","k":"願景","t":"相信自己","n":"夢想大一點，沒什麼好輸"},{"s":1317,"e":1408,"g":"c","k":"合作","t":"報名平台","n":"報名門檻低，一個平台看所有比賽"},{"s":1408,"e":1530,"g":"c","k":"合作","t":"家人與私訊","n":"家人不信；賽後收到很多學弟妹私訊"},{"s":1530,"e":1715,"g":"o","k":"願景","t":"接下來","n":"即將入職；感謝與祝福"}],"src":"https://youtu.be/hL_yvj1G3HM"}],"cats":["錢從哪來","好不好用","怎麼做到","專家角色","差在哪","為什麼是你","永續包容","安全"],"qs":[{"c":3,"q":"醫師在你們的模式裡，是什麼位置？","a":"補足醫師，不跟醫師競爭","g":2,"who":"2019 印尼","v":"CcLzr_4NhMA","t":3407,"n":0},{"c":3,"q":"孩子該看醫師的時候，怎麼提醒家長？","a":"嚴重時 App 會通知，轉給固定看的醫師","g":1,"who":"2019 印尼","v":"CcLzr_4NhMA","t":3461,"n":0},{"c":3,"q":"第一次的診斷是怎麼做的？","a":"第一次由皮膚科醫師診斷；之後用自拍加皮膚諮詢追蹤脫皮、色素","g":null,"who":"2019 印度","v":"CcLzr_4NhMA","t":1142,"n":0},{"c":3,"q":"為什麼診斷放在藥局，不用 AI 在家做？","a":"兩種都能：藥局有藥師幫忙，附近沒藥局就用 App 掃描","g":null,"who":"2019 葡萄牙","v":"CcLzr_4NhMA","t":4128,"n":0},{"c":3,"q":"為什麼不由藥師或醫師來做，要做成家用裝置？","a":"怕 DNA 被別人掌控；在家做資料自己握著，也能重複測","g":null,"who":"2019 加拿大","v":"CcLzr_4NhMA","t":4902,"n":0},{"c":3,"q":"最後有專家把關嗎，還是全部交給科技？","a":"調香師看過配方再調整，不滿意可以退回","g":1,"who":"2026 紐澳","v":"9pLMFziePBg","t":397,"n":0},{"c":3,"q":"數位化之後，怎麼讓髮型師仍是主角？","a":"設備幫髮型師看見肉眼難辨的細節，他仍是主角，還能進修","g":null,"who":"2024 印度決賽｜Namaste L'Oréal(Ariel)","v":"LidkGBQq4_c","t":1049,"n":1},{"c":3,"q":"如果機器會搶走我的工作，我為什麼要用？","a":"髮型師參與解讀資料、按摩、洗頭與居家方案，不只是推薦","g":null,"who":"2024 印度決賽｜K Thomas(Captivate)","v":"LidkGBQq4_c","t":3265,"n":1},{"c":3,"q":"怎麼讓髮型師和顧客一起參與決策？","a":"用髮質資料一起討論需求；同款療程的客人可在社群交流","g":null,"who":"2024 印度決賽｜Namaste L'Oréal(Ariel)","v":"LidkGBQq4_c","t":764,"n":1},{"c":3,"q":"結果仰賴技術，髮型師的專業如何發揮？","a":"髮型師決定配色與分區，App 提示各處溫度，也供同行交流","g":null,"who":"2024 印度決賽｜Wall Street Gals(變色染髮)","v":"LidkGBQq4_c","t":2216,"n":1},{"c":3,"q":"誰來把妝畫出來？","a":"客戶是沙龍與高級化妝師，賣給他們，由他們替新娘化妝","g":1,"who":"2023 印度決賽｜Brand Setters(Allure)","v":"1IMmeB4b2hc","t":1286,"n":1},{"c":0,"q":"為什麼先選泰國和美國上市？","a":"新興與成熟市場各選一個，團隊稱兩地盛行率都高。","g":1,"who":"2019 印尼","v":"CcLzr_4NhMA","t":3535,"n":0},{"c":0,"q":"訂閱怎麼運作？醫師賣還是品牌賣？","a":"病人訂補充包；醫師推薦、設定，由萊雅通路獨家賣","g":null,"who":"2019 印度","v":"CcLzr_4NhMA","t":1324,"n":0},{"c":0,"q":"現在有多少產品有這種標籤？頭一千個客人是誰？","a":"舉 Uniqlo 與 Nike 為例，沒有說明第一批客人。","g":0,"who":"2022 美國","v":"FfyDORU7UAY","t":2263,"n":0},{"c":0,"q":"成本多少？這麼多科技，怎麼控制？","a":"團隊估毛利約七成，理由是只補內瓶。未提出成本金額。","g":0,"who":"2026 印尼","v":"7UVfAZsNi7s","t":370,"n":0},{"c":0,"q":"若成本過高，產品、價格、通路、推廣先犧牲哪項？","a":"提議在越南量產、降低材料成本，未指明捨棄哪項。","g":0,"who":"2026 越南","v":"66GYeOB5C1A","t":401,"n":0},{"c":0,"q":"只能用在皮膚上，還是包包外套也行？","a":"哪裡都可以，摩擦生熱就會香","g":1,"who":"2026 越南","v":"66GYeOB5C1A","t":290,"n":0},{"c":0,"q":"放在哪裡賣？怎麼跟架上的面霜區隔？","a":"用會員點數吸引人換，承認會搶自家生意","g":1,"who":"2022 印度","v":"FfyDORU7UAY","t":1556,"n":0},{"c":0,"q":"設備怎麼取得？對沙龍划算嗎？","a":"設備 2.5 萬盧比；客單 1,000 升到 1,250，百人升級一兩月回本","g":null,"who":"2024 印度決賽｜Namaste L'Oréal(Ariel)","v":"LidkGBQq4_c","t":922,"n":1},{"c":0,"q":"這價格市場會接受嗎？","a":"兩台 16,500 歐，只占開高級沙龍成本 3.6%；還省試妝耗材","g":2,"who":"2023 印度決賽｜Brand Setters(Allure)","v":"1IMmeB4b2hc","t":1587,"n":1},{"c":0,"q":"一台多少錢？每家店都裝嗎？","a":"每台約 8,250 歐，稱 8.4 個月回本；借 ModiFace 省成本","g":2,"who":"2023 印度決賽｜Brand Setters(Allure)","v":"1IMmeB4b2hc","t":1483,"n":1},{"c":0,"q":"髮型師買得起嗎？","a":"誠實說還沒算完；學院省下的假髮錢可抵，量產後會降價","g":1,"who":"2023 印度決賽｜Harry Styles(智慧梳)","v":"1IMmeB4b2hc","t":3068,"n":1},{"c":0,"q":"原本想賣一般人，為什麼放棄？","a":"賣給消費者會搶萊雅合作髮型師的生意；等 DIY 市場成熟再做","g":2,"who":"2023 印度決賽｜Harry Styles(智慧梳)","v":"1IMmeB4b2hc","t":3218,"n":1},{"c":0,"q":"除了教學，有第二個用途嗎？","a":"原本想做給一般人自己剪（如瀏海），後來才收窄成訓練用","g":null,"who":"2023 印度決賽｜Harry Styles(智慧梳)","v":"1IMmeB4b2hc","t":3173,"n":1},{"c":0,"q":"消費者櫃子裡有很多牌子，別家的怎麼辦？","a":"說野心是日後全部轉成萊雅用戶，從護膚彩妝再擴到護髮","g":0,"who":"2023 印度決賽｜Luminion(AIM)","v":"1IMmeB4b2hc","t":776,"n":1},{"c":0,"q":"以印度的規模和成本，怎麼擴大？","a":"萊雅出開發費，髮型師免費下載，店家只付維護，沿用現有沙龍網","g":null,"who":"2024 印度決賽｜Lime Cooks(Sonora)","v":"LidkGBQq4_c","t":1460,"n":1},{"c":0,"q":"除了沙龍，怎麼讓消費者願意用？","a":"與視障服務機構合作，邀會員到店體驗並回饋","g":null,"who":"2024 印度決賽｜Lime Cooks(Sonora)","v":"LidkGBQq4_c","t":1583,"n":1},{"c":0,"q":"如何讓店內體驗延伸到線上平台？","a":"App 讓髮型師分享作品；日後開放到店顧客發文","g":null,"who":"2024 印度決賽｜Wall Street Gals(變色染髮)","v":"LidkGBQq4_c","t":2068,"n":1},{"c":0,"q":"除了處理問題，怎麼提高客單價？","a":"以資料建立信任，髮型師據此推進階療程，並管理顧客關係","g":null,"who":"2024 印度決賽｜Bav(掃描整合App)","v":"LidkGBQq4_c","t":2650,"n":1},{"c":0,"q":"第一個試點市場在哪裡？","a":"先進印度高端沙龍整合掃描器（約 4.5 萬家），再推中價位店","g":null,"who":"2024 印度決賽｜Bav(掃描整合App)","v":"LidkGBQq4_c","t":2707,"n":1},{"c":0,"q":"預測沙龍營收大增，關鍵假設是什麼？","a":"拿孟買一間店的帳算：買 10 萬盧比掃描器約 4.5 個月回本","g":null,"who":"2024 印度決賽｜Bav(掃描整合App)","v":"LidkGBQq4_c","t":2909,"n":1},{"c":0,"q":"護理僅占營收兩成多，如何成長到三倍？","a":"護理接受率 10% 升到 15%，單價 1,600 高於剪髮 350；沒推出三倍","g":null,"who":"2024 印度決賽｜Bav(掃描整合App)","v":"LidkGBQq4_c","t":2991,"n":1},{"c":0,"q":"如何拓展沙龍以外的通路？設備來源和成本呢？","a":"擴到 SPA、度假村；機器交韓國代工、低價供機再分潤；沒報單價","g":null,"who":"2024 印度決賽｜K Thomas(Captivate)","v":"LidkGBQq4_c","t":3578,"n":1},{"c":0,"q":"要正式上線，最核心的功能是什麼？","a":"用店內智慧鏡預覽髮型，減少選擇負擔，也給髮型師步驟指引","g":null,"who":"2024 印度決賽｜Here and There(Lumi)","v":"LidkGBQq4_c","t":4052,"n":1},{"c":0,"q":"要怎麼推廣、讓人開始用？","a":"先在大城市高端沙龍設自助機、投績效廣告，再進二三線城市","g":null,"who":"2024 印度決賽｜Here and There(Lumi)","v":"LidkGBQq4_c","t":4167,"n":1},{"c":0,"q":"大家已經戴很多裝置，怎麼讓人想再多一個？","a":"稱痛點本就存在（忘記補香、噴太濃），將找名人帶動；強調是首飾不是3C","g":null,"who":"2026 哥倫比亞決賽｜Omni Kinetic","v":"XRJxKae7dC8","t":1257,"n":1},{"c":0,"q":"消費者要花多少錢？","a":"充電座約 45 美元，裝置一次買、香水按用量訂閱；沒報整組價","g":null,"who":"2026 哥倫比亞決賽｜Omni Kinetic","v":"XRJxKae7dC8","t":1566,"n":1},{"c":0,"q":"除了愛科技的人，誰會買？","a":"25–45 歲、高收入、關心健康數據的各性別使用者","g":null,"who":"2026 哥倫比亞決賽｜Elan Collective(香水戒指)","v":"XRJxKae7dC8","t":2196,"n":1},{"c":0,"q":"測一次就夠了，為什麼要測第二次？","a":"在店內測完直接試香；膚質與旅行情境會變，可再測；沒說清收入","g":null,"who":"2026 哥倫比亞決賽｜Looks ID(蘭蔻貼片)","v":"XRJxKae7dC8","t":3999,"n":1},{"c":0,"q":"之後要收費嗎？","a":"對使用者免費，盼提高回購；另設社群空間","g":null,"who":"2026 哥倫比亞決賽｜Looks ID(蘭蔻貼片)","v":"XRJxKae7dC8","t":4212,"n":1},{"c":0,"q":"補充包多少錢？","a":"補充匣成本約 25 歐元，以 Prada Paradoxe 為基準，隨香水浮動","g":null,"who":"2026 哥倫比亞決賽｜Bogaru(Silage Veil)","v":"XRJxKae7dC8","t":4640,"n":1},{"c":0,"q":"消費者自己選嗎？生意怎麼做？","a":"情緒測驗配對藝術家與香水；先試 4 位藝術家、4 款香水；沒說收入","g":null,"who":"2026 哥倫比亞決賽｜Sina(Entoa)","v":"XRJxKae7dC8","t":5288,"n":1},{"c":1,"q":"照片沒進步的時候，怎麼讓人繼續用？","a":"App 推播提醒自拍；沒拍有週報；曲線往下就回診","g":null,"who":"2019 印度","v":"CcLzr_4NhMA","t":1409,"n":0},{"c":1,"q":"孩子忍住不抓，能不能給他獎勵？","a":"提到動作感測，並建議用手環播放媽媽的聲音。","g":2,"who":"2019 印尼","v":"CcLzr_4NhMA","t":3338,"n":0},{"c":1,"q":"戴著睡覺，會不會很大、很怪？","a":"像一般貼片，從鼻樑到臉頰，不像晶片，也不大","g":null,"who":"2019 美國","v":"CcLzr_4NhMA","t":2807,"n":0},{"c":1,"q":"什麼時候用？每天用嗎？","a":"晚上用約 8 小時，凝膠兩週每晚；時差旅行可帶","g":null,"who":"2019 美國","v":"CcLzr_4NhMA","t":2696,"n":0},{"c":1,"q":"多久要做一次？","a":"棉棒一次性，藥局可加購；建議一年用一到兩次","g":null,"who":"2019 加拿大","v":"CcLzr_4NhMA","t":4786,"n":0},{"c":1,"q":"這麼小一支，擦得了整張臉嗎？能用幾次？","a":"原型偏薄，實品會大一點（2.5 公分）；一支撐約五週","g":null,"who":"2019 葡萄牙","v":"CcLzr_4NhMA","t":4031,"n":0},{"c":1,"q":"為什麼是這個大小、這個形狀？","a":"要好帶、好握像鵝卵石；3D 列印原型比實品大","g":null,"who":"2019 印度","v":"CcLzr_4NhMA","t":1257,"n":0},{"c":1,"q":"只有一種質地、一種香味，怎麼讓人滿意？","a":"只做一款求有效；之後可加購質地、香味膠囊","g":null,"who":"2019 德國","v":"CcLzr_4NhMA","t":2101,"n":0},{"c":1,"q":"有親自見過視障顧客嗎？他們怎麼說？","a":"和 25 位視障者待一整天，了解他們怎麼感受顏色，據此做語音描述","g":null,"who":"2024 印度決賽｜Lime Cooks(Sonora)","v":"LidkGBQq4_c","t":1692,"n":1},{"c":1,"q":"多重？在家裡好搬嗎？","a":"約 5 公斤，有點重，之後會縮小","g":1,"who":"2026 中國","v":"Wb_3nvGuPhE","t":269,"n":0},{"c":1,"q":"到底怎麼重貼？這裡我沒聽懂","a":"說明磁吸香匣的更換方式，沒說清楚膠帶如何重貼。","g":0,"who":"2026 韓國","v":"LqLfQwKSFEw","t":394,"n":0},{"c":1,"q":"三種用完，能換成完全不同的三種嗎？","a":"先說可以，後面答非所問","g":0,"who":"2026 印尼","v":"7UVfAZsNi7s","t":341,"n":0},{"c":1,"q":"看了示範，還想更懂怎麼用","a":"拆成蓋子、底座、塗頭；手不靈活的人頭部帶動調角度","g":2,"who":"2022 墨西哥","v":"FfyDORU7UAY","t":1227,"n":0},{"c":1,"q":"我會看有效日期，你的匣子標在哪？","a":"只答可以用 10 次","g":0,"who":"2022 阿根廷","v":"FfyDORU7UAY","t":1737,"n":0},{"c":1,"q":"三款精華是三選一，還是很多款？","a":"一台三匣，每天照荷爾蒙調劑量","g":2,"who":"2022 印尼","v":"FfyDORU7UAY","t":1965,"n":0},{"c":1,"q":"不知道妝要濃要淡，它能幫忙決定嗎？","a":"靠集結各國妝容手冊：今天韓系、明天濃妝，一站選齊","g":null,"who":"2023 印度決賽｜Luminion(AIM)","v":"1IMmeB4b2hc","t":860,"n":1},{"c":1,"q":"會連衣服一起建議嗎？","a":"目前只做妝容；連衣服要等日後與設計師合作","g":1,"who":"2023 印度決賽｜Brand Setters(Allure)","v":"1IMmeB4b2hc","t":1441,"n":1},{"c":1,"q":"除了衣服，有考慮膚色嗎？","a":"AI 同時看衣服顏色與膚色，並行給建議；基本版只校正網站顏色","g":null,"who":"2023 印度決賽｜Aphrodite(Color Vision)","v":"1IMmeB4b2hc","t":1895,"n":1},{"c":1,"q":"大家看衣服還是看膚色挑？你有研究嗎？","a":"說沒有公開研究，只憑自己的初步訪調：衣服與膚色都會看","g":0,"who":"2023 印度決賽｜Aphrodite(Color Vision)","v":"1IMmeB4b2hc","t":2098,"n":1},{"c":1,"q":"能延伸到夜間保養嗎？","a":"用戶上傳手上產品，系統找缺口補齊；可延伸夜間與外出流程","g":null,"who":"2023 印度決賽｜Goldilocks(Lori)","v":"1IMmeB4b2hc","t":2694,"n":1},{"c":1,"q":"我不敢用，怎麼克服害怕？","a":"附 VR 頭盔，先在自己頭型的虛擬模型上練；AR 也指示下刀處","g":1,"who":"2023 印度決賽｜Harry Styles(智慧梳)","v":"1IMmeB4b2hc","t":3279,"n":1},{"c":1,"q":"有附練習用的假髮嗎？","a":"可當促銷贈品附假髮；梳齒可拆，適應各種髮質","g":null,"who":"2023 印度決賽｜Harry Styles(智慧梳)","v":"1IMmeB4b2hc","t":3449,"n":1},{"c":1,"q":"App 支援其他語言嗎？","a":"有多語言選項，照顧不懂英語的顧客","g":null,"who":"2024 印度決賽｜Lime Cooks(Sonora)","v":"LidkGBQq4_c","t":1819,"n":1},{"c":1,"q":"歷史紀錄可能讓人重複舊選擇，如何鼓勵嘗試？","a":"掃描找出過去沒發現的問題（如頭皮裂紋），給人嘗試新護理的理由","g":null,"who":"2024 印度決賽｜Bav(掃描整合App)","v":"LidkGBQq4_c","t":2585,"n":1},{"c":1,"q":"顧客離店後，怎麼維持互動？","a":"離店後用電子郵件提醒與居家護理建議保持聯繫，補充瓶拉回顧客","g":null,"who":"2024 印度決賽｜K Thomas(Captivate)","v":"LidkGBQq4_c","t":3351,"n":1},{"c":1,"q":"除了顧客管理，如何幫髮型師和客人跟上流行？","a":"依流行髮型開課認證；髮型師展示作品，客人可看附近店家實例","g":null,"who":"2024 印度決賽｜Here and There(Lumi)","v":"LidkGBQq4_c","t":4236,"n":1},{"c":1,"q":"膠囊自己能換嗎？","a":"先說不能自己換，要找服務點；稍後說第二階段可在家換","g":null,"who":"2026 哥倫比亞決賽｜Elan Collective(香水戒指)","v":"XRJxKae7dC8","t":2093,"n":1},{"c":1,"q":"一顆能用幾次？","a":"容量 0.7–0.8 mL，每次 0.01–0.02，約撐 23–25 天","g":null,"who":"2026 哥倫比亞決賽｜Elan Collective(香水戒指)","v":"XRJxKae7dC8","t":2135,"n":1},{"c":1,"q":"還要跑去店裡換，不方便吧？","a":"初期靠門市、機場補充站；第二階段才訂閱宅配、在家自換","g":null,"who":"2026 哥倫比亞決賽｜Elan Collective(香水戒指)","v":"XRJxKae7dC8","t":2370,"n":1},{"c":1,"q":"想換別的牌子，怎麼換？","a":"同一個塗抹器，換不同品牌的補充匣","g":null,"who":"2026 哥倫比亞決賽｜Bogaru(Silage Veil)","v":"XRJxKae7dC8","t":4700,"n":1},{"c":2,"q":"手環到底怎麼偵測濕疹？","a":"列酸鹼、動作、溫濕度感測器，承認原型弱、受成本限","g":0,"who":"2019 印尼","v":"CcLzr_4NhMA","t":3594,"n":0},{"c":2,"q":"你量的指標，跟皮膚的關聯怎麼確認？","a":"說跟 My Skin Track UV 互補：它看外在，我們看體內基因傾向","g":null,"who":"2019 加拿大","v":"CcLzr_4NhMA","t":4724,"n":0},{"c":2,"q":"電從哪裡來？電池在哪？","a":"貼片內有微電池，加熱 1 度讓皮膚更好吸收","g":null,"who":"2019 美國","v":"CcLzr_4NhMA","t":2617,"n":0},{"c":2,"q":"瓶子裡怎麼混合的？","a":"中間底霜，周圍膠囊裝濃縮液，液壓泵出混合","g":null,"who":"2019 德國","v":"CcLzr_4NhMA","t":1948,"n":0},{"c":2,"q":"要幾種成分，才夠處理你說的問題？","a":"先用 8 種濃縮液，說可涵蓋各種膚況；之後當平台","g":null,"who":"2019 德國","v":"CcLzr_4NhMA","t":2055,"n":0},{"c":2,"q":"這種新用法，怎麼確保香味夠強？","a":"先承認不如酒精香水，換來預估 8 到 12 小時","g":2,"who":"2026 美國","v":"z57pD1V6qH0","t":250,"n":0},{"c":2,"q":"背後是什麼技術？用哪一種模型？","a":"提到 ModiFace 與調香師的分工，未指明基礎模型。","g":0,"who":"2026 紐澳","v":"9pLMFziePBg","t":322,"n":0},{"c":2,"q":"從一張圖，怎麼想像出氣味？","a":"讀出照片細節，對到 10 個主香調","g":1,"who":"2026 紐澳","v":"9pLMFziePBg","t":221,"n":0},{"c":2,"q":"技術是什麼？噴墨列印嗎？","a":"團隊說是混入化妝品墨水的微膠囊，摩擦生熱釋香。","g":2,"who":"2026 越南","v":"66GYeOB5C1A","t":241,"n":0},{"c":2,"q":"擴散技術是什麼？","a":"九個膠囊各以管路送至上方混合，說明最終版採壓電式擴香。","g":2,"who":"2026 中國","v":"Wb_3nvGuPhE","t":221,"n":0},{"c":2,"q":"香味怎麼擴散進去？能翻回那頁嗎？","a":"手機啟動核心、銀奈米線加熱，未說清楚如何停止釋香。","g":1,"who":"2026 韓國","v":"LqLfQwKSFEw","t":240,"n":0},{"c":2,"q":"你說第五層很重要，可以解釋嗎？","a":"隊伍解釋仿壁虎黏著層。此段可能是隊內交棒。","g":null,"who":"2026 韓國（提問者待核）","v":"LqLfQwKSFEw","t":321,"n":0},{"c":2,"q":"相機怎麼判斷畫對沒有？","a":"用對和錯的照片訓練，再用語音回饋","g":1,"who":"2022 法國","v":"FfyDORU7UAY","t":850,"n":0},{"c":2,"q":"自己做微針，這技術已經有了嗎？","a":"承認微針已有，說自家針尖特別、市面沒有；沒證明做得到","g":0,"who":"2022 義大利","v":"FfyDORU7UAY","t":2108,"n":0},{"c":2,"q":"靠什麼做到客製？","a":"說用大量資料訓練神經網路與機器學習，讓對話個人化","g":0,"who":"2023 印度決賽｜Luminion(AIM)","v":"1IMmeB4b2hc","t":755,"n":1},{"c":2,"q":"廠商沒生產那個顏色，怎麼辦？","a":"只推萊雅現有的產品；稱個人化對一般人也有用","g":1,"who":"2023 印度決賽｜Aphrodite(Color Vision)","v":"1IMmeB4b2hc","t":1956,"n":1},{"c":2,"q":"翻譯能精確傳達每個選項的意思嗎？","a":"翻成當地口語與方言，不逐字機翻","g":null,"who":"2024 印度決賽｜Lime Cooks(Sonora)","v":"LidkGBQq4_c","t":1830,"n":1},{"c":2,"q":"髮根顯色較快，各店溫度又不同，怎麼穩定結果？","a":"智慧器具由 App 控溫，稱可均勻；近頭皮差異與各店標準沒細答","g":null,"who":"2024 印度決賽｜Wall Street Gals(變色染髮)","v":"LidkGBQq4_c","t":2130,"n":1},{"c":2,"q":"一台機器真能完成塗抹、沖洗等步驟嗎？","a":"流程固定：選療程、機器分配精華、移開罩體按摩、再合上蒸洗","g":null,"who":"2024 印度決賽｜K Thomas(Captivate)","v":"LidkGBQq4_c","t":3476,"n":1},{"c":2,"q":"如何串起品牌、顧客與髮型師的操作資料？","a":"做兩個介面：顧客看作品，專業端有訓練與 AI 助手；萊雅後台追蹤","g":null,"who":"2024 印度決賽｜Here and There(Lumi)","v":"LidkGBQq4_c","t":4318,"n":1},{"c":2,"q":"我沒懂，為什麼需要它？","a":"答：像手錶加噴頭的分配器，零件已有、組合是新的；評審指出只有原型","g":null,"who":"2026 哥倫比亞決賽｜Omni Kinetic","v":"XRJxKae7dC8","t":1192,"n":1},{"c":2,"q":"怎麼量出該放多少？","a":"手環或戒指資料加位置、行程，由數位大腦決定微劑量；可自動、習慣或手動","g":null,"who":"2026 哥倫比亞決賽｜Omni Kinetic","v":"XRJxKae7dC8","t":1400,"n":1},{"c":2,"q":"知道我的酸鹼值，怎麼知道我喜歡？","a":"另問口味偏好，再參考其他顧客的行為與回饋推薦","g":null,"who":"2026 哥倫比亞決賽｜Looks ID(蘭蔻貼片)","v":"XRJxKae7dC8","t":4127,"n":1},{"c":2,"q":"你說是貼片又說是裝置，到底是什麼？","a":"裝置是外盒，補充匣內 240 片香片；三種微膠囊分段釋香","g":null,"who":"2026 哥倫比亞決賽｜Bogaru(Silage Veil)","v":"XRJxKae7dC8","t":4600,"n":1},{"c":2,"q":"盒子裡到底有什麼？直接講","a":"書盒內有香水、香蠟與刷具，搭配藝術家創作；很晚才講清楚","g":null,"who":"2026 哥倫比亞決賽｜Sina(Entoa)","v":"XRJxKae7dC8","t":5140,"n":1},{"c":2,"q":"那裡面有沒有技術？","a":"承認蠟沒有科技，只增強香氣並與藝術品融為一體","g":null,"who":"2026 哥倫比亞決賽｜Sina(Entoa)","v":"XRJxKae7dC8","t":5224,"n":1},{"c":4,"q":"我為什麼不買 23andMe，要買你的？","a":"比過：23andMe 很籠統不針對皮膚；專科看診太貴","g":null,"who":"2019 加拿大","v":"CcLzr_4NhMA","t":4833,"n":0},{"c":4,"q":"為什麼要用科技？給她一本型錄不行嗎？","a":"說型錄看不到畫在自己臉上的樣子；AI 能真實預覽、省試妝耗材","g":1,"who":"2023 印度決賽｜Brand Setters(Allure)","v":"1IMmeB4b2hc","t":1370,"n":1},{"c":4,"q":"大家想從裡面解決，你只是蓋住，怎麼辦？","a":"有卸妝模式防殘妝爆痘；另用 CNN 分析膚況、推薦保養","g":0,"who":"2023 印度決賽｜Goldilocks(Lori)","v":"1IMmeB4b2hc","t":2587,"n":1},{"c":4,"q":"市面上已經有了，你們差在哪？","a":"圖案自己設計，香味隨時啟動","g":1,"who":"2026 越南","v":"66GYeOB5C1A","t":371,"n":0},{"c":4,"q":"它比店裡的美容顧問好在哪？","a":"在家就能用、有多種語言；疫情後電商普及，也多一條賣貨管道","g":1,"who":"2023 印度決賽｜Luminion(AIM)","v":"1IMmeB4b2hc","t":940,"n":1},{"c":4,"q":"跟 ModiFace 差在哪？","a":"把網頁圖片依色覺類型位移校正，讓人分得出相近紅色，再加推薦","g":null,"who":"2023 印度決賽｜Aphrodite(Color Vision)","v":"1IMmeB4b2hc","t":2038,"n":1},{"c":4,"q":"別人做一樣的怎麼辦？","a":"能試整臉妝而非單品；卸妝、練習模式是新功能；再靠社群養忠誠","g":0,"who":"2023 印度決賽｜Goldilocks(Lori)","v":"1IMmeB4b2hc","t":2756,"n":1},{"c":4,"q":"市場已有便宜的同類工具，你們差在哪？","a":"說現有產品只有 3 項指標，自家 10 多項，做成整合各家掃描器的平台","g":null,"who":"2024 印度決賽｜Bav(掃描整合App)","v":"LidkGBQq4_c","t":2770,"n":1},{"c":4,"q":"為什麼不繼續噴霧，要改用香片？","a":"早上照噴，外出用香片補香，不必帶整瓶；稱市面上沒有同款","g":null,"who":"2026 哥倫比亞決賽｜Bogaru(Silage Veil)","v":"XRJxKae7dC8","t":4741,"n":1},{"c":5,"q":"為什麼先做黑眼圈，不做濕疹？","a":"美國熬夜文化，大家花很多時間遮黑眼圈；想顧心理也顧外觀","g":null,"who":"2019 美國","v":"CcLzr_4NhMA","t":2862,"n":0},{"c":5,"q":"為什麼叫這個名字？","a":"捕捉萃取不出的花，也反諷人捉不住","g":2,"who":"2026 美國","v":"z57pD1V6qH0","t":225,"n":0},{"c":5,"q":"為什麼選這個品牌？除了你們喜歡","a":"它每一款本來就是一段記憶","g":2,"who":"2026 中國","v":"Wb_3nvGuPhE","t":296,"n":0},{"c":5,"q":"名字符合你們的理念嗎？","a":"反無聊，從最簡單的一條線開始","g":2,"who":"2026 越南","v":"66GYeOB5C1A","t":321,"n":0},{"c":5,"q":"你們怎麼保住奢華感？","a":"提出法拉利車隊及 Bad Bunny 聯名、瓶腔客製，未說明服務或材質。","g":0,"who":"2026 印尼","v":"7UVfAZsNi7s","t":260,"n":0},{"c":5,"q":"你們三個都走錯教室嗎？","a":"兩人先報名，覺得需要男生視角，找不熟的男同學補位","g":2,"who":"2025 智利｜CapiLab(RegrowMen)","v":"oKcW3lC6kl0","t":259,"n":0},{"c":5,"q":"為什麼掛這個品牌，不掛奢華的？","a":"最初只做 YSL，萊雅團隊建議改成可換不同品牌","g":null,"who":"2026 哥倫比亞決賽｜Elan Collective(香水戒指)","v":"XRJxKae7dC8","t":2343,"n":1},{"c":5,"q":"為什麼先選 Lancôme？","a":"選蘭蔻：有暢銷香水，也有測膚科技，消費者信任它的科技","g":null,"who":"2026 哥倫比亞決賽｜Looks ID(蘭蔻貼片)","v":"XRJxKae7dC8","t":3952,"n":1},{"c":5,"q":"這是新品牌還是現有品牌？","a":"是新品牌，沿用集團既有原料與技術","g":null,"who":"2026 哥倫比亞決賽｜Sina(Entoa)","v":"XRJxKae7dC8","t":5245,"n":1},{"c":6,"q":"只為環保，沒人會帶空瓶回來，誘因呢？","a":"補充 39 歐，比起始包便宜很多，用價差誘因","g":null,"who":"2019 德國","v":"CcLzr_4NhMA","t":1890,"n":0},{"c":6,"q":"小塑膠盒難回收，怎麼算零廢棄？","a":"隊伍說濕巾會溶解，盒子用回收塑膠，一年四瓶改成一盒加三包補充。","g":2,"who":"2022 菲律賓","v":"FfyDORU7UAY","t":1390,"n":0},{"c":6,"q":"包容是不是最後才硬加上去的？","a":"說永續與包容是兩大重點；有語音指導，真人「當我的造型師」輔助","g":0,"who":"2023 印度決賽｜Goldilocks(Lori)","v":"1IMmeB4b2hc","t":2502,"n":1},{"c":6,"q":"你說到身障者，怎麼幫到他們？","a":"舉關節炎的祖母：用手指點取，不必按噴頭","g":null,"who":"2026 哥倫比亞決賽｜Bogaru(Silage Veil)","v":"XRJxKae7dC8","t":4552,"n":1},{"c":6,"q":"體貼別人很好，那對自己呢？","a":"先談活力或浪漫，再回到體貼他人，未交代具體成分。","g":0,"who":"2026 韓國","v":"LqLfQwKSFEw","t":327,"n":0},{"c":6,"q":"色盲看起來好看，一般人看也好看嗎？","a":"推薦只比對膚色與衣服，與有無色盲無關；差別在讓色盲者有自主感","g":null,"who":"2023 印度決賽｜Aphrodite(Color Vision)","v":"1IMmeB4b2hc","t":2161,"n":1},{"c":6,"q":"是補充瓶，還是用一次就丟？","a":"想過，但時間不夠沒做","g":0,"who":"2022 德奧","v":"FfyDORU7UAY","t":1075,"n":0},{"c":6,"q":"永續計畫也會透過 App 教給顧客嗎？","a":"先說會，再改口：App 只給髮型師，顧客改收電子郵件提醒","g":null,"who":"2024 印度決賽｜K Thomas(Captivate)","v":"LidkGBQq4_c","t":3413,"n":1},{"c":6,"q":"設計這套服務時，如何考量永續？","a":"先用永續包裝；之後依地區追蹤水質與空氣品質，供開發與建議","g":null,"who":"2024 印度決賽｜Here and There(Lumi)","v":"LidkGBQq4_c","t":3969,"n":1},{"c":7,"q":"微針可能屬醫療器材，平價品牌怎麼處理？","a":"查過法規：針長 0.5 公釐以下可賣（未另行查證）","g":2,"who":"2025 智利｜CapiLab(RegrowMen)","v":"oKcW3lC6kl0","t":228,"n":0},{"c":7,"q":"成分會不會跑到更深的皮膚？怎麼控制？","a":"只加熱約 1 度，說精華只停在表層；沒說怎麼驗證","g":null,"who":"2019 美國","v":"CcLzr_4NhMA","t":2760,"n":0},{"c":7,"q":"你們有使用者資料，法律問題怎麼處理？","a":"運算都在手機上做，資料不離開手機","g":null,"who":"2019 德國","v":"CcLzr_4NhMA","t":2027,"n":0},{"c":2,"q":"個人化是怎麼做到的？","a":"紅綠藍三種 LED、聲波速度和次數由醫師設；看週報再調整","who":"2019 印度","v":"CcLzr_4NhMA","t":1197,"g":null,"n":0},{"c":6,"q":"為什麼取名 Coral（珊瑚）？","a":"機身含 20% 海灘塑膠，用名字提醒海洋塑膠問題","who":"2019 印度","v":"CcLzr_4NhMA","t":1366,"g":null,"n":0},{"c":1,"q":"會依我過去用的滿意度調整建議嗎？","a":"每次再量一次，App 看結果學習，成為你專屬的模型","who":"2019 德國","v":"CcLzr_4NhMA","t":1978,"g":null,"n":0},{"c":1,"q":"一支保濕棒能用幾次？","a":"約 35 次、五週；拿萊雅現有固態棒自測，幾乎沒少","who":"2019 葡萄牙","v":"CcLzr_4NhMA","t":4062,"g":null,"n":0},{"c":7,"q":"固態的產品怎麼保持乾淨？","a":"旋轉式加蓋子，不用手碰，直接塗臉，減少污染","who":"2019 葡萄牙","v":"CcLzr_4NhMA","t":4101,"g":null,"n":0},{"c":4,"q":"語音比起 App，多了什麼好處？","a":"大家常不知道怎麼用，直接問 Penny 就告訴你用什麼、怎麼用","who":"2019 葡萄牙","v":"CcLzr_4NhMA","t":4174,"g":null,"n":0},{"c":2,"q":"你們測的是蛋白質還是表觀基因？","a":"四個皮膚指標（抗氧化、膠原生成等）；說這些基因關聯別的產業已證實","who":"2019 加拿大","v":"CcLzr_4NhMA","t":4644,"g":null,"n":0}]}, F=D.films, $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)'), phone=matchMedia('(max-width:719px)');
+const TRI='<svg class="tri" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.2v11.6a.8.8 0 0 0 1.2.7l9.3-5.8a.8.8 0 0 0 0-1.4L4.7 1.5a.8.8 0 0 0-1.2.7Z" fill="currentColor"/></svg>';
+const mmss=s=>{s=Math.max(0,Math.round(s));return (s/60|0)+':'+String(s%60).padStart(2,'0')};
+const nw=s=>s.replace(/([0-9][0-9.,]*%? ?[一-鿿]{0,2})/g,'<span class="nw">$1</span>');
+const yt=(id,t)=>`https://www.youtube.com/watch?v=${id}&t=${t}s`;
+Object.assign(FLAG,{澳洲:[FLAG.紐澳[0]],
+ 德奧:['<path d="M0 0H24V5.4H0Z" fill="#2b2b2f"/><path d="M0 5.3H24V10.7H0Z" fill="#c8303c"/><path d="M0 10.6H24V16H0Z" fill="#f0c04a"/>'],
+ 墨西哥:[box('#fff')+'<rect width="8" height="16" fill="#2f7a55"/><rect x="16" width="8" height="16" fill="#c8303c"/><circle cx="12" cy="8" r="2.1" fill="#9a6b3c"/>'],
+ 印度:[box('#fff')+'<rect width="24" height="5.4" fill="#ee9b46"/><rect y="10.6" width="24" height="5.4" fill="#3b8a50"/><circle cx="12" cy="8" r="2" fill="none" stroke="#2a4b94" stroke-width=".9"/>'],
+ 阿根廷:[box('#fff')+'<rect width="24" height="5.3" fill="#85b9e0"/><rect y="10.7" width="24" height="5.3" fill="#85b9e0"/><circle cx="12" cy="8" r="1.9" fill="#eab64a"/>'],
+ 義大利:[box('#fff')+'<rect width="8" height="16" fill="#2f8a55"/><rect x="16" width="8" height="16" fill="#c8303c"/>']});
+
+/* ── 離線時的畫面：作品本人，或三個人入鏡 ── */
+const SK=['#f3cdb4','#e0a883','#f6d8c4','#c98f6c','#efc3a5'],HA=['#3d2a35','#5a3a2c','#2c2a35','#7a4f39','#463142'],BG=['#DCE5EC','#EADDE3','#D6E5E0','#F0E4D3','#E2DFEE','#F1DEDA'];
+const crew=i=>{const b=BG[i%6],body=(x,y,c)=>`<path d="M${x-62} 280C${x-60} ${y+50} ${x-30} ${y+40} ${x} ${y+40}S${x+60} ${y+50} ${x+62} 280Z" fill="${matte(c)}"/>`;
+ const m=(x,y,k,c)=>body(x,y,c)+face(x,y,.92,SK[(i+k)%5],HA[(i*2+k)%5]);
+ return `<rect width="480" height="270" fill="${G([[0,mix(b,.45)],[1,mix(b,-.1)]],'v')}"/><rect x="300" y="26" width="120" height="78" rx="4" fill="#fff" opacity=".55"/><path d="M360 26V104M300 65H420" stroke="${mix(b,-.08)}" stroke-width="5"/>`+m(240,72,1,'#4f6d80')+m(114,132,0,'#7ba7a3')+m(366,132,2,'#c98a9b')+
+ `<path d="M16 40V16H40M440 16H464V40M464 230V254H440M40 254H16V230" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/><circle cx="46" cy="42" r="6" fill="#c8505a"/>`};
+const back=F.map((f,i)=>f.art?`<rect width="480" height="270" fill="${BG[(i+3)%6]}"/><g transform="translate(138 8) scale(.87)">${ART[f.art]()}</g>`:crew(i));
+$('#defs').innerHTML=`<defs>${defs.join('')}</defs>`+back.map((b,i)=>`<symbol id="s${i}" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice">${b}</symbol>`).join('');
+const pic=(i,q,cls='')=>`<svg class="${cls}" viewBox="0 0 480 270" aria-hidden="true"><use href="#s${i}"/></svg>${noNet?'':`<img src="https://i.ytimg.com/vi/${F[i].id}/${q}default.jpg" alt="" ${q==='mq'?'loading="lazy"':''} onerror="this.remove()">`}`;
+const noNet=location.hash.includes('offline');
+
+/* ── 一條時間 ── */
+const dark=g=>'inq'.includes(g)?' dk':'';
+// a=0 的那一秒、cut=之後摺起來、span=整條代表幾秒
+function lane(i,{a,b,cut,span,labelMin=30,W}){
+  const f=F[i],R=s=>s-a,pc=s=>s/span*100,cutp=pc(cut);
+  const all=f.segs.filter(s=>s.e>a&&s.s<b), lin=all.filter(s=>R(s.s)<cut), fold=all.filter(s=>R(s.s)>=cut);
+  const px=p=>p/100*W; let h='',runs=[];
+  const put=(s,l,w,c)=>{const k=f.segs.indexOf(s);
+    h+=`<a class="sg${dark(s.g)}${c||''}" href="${yt(f.id,s.s)}" target="_blank" rel="noopener" tabindex="-1" data-f="${i}" data-k="${k}" data-a="${R(s.s)}" data-b="${R(s.e)}" style="--k:${s.k==="永續"?"#9CC97F":`var(--${s.g})`};left:${l.toFixed(3)}%;width:calc(${w.toFixed(3)}% - ${c?0:(f.segs[k+1]&&f.segs[k+1].g===s.g&&f.segs[k+1].k===s.k&&!s.f?0:2)}px);--w:calc(${w.toFixed(3)}% - 2px)" aria-label="${mmss(R(s.s))} ${s.k}，${s.t}，${s.n}，開 YouTube"><em>${s.t}</em>${s.f?flags(s.f):''}</a>`};
+  lin.forEach(s=>{const l=pc(Math.max(0,R(s.s))),r=pc(Math.min(cut,R(s.e)));put(s,l,r-l);
+    if(s.f){runs.push(null);return} const p=runs.at(-1);const j=p&&p.k===s.k&&p.g===s.g;if(!j)runs.push({k:s.k,g:s.g,l,r});else p.r=r});
+  if(fold.length){const w=(100-cutp)/fold.length;fold.forEach((s,n)=>put(s,cutp+n*w,w,' fold'))}
+  h+=runs.filter(r=>r&&px(r.r-r.l)>labelMin+4).map(r=>`<span class="run${dark(r.g)}" aria-hidden="true" style="left:${r.l}%;width:${r.r-r.l}%">${r.k}</span>`).join('');
+  return `<div class="lane" role="group" aria-label="${f.name}的時間分配">${h}</div>`}
+
+let AX=345;
+function wall(){
+  const ph=phone.matches,W=ph?innerWidth-40:$('#wall').clientWidth-214;
+  AX=ph?180/(1-40/W):345;
+  const row=i=>{const f=F[i],s=f.grp<2;
+    return `<button class="who" data-i="${i}" aria-haspopup="dialog"><span class="pic">${pic(i,'mq')}</span><span><b>${f.name}${f.flag?flags(f.flag):''}</b><small>${f.sub}</small></span></button>`+
+      lane(i,s?{a:f.a,b:f.b,cut:ph?180:(f.b-f.a>AX?f.p-f.a:AX),span:AX,W}:{a:0,b:f.b,cut:2700,span:2700,W,labelMin:64})};
+  const tick=(v,t,c='')=>`<span class="${c}" style="left:${v}%">${t}</span>`;
+  const A=(ph?[0,60,120,180]:[0,60,120,180,240,300]).map(s=>tick(s/AX*100,mmss(s),s===180?'three':'')).join('');
+  const B=[0,15,30,45].map(m=>tick(m/45*100-(m===45?(ph?5:1.4):0),m?`<span class="nw" style="position:static;transform:none">${m} 分</span>`:'0')).join('');
+  const rows=g=>F.map((f,i)=>f.grp===g?row(i):'').join('');
+  $('#wall').innerHTML=`<div id="near"><div class="grp s"><h1>決賽簡報<button id="go" aria-label="從頭播放這面時間牆"><svg class="tri a" viewBox="0 0 16 16"><path d="M4.5 2.6v10.8l9-5.4Z" fill="currentColor"/></svg><svg class="tri b" viewBox="0 0 16 16"><path d="M4 3h3v10H4ZM9 3h3v10H9Z" fill="currentColor"/></svg></button></h1><div class="axis main">${A}</div>${rows(0)}</div>
+   <div class="grp s"><h2>團隊影片</h2><div class="axis">${ph?A:'<span class="tell">多半在講三個人怎麼一起解決問題</span>'}</div>${rows(1)}</div></div>
+   <div class="grp l"><h2>決賽秀與心得</h2><div class="axis">${B}</div>${rows(2)}</div>`;
+  const n=$('#near');n.style.position='relative';
+  if(ph)$$('.s .lane').forEach(l=>l.insertAdjacentHTML('beforeend','<span class="ph"></span>'));
+  else n.insertAdjacentHTML('beforeend',`<span class="rule three" style="left:calc(var(--lab) + (100% - var(--lab))*${180/AX})"></span><div id="head"><b></b></div>`);
+  $$('.lane').forEach(l=>{const a=$('.sg',l);if(a)a.tabIndex=0});
+  $('#go').onclick=play;
+}
+
+/* ── 走到那一秒（招牌動作）── */
+const tip=$('#tip'); let sel=null,at=null;
+function scan(t){ at=t;
+  const n=$('#near'); n.classList.toggle('scan',t!=null);
+  $$('.s .sg',n).forEach(s=>s.classList.toggle('on',t!=null&&(s===sel||(!s.matches('.fold')&&t>=+s.dataset.a&&t<+s.dataset.b&&!(sel&&sel.parentNode===s.parentNode)))));
+  if(t==null)return;
+  if(phone.matches)$$('.ph').forEach(p=>p.style.left=Math.min(100,t/AX*100)+'%');
+  else{const h=$('#head');h.style.left=`calc(var(--lab) + (100% - var(--lab))*${t/AX})`;$('b',h).textContent=mmss(t)}
+}
+function show(s){ // 選到一段：說那段在做什麼
+  if(sel&&sel!==s){sel.classList.remove('on');sel.parentNode.classList.remove('solo')}
+  sel=s;
+  if(!s){tip.classList.remove('on');return}
+  const f=F[s.dataset.f],g=f.segs[s.dataset.k];s.classList.add('on');
+  if(!s.closest('.s'))s.parentNode.classList.add('solo');
+  tip.innerHTML=`<span><i>${mmss(+s.dataset.a)}</i> <b>${g.t}</b> ${g.n}</span>${TRI}`;tip.href=s.href;tip.classList.add('on');
+  if(!phone.matches){const r=s.getBoundingClientRect(),w=tip.offsetWidth;tip.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+'px';tip.style.top=(r.bottom+8+tip.offsetHeight>innerHeight?r.top-tip.offsetHeight-8:r.bottom+7)+'px'}
+}
+const clear=()=>{show(null);scan(null)};
+const where=(l,x)=>{const r=l.getBoundingClientRect();return Math.max(0,Math.min(AX-.5,(x-r.left)/r.width*AX))};
+const under=(l,x)=>$$('.sg',l).find(s=>{const r=s.parentNode.getBoundingClientRect(),a=r.left+parseFloat(s.style.left)/100*r.width,b=a+parseFloat(s.style.width.slice(5))/100*r.width;return x>=a&&x<b});
+let touched=false,drag=false;
+function move(e,l){ if(timer)stop(); const s=under(l,e.clientX); show(s||null); if(l.closest('.s'))scan(s&&s.matches('.fold')?+s.dataset.a:where(l,e.clientX)); else scan(null)}
+document.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'){if(drag)move(e,drag);return}
+  const l=e.target.closest?.('.lane'); if(l)move(e,l); else if((sel||at!=null)&&!timer&&!document.activeElement?.matches('.sg:focus-visible'))clear()});
+document.addEventListener('pointerdown',e=>{touched=e.pointerType==='touch'; if(!touched)return;
+  const l=e.target.closest('.lane'); if(l){drag=l;l._was=sel;move(e,l)}else if(!e.target.closest('#tip,#go'))clear()});
+addEventListener('pointerup',()=>drag=false);addEventListener('pointercancel',()=>drag=false);
+document.addEventListener('click',e=>{const s=e.target.closest('.lane');if(!s)return;
+  const hit=e.detail?(under(s,e.clientX)||e.target.closest('.sg')):e.target.closest('.sg'); if(!hit)return;
+  if(touched){if(s._was!==hit)e.preventDefault();return} // 第一下看，第二下開
+  if(hit!==e.target.closest('.sg')){e.preventDefault();window.open(hit.href,'_blank','noopener')}});
+document.addEventListener('focusin',e=>{const s=e.target.closest?.('.sg');if(s&&s.matches(':focus-visible')){show(s);scan(s.closest('.s')?+s.dataset.a+.1:null)}});
+document.addEventListener('focusout',e=>{if(e.target.matches?.('.sg'))clear()});
+addEventListener('scroll',()=>{if(sel&&!phone.matches)clear()},{passive:true});
+addEventListener('keydown',e=>{const s=document.activeElement;
+  if(s?.matches('.sg')&&/^Arrow(Left|Right)$/.test(e.key)){const a=$$('.sg',s.parentNode),n=a[a.indexOf(s)+(e.key==='ArrowRight'?1:-1)];e.preventDefault();e.stopImmediatePropagation();if(n){s.tabIndex=-1;n.tabIndex=0;n.focus()}}});
+let timer=0;
+function stop(){cancelAnimationFrame(timer);timer=0;$('#go')?.classList.remove('on')}
+function play(){ if(timer){stop();return}
+  show(null);$('#go').classList.add('on');const end=phone.matches?179:310;let t=at!=null&&at<end-5?at:0,last=0;
+  const tickf=n=>{if(last)t+=(n-last)/1000*13;last=n;if(t>=end){stop();scan(null);return}scan(t);timer=requestAnimationFrame(tickf)};timer=requestAnimationFrame(tickf)}
+
+/* ── 點進去 ── */
+const hand=$('#hand'),view=$('.view'); let cur=-1,from=null;
+const OK='<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#CFE7E0"/><path d="M7.5 13.5L11.3 17.2L18.6 9.4" fill="none" stroke="#1D4A42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NO='<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 9L17 17M17 9L9 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function fill(i){const f=F[i],ph=phone.matches,W=ph?innerWidth-40:Math.min(1200,innerWidth-160),n=f.fb-f.fa;
+  const arrow=(id,t,d)=>`<button class="ic" id="${id}" aria-label="${t}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></button>`;
+  view.innerHTML=`<div class="stand"><a class="scr" href="${yt(f.id,f.a)}" target="_blank" rel="noopener" aria-label="開 YouTube 看影片"><span>${pic(i,'hq','fb')}</span><span class="pl" style="inset:auto;left:50%;top:50%">${TRI}</span></a><div class="foot"></div><div class="ped"><div class="top"><div class="mir">${pic(i,'hq')}</div></div><div class="face">${f.flag?flags(f.flag):''}<span>${f.sub}</span></div></div></div>
+  <div class="info"><h2 id="nm" tabindex="-1">${f.name}</h2><p class="hook">開場意譯 · ${nw(f.hook.replace(/。$/,''))}</p><ul class="take">${f.steal.map(s=>`<li>${OK}<span><span class="sr">學：</span>${s}</span></li>`).join('')}<li class="no">${NO}<span><span class="sr">不要學：</span>${f.avoid}</span></li></ul></div>
+  <div class="full${f.est?' est':''}">${lane(i,{a:f.fa,b:f.fb,cut:n+1,span:n,W}).replace(/<\/div>$/,`<span class="end" style="left:0">0:00</span><span class="end" style="right:0">${f.est?'推估 ':''}${mmss(n)}</span></div>`)}</div>${arrow('prev','上一支','M15 5L8 12L15 19')}${arrow('next','下一支','M9 5L16 12L9 19')}`;
+  $('.sg',view).tabIndex=0;$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)}
+const hash=h=>history.replaceState(null,'',h||location.pathname);
+function open(i){clear();stop();from=document.activeElement;cur=i;fill(i);const bar=innerWidth-document.documentElement.clientWidth;
+  document.documentElement.style.overflow='hidden';document.body.style.paddingRight=bar+'px';
+  hand.classList.add('on');hand.scrollTop=0;hand.offsetWidth;hand.classList.add('in');document.body.classList.add('in');$('#room').inert=$('.nav').inert=true;hash('#open='+F[i].id);$('#nm').focus({preventScroll:true})}
+function close(){if(cur<0)return;clear();const i=cur;cur=-1;hand.classList.remove('in');document.body.classList.remove('in');$('#room').inert=$('.nav').inert=false;
+  setTimeout(()=>{if(cur<0){hand.classList.remove('on');document.documentElement.style.overflow=document.body.style.paddingRight=''}},calm.matches?0:300);hash('');$(`.who[data-i="${i}"]`)?.focus({preventScroll:true})}
+function step(d){clear();cur=(cur+d+F.length)%F.length;fill(cur);hash('#open='+F[cur].id);hand.scrollTop=0;
+  if(!calm.matches)$$('.stand,.info,.full').forEach(e=>e.animate([{opacity:0,translate:`${d*28}px 0`},{opacity:1,translate:'0 0'}],{duration:280,easing:'cubic-bezier(.16,1,.3,1)'}));
+  $(d<0?'#prev':'#next').focus({preventScroll:true})}
+$('#wall').addEventListener('click',e=>{const b=e.target.closest('.who');if(b)open(+b.dataset.i)});
+$('#x').onclick=close;hand.addEventListener('click',e=>{if(e.target===hand||e.target===view)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(cur>=0)close();else clear();return}
+  if(cur>=0){if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);
+   if(e.key==='Tab'){const a=$$('a[href],button',hand).filter(x=>x.tabIndex>=0);if(e.shiftKey&&(document.activeElement===a[0]||document.activeElement.id==='nm')){e.preventDefault();a.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===a.at(-1)){e.preventDefault();a[0].focus()}}}});
+
+/* ── 評審會問 ── */
+let nat=1,deck;const pos=D.cats.map(()=>0),card=$('#card');let cat=0;
+const SAY=['國際賽多問怎麼做到、好不好用','國家賽最常問錢從哪來'],FROM=['2019、2022、2025、2026 國際決賽','印度兩場、哥倫比亞一場，沒有台灣的'];
+const COL=['--c3','--c5','--c1','--c2','--c4','--c0','--c6','--c7'],KOL=['#F0DDBF','#EFD0CA','#CBDBE8','#C2DED5','#D5CFEA','#E3CEDA','#D7E0C0','#CBDDE4'];
+const jit=(n,i)=>(Math.abs(Math.sin(n*91.7+i*37.3)*4375.5)%1*3.6-1.8).toFixed(1);
+const shelf=()=>{deck=D.cats.map((c,i)=>D.qs.filter(q=>q.c===i&&q.n===nat));if(!deck[cat].length)cat=0;$('#askh').innerHTML=SAY[nat]+`<small>${FROM[nat]}</small>`;$$('.sw button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===nat));
+ $('.shelf').innerHTML=D.cats.map((c,i)=>`<button class="pile" data-c="${i}" style="--k:${KOL[i]}" aria-label="${c}，${deck[i].length} 題，抽一張"${deck[i].length?'':' disabled'}><span class="stack" aria-hidden="true"><i class="lid" style="--x:${jit(0,i)}px"></i>${deck[i].map((_,n)=>`<i style="--x:${jit(n,i)}px"></i>`).join('')}</span><span class="glass"><u></u><span>${deck[i].length}</span></span><p>${c}</p></button>`).join('');};shelf();
+$('.sw').onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.n!==nat){nat=+b.dataset.n;shelf();deal(true)}};
+const MARK=[['還沒答到','<circle cx="10" cy="10" r="8.5" fill="none" stroke="#5A6A73" stroke-width="1.6" stroke-dasharray="3 2.6"/>'],['還可以','<circle cx="10" cy="10" r="8.5" fill="none" stroke="#1B666D" stroke-width="1.6"/><path d="M10 1.5A8.5 8.5 0 0 1 10 18.5Z" fill="#1B666D"/>'],['答得好','<circle cx="10" cy="10" r="9.3" fill="#1B666D"/><path d="M5.8 10.3L8.8 13.2L14.3 7.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>']];
+function deal(fly){const q=deck[cat][pos[cat]%deck[cat].length];$$('.pile').forEach((p,i)=>p.setAttribute('aria-pressed',i===cat));
+  card.style.transition='none';card.classList.remove('flip');card.style.setProperty('--k',KOL[cat]);
+  $('.fr').textContent=q.q;
+  $('.bk').innerHTML=`<span>${q.a?nw(q.a):q.g==null?'回答待核，點原片聽現場':'當場有接住，細節看影片'}</span><small><span>${q.who}</span>${q.g==null?'':`<span class="mark"><svg viewBox="0 0 20 20" aria-hidden="true">${MARK[q.g][1]}</svg>${MARK[q.g][0]}</span>`}</small>`;
+  if(q.g===0&&!q.a)$('.bk>span').textContent='這題沒答好，換我們答答看';
+  $('.fr').removeAttribute('aria-hidden');$('.bk').setAttribute('aria-hidden',true);
+  $('#hear').href=yt(q.v,q.t);$('#hear').hidden=true;card.offsetWidth;card.style.transition='';
+  if(fly&&!calm.matches){const a=$(`.pile[data-c="${cat}"] .lid`).getBoundingClientRect(),b=card.getBoundingClientRect();
+    card.animate([{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top-b.top-b.height/2+10}px) scale(${a.width/b.width}) rotateX(62deg)`,opacity:.9},{transform:'none',opacity:1}],{duration:440,easing:'cubic-bezier(.16,1,.3,1)'})}}
+const flip=()=>{const f=card.classList.toggle('flip');$('#hear').hidden=!f;$('.fr').toggleAttribute('aria-hidden',f);f?$('.bk').removeAttribute('aria-hidden'):$('.bk').setAttribute('aria-hidden',true)};
+card.onclick=flip;$('#deal').onclick=()=>{pos[cat]++;deal(true)};
+$('.shelf').addEventListener('click',e=>{const p=e.target.closest('.pile');if(!p||p.disabled)return;const c=+p.dataset.c;if(c===cat)pos[c]++;cat=c;deal(true);
+  if(phone.matches)$('.desk').scrollIntoView({block:'end',behavior:calm.matches?'auto':'smooth'})});
+
+wall();let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;const k=sel&&[sel.dataset.f,sel.dataset.k],a=at;clear();stop();wall();if(cur>=0)fill(cur);else if(a!=null)scan(a);if(k&&cur<0)show($(`.sg[data-f="${k[0]}"][data-k="${k[1]}"]`))}});
+deal();
+/* 截圖用：#open=ID、#t=秒、#seg=ID,第幾段、#ask=類,翻面、#offline */
+const q=new URLSearchParams(location.hash.slice(1));
+addEventListener('load',()=>{if(q.get('t'))scan(+q.get('t'));
+if(q.get('seg')){const[a,b]=q.get('seg').split(',');const s=$(`.sg[data-f="${F.findIndex(f=>f.id===a)}"][data-k="${b}"]`);show(s);if(s.closest('.s'))scan(+s.dataset.a+2)}
+if(q.get('n')){nat=+q.get('n')-1;shelf();deal()}
+if(q.has('ask')){const[c,f]=q.get('ask').split(',');cat=+c||0;deal();if(f)flip();$('#ask').scrollIntoView({block:'end'})}
+if(q.get('open')){const i=F.findIndex(f=>f.id===q.get('open'));if(i>=0){open(i);if(noNet)hash('#open='+F[i].id+'&offline')}}});
+})();
+</script></body></html>

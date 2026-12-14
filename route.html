@@ -1,0 +1,478 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="Brandstorm 2027｜我們的賽前功課"><meta property="og:description" content="要過幾關、萊雅要什麼、別人做過什麼"><meta property="og:image" content="https://b09901017.github.io/brandstorm-2027-team-notes/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><title>晉級路線</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap"><style>/* 五頁共用：顏色、字、導覽。規格在 ../../DESIGN.md */
+:root{
+  color-scheme:light;
+  --wall:#FBFCFC; --ink:#22313A; --soft:#5A6A73; --line:#C9D2D6; --teal:#1B666D; --wash:#EAF0F1;
+  --glass:#A9D3C8; --glass-deep:#5D9A8C; --glass-ink:#1D4A42; --no:#B3412E;
+  --c0:#EADDE3; --c1:#DCE5EC; --c2:#D6E5E0; --c3:#F0E4D3; --c4:#E2DFEE; --c5:#F1DEDA; --c6:#E3E8D6; --c7:#DDE8EC;
+  --out:cubic-bezier(.16,1,.3,1); --move:cubic-bezier(.45,0,.1,1);
+  --pad:max(40px,calc((100vw - 1760px)/2)); --nav:60px;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--wall);-webkit-text-size-adjust:100%;scrollbar-color:var(--line) transparent}
+body{color:var(--ink);font:400 16px/1.55 "Hanken Grotesk","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;text-autospace:normal;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+::selection{background:#CFE3E3}
+ul,ol{list-style:none;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+svg{display:block}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.nav{position:sticky;top:0;z-index:5;height:var(--nav);display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wall);border-bottom:1px solid var(--line)}
+.nav a{min-height:44px;display:flex;align-items:center;padding:0 18px;color:var(--soft);text-decoration:none;white-space:nowrap;transition:color .15s}
+.nav a span{padding:6px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .28s var(--out)}
+.nav a[aria-current]{color:var(--ink);font-weight:500}
+.nav a[aria-current] span{background-size:100% 2px}
+h1{font-size:28px;font-weight:500;line-height:1.3}
+h2{font-weight:500;line-height:1.3;text-wrap:balance}
+
+.film{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px 0 18px;border-radius:6px;background:var(--ink);color:#fff;text-decoration:none;transition:transform .15s,background-color .15s}
+.film svg{width:16px;height:16px}
+.film:active{transform:scale(.97)}
+@media (hover:hover){.nav a:hover{color:var(--ink)}.film:hover{background:var(--teal)}}
+@media (max-width:719px){
+  :root{--pad:20px;--nav:52px}
+  .nav{justify-content:space-between;gap:0;padding:0 8px}
+  .nav a{padding:0 6px;font-size:14px}
+  .nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.nav a{flex:none}.nav a[aria-current]{scroll-margin-inline:80px}
+  h1{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* 出處 */
+.ev{display:flex;align-items:center;gap:5px;font-size:15px;margin:0}
+.ev i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--teal)}
+.ev i+i{margin-right:4px}
+.e2 i,.e1 i:first-child{background:var(--teal)}
+.e0{color:var(--soft)}.e0 i{border-style:dashed;border-color:var(--soft)}
+.srcs{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
+.srcs a{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 10px;border-radius:4px;background:color-mix(in oklab,var(--teal) 8%,#fff);color:var(--teal);font-size:14px;text-decoration:none;transition:background .15s}
+.srcs b{font-weight:500;color:var(--ink)}
+.srcs .weak a{background:none;outline:1.5px dashed var(--line);outline-offset:-1.5px}
+.srcs span{display:none;font-size:14px;line-height:1.5;color:var(--soft);margin:4px 0 6px}
+.srcs.all{display:block}.srcs.all span{display:block}
+.evm{min-height:36px;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+@media (hover:hover){.srcs a:hover{background:color-mix(in oklab,var(--teal) 18%,#fff)}.evm:hover{color:var(--ink)}}
+@media (max-width:719px){.srcs a{min-height:44px}.evm{min-height:44px}}
+
+/* ───── 從台灣到巴黎：一階一階的玻璃台 ───── */
+main{padding:0 var(--pad);min-height:calc(100svh - var(--nav));display:grid;align-content:center;justify-items:center;transition:opacity .4s var(--out),filter .4s var(--out)}
+.away main,.away .nav{opacity:.5;filter:blur(7px)}
+.nav{transition:opacity .4s var(--out),filter .4s var(--out)}
+#defs{position:absolute;width:0;height:0}
+.route{container-type:inline-size;width:min(100%,(100svh - 236px)*2.5);margin:0 auto}
+.in{--u:calc(100cqw/1360);position:relative;height:calc(540*var(--u))}
+.land{position:absolute;top:0;bottom:0;left:calc(var(--x)*var(--u));width:calc(var(--w)*var(--u));background:var(--c);overflow:hidden}
+.land>svg{position:absolute;inset:0;width:100%;height:100%}
+.land.tw{--x:0;--w:846;--c:var(--c1)}
+.land.pa{--x:956;--w:404;--c:var(--c5)}
+h2.place{position:absolute;top:calc(24*var(--u));left:calc((var(--x) + 28)*var(--u));font-size:28px}
+.place.tw{--x:0}.place.pa{--x:956}
+.m,.when{display:none}
+
+.step{position:absolute;bottom:0;left:calc(var(--x)*var(--u));width:calc(var(--w)*var(--u));text-align:center;transition:transform .3s var(--out)}
+.crowd{position:relative;z-index:1;width:100%;height:calc(150*var(--u));overflow:visible;margin-bottom:calc(-62*var(--u))}
+.top{height:calc(62*var(--u));clip-path:polygon(calc(16*var(--u)) 0,calc(100% - 16*var(--u)) 0,100% 100%,0 100%);background:linear-gradient(rgba(255,255,255,.5),rgba(226,243,238,.9) 60%,rgba(200,229,221,.95))}
+.face{height:calc(var(--h)*var(--u));padding-top:calc(13*var(--u));color:var(--glass-ink);line-height:1.4;
+  background:linear-gradient(90deg,rgba(255,255,255,.75) 0,rgba(255,255,255,0) 5px calc(100% - 5px),rgba(93,154,140,.5) 100%),linear-gradient(#fbfffe 0,#fbfffe 2px,#dcf0ea 3px,#c3e2da 64px,#a5d0c4 100%)}
+.face b{display:block;font-weight:500;font-size:17px}
+.face span{font-size:14px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.step:hover{transform:translateY(calc(-8*var(--u)))}}
+.step:active{transform:translateY(calc(-3*var(--u)))}
+
+/* 兩地之間只有一個人寬的玻璃橋 */
+.bridge{position:absolute;left:calc(822*var(--u));width:calc(152*var(--u));bottom:calc(142*var(--u));text-align:center}
+.bridge svg{width:100%;height:calc(124*var(--u));overflow:visible}
+.plank{height:calc(14*var(--u));background:linear-gradient(#fbfffe 0,#fbfffe 1.5px,#cfe8e1 2.5px,#8fc2b5);margin-top:-1px;box-shadow:0 14px 18px -8px rgba(60,110,100,.3)}
+.bridge p{position:absolute;top:calc(100% + 16*var(--u));left:0;right:0;font-size:14px;line-height:1.45}
+.bridge b{display:block;font-weight:500;font-size:16px}
+
+/* 今天 */
+.tag{position:absolute;left:calc(var(--tx)*var(--u));bottom:calc(var(--ty)*var(--u));transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:1.3;padding-bottom:calc(34*var(--u))}
+.tag::after{content:"";position:absolute;left:50%;bottom:calc(6*var(--u));height:calc(22*var(--u));border-left:1.5px solid var(--teal)}
+.tag p:first-child{color:#4b5c66;font-size:15px}
+.tag p+p{font-size:20px;font-weight:500;color:var(--teal)}
+.tag b{font-size:46px;font-weight:500;line-height:1.05;font-variant-numeric:tabular-nums;margin-right:2px}
+
+.tag.chip p{display:inline-block;padding:5px 14px;border-radius:4px;background:var(--teal);color:#fff;font-size:16px;font-weight:500}
+.tag.chip p+p{margin-left:2px}
+
+/* 時間線：已公布是實心，推估是虛線 */
+.axis{--u:calc(100cqw/1360);position:relative;height:92px;margin-top:34px}
+.axis i{position:absolute;top:9px;height:0;border-top:2px solid var(--ink)}
+.axis i.est{border-top:2px dashed #93a4ad}
+.axis i.gone{border-color:var(--teal);border-top-width:4px;top:8px}
+.axis .now{position:absolute;top:2px;width:16px;height:16px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--wall);transform:translateX(-50%)}
+.axis .d{position:absolute;top:0;left:calc(var(--cx)*var(--u));transform:translateX(-50%);display:grid;justify-items:center;gap:12px;font-size:16px;line-height:1.4;white-space:nowrap}
+.mark{display:block;flex:none;width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--wall)}
+.mark.est{width:68px;border-radius:10px;background:var(--wall);border:2px dashed #6f828c}
+.axis em,.when em{font-style:normal;font-size:14px;color:var(--soft);margin-top:-10px}.when em{margin:0 0 0 6px}
+.key{position:absolute;right:0;bottom:0;display:flex;gap:22px;font-size:14px;color:var(--soft)}
+.key li{display:flex;align-items:center;gap:8px}
+.key .mark{width:12px;height:12px;border-width:0}.key .mark.est{width:30px;border-width:1.5px}
+
+/* ───── 點開：玻璃台 ───── */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:none;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:transparent}
+dialog::before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(244,237,239,.86) 25%,rgba(244,237,239,.95) 60%);opacity:0;transition:opacity .35s var(--out)}
+dialog.on::before{opacity:1}
+.view{position:relative;min-height:100%;width:min(1140px,100% - 112px);margin:auto;padding:48px 0;display:grid;grid-template-columns:1fr 1fr;column-gap:96px;align-items:center}
+.stand{position:relative;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .35s var(--out),transform .5s var(--out)}
+.info{opacity:0;transform:translateY(12px);transition:opacity .35s var(--out) .08s,transform .5s var(--out) .08s}
+.on .stand,.on .info{opacity:1;transform:none}
+#big{width:100%;max-height:74svh;overflow:visible}
+#big .num{font-size:24px;font-weight:500;fill:var(--glass-ink);text-anchor:middle;font-variant-numeric:tabular-nums}
+/* 招牌動作：沒晉級的沉進玻璃裡 */
+.p{transition:opacity .5s ease-in,translate .5s ease-in}
+.p.out{opacity:.13;translate:0 7px}
+#nm{font-size:40px;outline:0;line-height:1.2}
+dl{margin-top:30px;display:grid;grid-template-columns:36px 1fr;column-gap:24px;row-gap:18px;font-size:17px}
+dt{color:#69525d;font-size:15px;line-height:26px}dd{line-height:26px;text-wrap:pretty}
+.guess{display:inline-block;margin-left:10px;padding:0 9px;border:1.5px dashed #8a7680;border-radius:13px;font-size:14px;line-height:22px;color:#69525d}
+.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;text-align:center;font-size:14px;line-height:1.5}
+.cells li::before{content:"";display:block;height:8px;margin-bottom:5px;background:linear-gradient(#f7fffc,#cfe8e1 25%,#a2cfc3 80%,#7bb2a3)}
+.cells.team li::before{background:linear-gradient(#fffafb,#f2d9df 25%,#e0b3bf 80%,#c48e9d)}
+.cells li:first-child::before{border-radius:2px 0 0 2px}.cells li:last-child::before{border-radius:0 2px 2px 0}
+.sc{display:grid;grid-template-columns:1fr auto;column-gap:16px}.sc .cells{padding-top:9px}.sc>span{font-size:15px}
+.checks b{position:relative}.checks i{position:absolute;right:0;font-style:normal;font-weight:400;font-size:15px}
+.checks{margin-top:22px}
+.checks label{display:grid;grid-template-columns:28px 1fr;column-gap:16px;align-items:start;padding:10px 0;min-height:44px;cursor:pointer}
+.checks input{appearance:none;width:28px;height:28px;margin:0;border:1.5px solid #8a7680;border-radius:7px;background:rgba(255,255,255,.65) center/18px no-repeat;cursor:pointer;transition:background-color .15s,border-color .15s}
+.checks input:checked{border-color:var(--teal);background-color:var(--teal);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 9.5l3.6 3.6 7.4-8'/%3E%3C/svg%3E")}
+.checks b{display:block;font-weight:500;font-size:18px;line-height:28px}
+.checks small{display:block;font-size:15px;line-height:1.5;color:#69525d}
+.checks .cells{margin:2px 0 10px 44px}
+.info .film{margin-top:18px}
+.ic{position:absolute;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;transition:background-color .15s,transform .15s}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic:active{transform:scale(.94)}
+#x{position:fixed;right:32px;top:20px;z-index:3}
+#prev,#next{top:calc(50% - 24px);z-index:2}#prev{left:-44px}#next{right:-44px}
+@media (hover:hover){.ic:hover{background:rgba(255,255,255,.85)}.checks label:hover input:not(:checked){border-color:var(--teal);background-color:#fff}}
+
+@media (min-width:720px) and (max-width:1099px){
+  .route{width:100%}
+  .face b{font-size:15px}
+  .tag b{font-size:32px}.tag p+p{font-size:16px}.axis .d{font-size:14px;white-space:normal;text-align:center;width:calc(170*var(--u))}
+  .view{column-gap:56px}h2.place{font-size:22px}.bridge b{font-size:14px}
+  .key{bottom:-18px}
+}
+@media (min-width:720px) and (max-width:899px){.step .sub{display:none}}
+/* 手機：從上往下走 */
+@media (max-width:719px){
+  main{display:block;padding:12px 12px calc(28px + env(safe-area-inset-bottom))}
+  .route{width:auto;container-type:normal}
+  .in{--u:1px;height:auto;display:grid}
+  .land{position:relative;grid-area:auto;left:0;width:auto;padding:0}
+  .d-only,.axis>:not(.key){display:none}.m{display:block}
+  .land>svg.m{height:auto;inset:0 0 auto;-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+  .land.tw{grid-row:1/5;grid-column:1}.land.pa{grid-row:6/9;grid-column:1}
+  h2.place{position:relative;z-index:1;grid-column:1;top:0;left:0;padding:18px 0 0 18px;font-size:26px}
+  .place.tw{grid-row:1;height:176px}.place.pa{grid-row:6;height:150px}
+  .tag{grid-row:1;grid-column:1;position:relative;left:0;bottom:0;transform:none;text-align:left;padding:62px 0 0 18px;justify-self:start}
+  .tag::after{display:none}
+  .step{position:relative;left:0;width:auto;grid-column:1;margin:0 10px 18px}
+  .step:nth-of-type(1){grid-row:2}.step:nth-of-type(2){grid-row:3}.step:nth-of-type(3){grid-row:4}.step:nth-of-type(4){grid-row:7}.step:nth-of-type(5){grid-row:8}
+  .crowd{height:148px}
+  .step.few .crowd{height:118px}
+  .face{height:60px;padding:8px 14px 0;display:grid;grid-template-columns:auto 1fr;text-align:left;align-content:start;border-radius:0 0 3px 3px;box-shadow:0 14px 18px -10px rgba(60,90,100,.35)}
+  .face .sub{grid-column:1;font-size:14px}
+  .when{display:flex;grid-column:2;grid-row:1/3;align-items:center;justify-content:flex-end;gap:7px;text-align:right;font-size:14px}
+  .when .mark{width:11px;height:11px;border:0}.when .mark.est{width:22px;border:1.5px dashed #4d7d72;background:none}
+  .bridge{position:relative;left:0;bottom:0;width:auto;grid-row:5;grid-column:1;height:168px;display:grid;grid-template-columns:132px auto;grid-template-rows:1fr 10px;align-content:center;justify-content:center;align-items:center;column-gap:8px;padding:16px 0 30px}
+  .bridge svg{width:132px;height:108px;align-self:end}
+  .bridge .d-only{display:block}
+  .plank{grid-row:2;grid-column:1;height:10px;margin:0}
+  .bridge p{position:static;grid-row:1/3;grid-column:2;text-align:left}
+  .axis{height:auto;margin-top:16px}.key{position:static;justify-content:center}
+  .view{display:block;width:calc(100% - 40px);padding:56px 0 calc(28px + env(safe-area-inset-bottom))}
+  #big{max-height:none;width:290px;margin:0 auto}
+  #big .num{font-size:27px}
+  .info{margin-top:16px}
+  #nm{font-size:28px}
+  dl{margin-top:16px;row-gap:12px;column-gap:14px;font-size:16px}
+  .checks{margin-top:8px}
+  .info .film{display:flex;justify-content:center}
+  #x{right:8px;top:8px}#prev,#next{top:calc(50% - 24px)}#prev{left:-10px}#next{right:-10px}
+  dialog::before{background:rgba(244,237,239,.95)}
+}
+@media (prefers-reduced-motion:reduce){.stand,.info{transform:none}.step:active{transform:none}.p.out{translate:none}}
+.ttl{justify-self:start;font-size:28px;font-weight:500;line-height:40px;margin:0 0 20px}@media (max-width:719px){.ttl{font-size:21px;line-height:30px;margin:8px 4px 12px}}
+</style></head><body><nav class="nav" aria-label="全部頁面"><a href="index.html"><span>總覽</span></a><a href="route.html" aria-current=page><span>晉級路線</span></a><a href="loreal.html"><span>萊雅要什麼</span></a><a href="works.html"><span>歷年作品</span></a><a href="taiwan.html"><span>台灣隊伍</span></a><a href="films.html"><span>影片拆解</span></a><a href="lessons.html"><span>參賽心得</span></a></nav><script>{const n=document.querySelector(".nav"),a=n.querySelector("[aria-current]");if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}</script><main><h1 class="ttl">Brandstorm 2027：台灣先過三關，再去巴黎</h1>
+<svg id="defs" aria-hidden="true"></svg>
+<div class="route"><div class="in" id="in"></div><div class="axis" id="axis"></div></div>
+</main>
+<dialog id="dlg" aria-labelledby="nm"><div class="view">
+  <div class="stand"><svg id="big" viewBox="0 0 460 470" aria-hidden="true"></svg>
+    <button class="ic" id="prev" aria-label="上一關"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+    <button class="ic" id="next" aria-label="下一關"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></div>
+  <div class="info"></div></div>
+  <button class="ic" id="x" aria-label="關閉"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+<script>
+(()=>{
+const defs = [];
+let uid = 0;
+const INK = '#33212c';
+const mix = (h, a) => { // a>0 變亮、a<0 往帶梅色的深處走
+  const c = [1,3,5].map(i => parseInt(h.slice(i,i+2),16)), t = a > 0 ? [255,252,250] : [52,28,48], k = Math.abs(a);
+  return '#' + c.map((v,i) => Math.round(v+(t[i]-v)*k).toString(16).padStart(2,'0')).join('');
+};
+const stopsOf = s => s.map(([o,c,a]) => `<stop offset="${o}" stop-color="${c}"${a!=null?` stop-opacity="${a}"`:''}/>`).join('');
+const G = (stops, dir='h') => { // 線性漸層
+  const id = 'g' + (++uid), d = {h:'x2="1" y2="0"', v:'x2="0" y2="1"', d:'x2="1" y2="1"'}[dir];
+  defs.push(`<linearGradient id="${id}" ${d}>${stopsOf(stops)}</linearGradient>`);
+  return `url(#${id})`;
+};
+const R = (stops, at='cx=".38" cy=".3" r=".75"') => { // 放射漸層
+  const id = 'g' + (++uid);
+  defs.push(`<radialGradient id="${id}" ${at}>${stopsOf(stops)}</radialGradient>`);
+  return `url(#${id})`;
+};
+const clip = s => { const id = 'c' + (++uid); defs.push(`<clipPath id="${id}">${s}</clipPath>`); return `url(#${id})`; };
+const matte = c => G([[0,mix(c,-.26)],[.16,mix(c,-.06)],[.38,mix(c,.2)],[.66,c],[1,mix(c,-.3)]]);
+const gloss = c => G([[0,mix(c,-.3)],[.1,c],[.17,mix(c,.62)],[.25,mix(c,.1)],[.7,c],[.88,mix(c,-.2)],[.95,mix(c,.22)],[1,mix(c,-.3)]]);
+const ball = c => R([[0,mix(c,.55)],[.45,c],[1,mix(c,-.28)]]);
+const CHROME = G([[0,'#868b98'],[.14,'#f6f7fa'],[.3,'#b5bac6'],[.48,'#fdfdff'],[.72,'#a4a9b6'],[.9,'#e8eaef'],[1,'#7d828f']]);
+const GOLD = G([[0,'#9b6a52'],[.14,'#f6dcc6'],[.32,'#d2a184'],[.48,'#fdeee0'],[.74,'#c8926f'],[.9,'#f0cfb5'],[1,'#8f5f49']]);
+const PORC = G([[0,'#cdb3b0'],[.16,'#ecdcd8'],[.4,'#fffaf8'],[.68,'#f2e5e1'],[1,'#c9aeac']]);
+const PORCV = R([[0,'#fffdfc'],[.5,'#f5e9e5'],[1,'#cfb5b3']], 'cx=".42" cy=".34" r=".72"');
+const GLASS = G([[0,'#ffffff',.95],[.05,'#cfe6e4',.55],[.12,'#ffffff',.12],[.5,'#ffffff',.04],[.86,'#ffffff',.14],[.95,'#b9d8d5',.55],[1,'#ffffff',.9]]);
+const SHADOW = R([[0,'#4b2a3a',.42],[.6,'#4b2a3a',.16],[1,'#4b2a3a',0]], 'cx=".5" cy=".5" r=".5"');
+const BUB = R([[0,'#ffffff',.85],[.6,'#dff1f4',.55],[1,'#a9d3dc',.75]]);
+const FOAM = R([[0,'#ffffff'],[.6,'#f7fbf6'],[1,'#cfe6db']]);
+const FILM = c => G([[0,mix(c,.5),.72],[.5,c,.6],[1,mix(c,-.05),.82]],'d');
+const sh = (cx, rx) => `<ellipse cx="${cx}" cy="277.5" rx="${rx}" ry="5.5" fill="${SHADOW}"/>`;
+const rr = (x,y,w,h,r,f,x2='') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${x2}/>`;
+const shine = (d,o=.6,w=3) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
+const dropD = (x,y,s) => `M${x} ${y-s*1.5}C${x+s*.5} ${y-s*.7} ${x+s} ${y-s*.2} ${x+s} ${y+s*.25}A${s} ${s} 0 1 1 ${x-s} ${y+s*.25}C${x-s} ${y-s*.2} ${x-s*.5} ${y-s*.7} ${x} ${y-s*1.5}Z`;
+const drop = (x,y,s,f) => `<path d="${dropD(x,y,s)}" fill="${f}"/>`;
+const bub = (x,y,r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${BUB}" stroke="#fff" stroke-width=".8" stroke-opacity=".9"/><circle cx="${x-r*.35}" cy="${y-r*.4}" r="${r*.2}" fill="#fff"/>`;
+const fade = (a,b) => { const id = 'm' + (++uid); // 上下淡出的遮罩（在物件自己的框裡）
+  defs.push(`<mask id="${id}" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="${G(a < b ? [[a,'#000'],[b,'#fff']] : [[b,'#fff'],[a,'#000']],'v')}"/></mask>`); return `mask="url(#${id})"`; };
+const PALM = fade(0,.34), NECK = fade(.95,.4);
+/* 專櫃的白瓷手：手腕在原點、手指朝上 */
+const hand = t => `<g transform="${t}">
+  <g transform="translate(17 -15) rotate(36)">${rr(-7,-46,14,60,7,PORC)}</g>
+  ${rr(-25.5,-99,12.5,74,6.25,PORC)}${rr(-12.5,-114,13,88,6.5,PORC)}${rr(1,-110,13,84,6.5,PORC)}${rr(14.5,-94,12,70,6,PORC)}
+  <path d="M-17 4C-18 -12 -27 -22 -25.5 -50Q-25 -58 -19 -58H20Q26 -58 26.5 -50C27 -38 32 -20 17 4Z" fill="${PORC}" ${PALM}/>
+  <path d="M-13 -50V-64M.6 -50V-66M14.2 -49V-62" stroke="#a98789" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+  <path d="M20 -38C9 -36 3 -22 5 -6M-20 -38C-10 -33 2 -36 13 -44" fill="none" stroke="#c2a3a3" stroke-width="1.2" stroke-linecap="round" opacity=".6"/></g>`;
+const phone = (x,y,w,h,screen) => { const c = clip(`<rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" rx="${w*.1}"/>`);
+  return rr(x-1.5,y+h*.2,3,h*.1,1.5,'#8e8290') + rr(x,y,w,h,w*.14,CHROME) + rr(x+1.8,y+1.8,w-3.6,h-3.6,w*.13,'#2c1d29') +
+  `<g clip-path="${c}">${screen}<path d="M${x+w*.62} ${y}L${x+w} ${y}L${x+w} ${y+h*.5}Z" fill="#fff" opacity=".1"/></g>` + rr(x+w/2-11,y+9,22,5,2.5,'#2c1d29'); };
+/* 上妝、掃描用的臉 */
+const face = (cx,cy,s,skin,hair,made) => `<g transform="translate(${cx} ${cy}) scale(${s})">
+  <path d="M-46 62C-54 8 -48 -56 0 -58C48 -56 54 8 46 62Z" fill="${hair}"/>
+  <path d="M-13 30H13V52C26 58 44 62 52 78H-52C-44 62 -26 58 -13 52Z" fill="${mix(skin,-.1)}"/>
+  <path d="M-33 -12C-33 -42 33 -42 33 -12C33 18 18 43 0 43C-18 43 -33 18 -33 -12Z" fill="${skin}"/>
+  <path d="M-36 -2C-38 -36 -18 -38 2 -38C22 -38 38 -36 36 -2C32 -18 20 -24 6 -29C-8 -22 -30 -20 -36 -2Z" fill="${hair}"/>
+  ${made||`<path d="M-22 -2q7 5 14 0M8 -2q7 5 14 0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><path d="M-8 23q8 6 16 0" fill="none" stroke="#a85f5c" stroke-width="2.6" stroke-linecap="round"/>`}
+  <path d="M1 2C3 8 4 11 -1 12" fill="none" stroke="${mix(skin,-.3)}" stroke-width="1.6" stroke-linecap="round"/></g>`;
+
+
+/* ───── 步驟小圖的筆 ───── */
+const T = {a:'#f4b98a',r:'#eba3b3',g:'#a8d5c9',b:'#a9cbe6',y:'#f8d77d',s:'#f6dccb',p:'#cdb4dc',o:'#f2a55e',w:'#fffdfd'};
+const f = (d,c) => `<path d="${d}" fill="${c}"/>`;
+const L = d => `<path d="${d}"/>`;
+const C = (x,y,r,c='none') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const Bx = (x,y,w,h,r,c='none') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+const dr = (x,y,s,c) => f(dropD(x,y,s),c);
+const tilt = (a,x,y,s) => `<g transform="rotate(${a} ${x} ${y})">${s}</g>`;
+const mPh = s => Bx(19,10,26,46,5,T.w)+s;
+const mFace = (x,y,s=1) => `<g transform="translate(${x} ${y}) scale(${s})">${f('M-11 -4C-11 -15 11 -15 11 -4C11 6 6 13 0 13C-6 13 -11 6 -11 -4Z',T.s)}${L('M-11 -5C-4 -6 1 -8 3 -12C5 -8 8 -6 11 -5M-5 1v.5M5 1v.5M-3 7q3 2 6 0')}</g>`;
+const mArm = s => f('M14 56C16 42 20 32 20 22V16Q20 10 26 10H38Q44 10 44 16V22C44 32 48 42 50 56Z',T.s)+s;
+const mBox = (c,s) => f('M22 36V14Q27 10 32 14T42 14V36Z',s)+Bx(12,34,40,22,4,c)+L('M19 39h26');
+const mMelt = c => mArm(f('M22 24H42V34C42 38 39 37 39 41S35 45 34 40S30 38 30 43S25 47 25 41S22 38 22 35Z',c)+dr(32,51,2,c));
+const mHead = s => f('M16 56V46C10 38 10 12 32 12S54 38 48 46V56Z',T.s)+s;
+const mScan = L('M12 20v-8h8M52 20v-8h-8M12 44v8h8M52 44v8h-8');
+
+/* ───────── 國旗 ───────── */
+const star = (x,y,r,c) => `<path d="${[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.42:r;return (i?'L':'M')+(x+Math.cos(a)*q).toFixed(2)+' '+(y+Math.sin(a)*q).toFixed(2)}).join('')}Z" fill="${c}"/>`;
+const jack = '<path d="M0 0L12 8M12 0L0 8" stroke="#fff" stroke-width="2"/><path d="M0 0L12 8M12 0L0 8" stroke="#c8303c" stroke-width=".8"/><path d="M6 0V8M0 4H12" stroke="#fff" stroke-width="3"/><path d="M6 0V8M0 4H12" stroke="#c8303c" stroke-width="1.6"/>';
+const box = c => `<rect width="24" height="16" fill="${c}"/>`;
+const FLAG = {
+ 美國:[box('#fff')+[0,2,4,6].map(i=>`<rect y="${i*2.3}" width="24" height="2.3" fill="#c03744"/>`).join('')+'<rect width="11" height="9" fill="#2f4780"/>'+[[2,2],[5.5,2],[9,2],[3.7,4.5],[7.3,4.5],[2,7],[5.5,7],[9,7]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".75" fill="#fff"/>`).join('')],
+ 韓國:[box('#fff')+'<circle cx="12" cy="8" r="4.2" fill="#c8303c"/><path d="M7.8 8A2.1 2.1 0 0 1 12 8A2.1 2.1 0 0 0 16.2 8A4.2 4.2 0 0 1 7.8 8Z" fill="#2a4b94"/><path d="M3.5 5L6 2M18 2L20.5 5M3.5 11L6 14M18 14L20.5 11" stroke="#333039" stroke-width="2" stroke-dasharray="1.1 .5"/>'],
+ 紐澳:[box('#233f86')+jack+star(6,12,2.4,'#fff')+star(18,3.5,1.4,'#fff')+star(18,13,1.4,'#fff')+star(15,7.5,1.4,'#fff')+star(21.5,7,1.4,'#fff'), box('#233f86')+jack+[[18,3.5],[15,8],[21,7],[18,13]].map(([x,y])=>star(x,y,2.1,'#fff')+star(x,y,1.5,'#c8303c')).join('')],
+ 智利:[box('#fff')+'<rect y="8" width="24" height="8" fill="#cc3a3f"/><rect width="8" height="8" fill="#2b4f9b"/>'+star(4,4,2.5,'#fff')],
+ 法國:[box('#fff')+'<rect width="8" height="16" fill="#2b4792"/><rect x="16" width="8" height="16" fill="#d43c48"/>'],
+ 台灣:[box('#cf3340')+'<rect width="12" height="8" fill="#24408c"/>'+[...Array(12)].map((_,i)=>`<path d="M6 1.1L6.7 4H5.3Z" fill="#fff" transform="rotate(${i*30} 6 4)"/>`).join('')+'<circle cx="6" cy="4" r="1.7" fill="#fff" stroke="#24408c" stroke-width=".4"/>'],
+ 菲律賓:[box('#2b4fa0')+'<rect y="8" width="24" height="8" fill="#cb3340"/><path d="M0 0L13 8L0 16Z" fill="#fff"/><circle cx="4.4" cy="8" r="2.2" fill="#f2bf3d"/>'],
+ 瑞士:[box('#d23a3f')+'<path d="M12 3.5V12.5M7.5 8H16.5" stroke="#fff" stroke-width="3"/>'],
+ 印尼:[box('#fff')+'<rect width="24" height="8" fill="#d0323f"/>']
+};
+const flags = c => (FLAG[c]||String(c).split(/[／、與]/).flatMap(x=>FLAG[x]||[])).map(s=>`<svg class="flag" viewBox="0 0 24 16" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`).join('');
+
+
+const ART={},STEP={};
+
+const D = {"start":"2026-11-30","stages":[{"name":"交件","line":"3 頁簡報、3 分鐘影片","when":"最晚 2/28 交","sure":true,"until":"2027-02-28","from":null,"to":null,"judge":"AI 先逐項預評，給不給過由人決定","win":"符合資格、交齊就能上台，沒有書審淘汰","src":["https://www.linkedin.com/feed/update/urn:li:activity:7528037941064011776/","https://brandstorm.loreal.com/en/challenges/taiwan","https://career.ntu.edu.tw/en/board/detail/sn/4800","https://goodjob-nthu.conf.asia/userdata/upload/MIN/2026/L%27OREAL%20BRANDSTORM%202027_%E6%96%87%E5%AE%A3_NTHU.pdf"]},{"name":"台灣初選","when":"3/16–18","sure":true,"until":"2027-03-18","from":152,"to":8,"year":2026,"do":"全隊三人都要到場。現場英文簡報加問答；2023 年是報告 6 分鐘、問答 3 到 5 分鐘","judge":"評審還沒公布","win":"進台灣決賽，2026 年取 8 隊","src":["https://www.linkedin.com/feed/update/urn:li:activity:7528037941064011776/","https://www.dcard.tw/f/graduate_school/p/262543534","https://econ.ntpu.edu.tw/p/406-1001-1318,r18.php?Lang=en","https://kido-1999.medium.com/2023-lor%C3%A9al-brandstorm-my-splendid-and-unforgettable-encounter-with-l-or%C3%A9al-2da5d63dc67f"]},{"name":"台灣決賽","when":"約 5/5，台北 101","sure":false,"until":"2027-05-05","from":8,"to":1,"year":2026,"do":"現場簡報加問答。2023 年 7＋6 分鐘，2024 年簡報 5 分鐘；每隊會配一位萊雅導師","judge":"往屆有萊雅主管及外部評審","win":"官網寫只選一隊去國際賽。2022 年分三組，台灣送了 3 隊","src":["https://brandstorm.loreal.com/en/challenges/taiwan","https://www.dcard.tw/f/graduate_school/p/262543534","https://kido-1999.medium.com/2023-lor%C3%A9al-brandstorm-my-splendid-and-unforgettable-encounter-with-l-or%C3%A9al-2da5d63dc67f","https://www.youtube.com/watch?v=Ic7j_YsmmIY"],"note":"日期是參賽者說的，官方還沒公布"},{"name":"國際準決賽","when":"約 6 月中","sure":false,"until":"2027-06-17","from":45,"to":6,"year":2026,"do":"各賽區代表提案，名額待公布","judge":"往屆由萊雅專家評選","win":"全球決賽，2026 在 VivaTech 舉行","src":["https://www.loreal.com/en/brandstorm/"]},{"name":"國際決賽","when":"約 6 月中","note":"6/16–19 是展期線索，非已定賽日","sure":false,"until":"2027-06-19","from":6,"to":1,"year":2026,"do":"2026 約三分鐘簡報、兩分鐘問答","judge":"評審團由皮膚科事業部總裁主持","win":"巴黎總部任務與職涯機會，依當屆辦法","src":["https://brandstorm.loreal.com/en/challenges/taiwan","https://www.loreal.com/en/brandstorm/","https://tpeactu.fr/2026/11/26/vivatech-2027-dates-programme-inscriptions/"]}],"checks":[{"id":"team","t":"三人組隊","d":"18 到 30 歲，可以跨校；台灣公告要有男有女"},{"id":"signup","t":"官網註冊","d":"國家選台灣。公告寫 3/1 前，抓 2/28 交完"},{"id":"deck","t":"剛好 3 頁簡報","d":"PPT、PPTX 或 PDF，50 MB 內","score":"work"},{"id":"film","t":"剛好 3 分鐘影片","d":"MP4，50 MB 內。三人入鏡，各答至少一題，共答五題","score":"team"}],"score":{"work":{"t":"作品","n":25,"items":["創新","永續","包容","可行","可擴大"]},"team":{"t":"團隊","n":25,"items":["判斷力","韌性","企圖心","同理心","學得快"]}}}, S = D.stages, $ = s => document.querySelector(s);
+const q = new URLSearchParams(location.hash.slice(1));
+
+/* ───── 今天在哪一關 ───── */
+const day = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
+const now = q.get('today') ? day(q.get('today')) : new Date(); now.setHours(0,0,0,0);
+const left = Math.round((day(S[0].until) - now)/864e5);
+const at = S.findIndex(s => now <= day(s.until)); // -1 是整季結束
+
+/* ───── 一隊一個白瓷棋子 ───── */
+const ids = {};
+const pawnDef = (id,c) => { ids[id] = 1; defs.push(`<g id="${id}"><ellipse cy=".6" rx="10.5" ry="3" fill="#23404a" opacity=".16"/>
+ <path d="M-8.6 -1.6C-8.6 -4.4 -6.2 -6 -5 -11.4C-4.2 -15.4 -4 -19 -5 -22.4H5C4 -19 4.2 -15.4 5 -11.4C6.2 -6 8.6 -4.4 8.6 -1.6Q8.6 1.7 0 1.7Q-8.6 1.7 -8.6 -1.6Z" fill="${matte(c)}"/>
+ <ellipse cy="-22.6" rx="6.5" ry="2" fill="${mix(c,-.1)}"/><ellipse cy="-23.1" rx="6.1" ry="1.5" fill="${mix(c,.3)}"/>
+ <circle cy="-30" r="6.9" fill="${ball(c)}"/><ellipse cx="-2.4" cy="-33" rx="2" ry="1.4" fill="#fff" opacity=".75" transform="rotate(-30 -2.4 -33)"/></g>`); return id; };
+const TW = ['#f2e9e5','#f2e9e5','#efe3dd','#e9e1e6','#f3eadb'].map((c,i)=>pawnDef('t'+i,c));
+const WORLD = ['#e3b3c0','#b3c8de','#aed3c4','#eecb99','#c4b8dc','#eab5a2','#c6d3a4','#f2e9e5'].map((c,i)=>pawnDef('w'+i,c));
+pawnDef('me','#1f7b84');
+const seat = (id,w) => defs.push(`<g id="${id}" fill="#fff" fill-opacity=".88" stroke="#1B666D" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="M-9 -1.4C-9 -4.4 -6.2 -6 -5 -11.4C-4.2 -15.4 -4 -18.6 -4.6 -22.2H4.6C4 -18.6 4.2 -15.4 5 -11.4C6.2 -6 9 -4.4 9 -1.4Q9 1.8 0 1.8Q-9 1.8 -9 -1.4Z" stroke-dasharray="2.6 ${2+w*.7}"/><circle cy="-30" r="7.4" stroke-dasharray="2.6 ${2+w*.65}"/></g>`);
+seat('seat',1.4); seat('seat1',.95);
+const use = (id,x,y,s,cls='',st='') => `<g${cls?` class="${cls}"`:''}${st?` style="${st}"`:''}><use href="#${id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(3)})"/></g>`;
+const rnd = n => { const v = Math.sin(n*127.1+11.7)*43758.5453; return v - Math.floor(v); };
+/* 排成一群：rows 由後往前每排幾隊；回傳位置，你們站最前排中間 */
+const crowd = (rows,w,y0,y1,s,gap) => { const R = rows.length, a = [];
+  rows.forEach((n,r) => { const t = R > 1 ? r/(R-1) : 1, k = .93+.07*t, g = gap*k; let x = w/2 - (n-1)*g/2;
+    for (let i=0;i<n;i++) { const j = a.length, jit = R > 2 ? 1 : 0; a.push({x:x+i*g+(rnd(j)-.5)*5*jit, y:y0+(y1-y0)*t+(rnd(j+400)-.5)*3*jit, s:s*k}); } });
+  a.me = a.length - Math.ceil(rows[R-1]/2); return a; };
+const ROWS = [null,[17,17,18,17,17,18,17],[4,4],[9,9,9,9,9],[3,3]];
+const tint = (k,i) => k < 3 ? TW[Math.floor(rnd(i+k*50)*TW.length)] : k === 3 ? WORLD[(i*5+Math.floor(rnd(i)*3))%8] : WORLD[[1,0,3,2,7,4][i]];
+
+/* ───── 要交的兩樣東西：三頁簡報、三人影片 ───── */
+const page = (inner) => `<rect x="-39" y="-25" width="80" height="50" rx="2.5" fill="#50323f" opacity=".13"/>`+rr(-41,-27,80,50,2.5,G([[0,'#ffffff'],[1,'#f3ecee']],'d'),'stroke="#d9cfd3" stroke-width=".6"')+inner;
+const deck = t => `<g transform="${t}">
+ <g transform="translate(-13 -50) rotate(-11)">${page(rr(-34,-20,30,36,2,'#dce8ee')+drop(-19,0,8,ball('#6fb3c4'))+rr(2,-18,28,4,2,'#22313A')+rr(2,-9,30,2.6,1.3,'#c3cbd0')+rr(2,-3,24,2.6,1.3,'#c3cbd0')+rr(2,3,27,2.6,1.3,'#c3cbd0'))}</g>
+ <g transform="translate(8 -44) rotate(7)">${page(rr(-34,-20,34,4,2,'#22313A')+rr(-32,2,9,14,1.5,'#e6b1be')+rr(-19,-4,9,20,1.5,'#a8d3c6')+rr(-6,-10,9,26,1.5,'#efc894')+`<circle cx="20" cy="2" r="11" fill="#dfe8ec"/><path d="M20 2V-9A11 11 0 0 1 30 7Z" fill="#1B666D"/>`)}</g>
+ <g transform="translate(-4 -30) rotate(-2)">${page(rr(-34,-20,26,4,2,'#22313A')+rr(-34,-11,36,2.6,1.3,'#c3cbd0')+rr(-34,-5,30,2.6,1.3,'#c3cbd0')+`<g transform="translate(19 14) scale(.95)">${rr(-8,-22,16,23,3,GLASS,'stroke="#a9c9c4" stroke-width=".8"')}${rr(-6.5,-13,13,12.5,2,G([[0,'#8fd0c2'],[1,'#4c9d92']],'v'))}${rr(-4,-30,8,8,1.5,GOLD)}</g><path d="M-34 14h30" stroke="#a8d3c6" stroke-width="5" stroke-linecap="round"/>`)}</g>
+ ${rr(-46,-7,84,8,3.5,GOLD)}${rr(-44,-5.6,80,1.4,.7,'#fff','opacity=".5"')}</g>`;
+const reel = t => { const c = clip('<rect x="-45" y="-70" width="90" height="51" rx="4"/>');
+  const who = (x,y,s,sk,h,top,short,m) => `<g transform="translate(${x} ${y}) scale(${s})">${short?'':`<path d="M-44 56C-52 4 -46 -54 0 -56C46 -54 52 4 44 56Z" fill="${h}"/>`}
+   <path d="M-13 26H13V52H-13Z" fill="${mix(sk,-.12)}"/><path d="M-62 110C-62 58 -30 54 -13 49Q0 60 13 49C30 54 62 58 62 110Z" fill="${top}"/>
+   ${short?`<path d="M-36 -4C-42 -44 -22 -58 2 -56C32 -56 42 -38 36 -4Z" fill="${h}"/>`:''}<path d="M-33 -12C-33 -42 33 -42 33 -12C33 18 18 43 0 43C-18 43 -33 18 -33 -12Z" fill="${sk}"/>
+   <path d="${short?'M-35 -8C-38 -34 -22 -44 4 -44C26 -44 38 -30 35 -8C32 -20 26 -27 16 -29C0 -26 -18 -28 -26 -32C-30 -26 -33 -18 -35 -8Z':'M-36 -2C-38 -36 -18 -40 2 -40C22 -40 38 -36 36 -2C32 -18 20 -24 6 -29C-8 -22 -30 -20 -36 -2Z'}" fill="${h}"/>
+   <circle cx="-13" cy="0" r="3.4" fill="#33212c"/><circle cx="13" cy="0" r="3.4" fill="#33212c"/><path d="M-19 -10q6 -4 12 0M7 -10q6 -4 12 0" stroke="${h}" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="-21" cy="13" r="6" fill="#e8958f" opacity=".35"/><circle cx="21" cy="13" r="6" fill="#e8958f" opacity=".35"/>
+   ${m?'<path d="M-9 20Q0 18 9 20Q7 32 0 32Q-7 32 -9 20Z" fill="#8e3f45"/><path d="M-7 20.400Q0 19 7 20.400L6 23H-6Z" fill="#fff"/>':'<path d="M-8 22q8 7 16 0" fill="none" stroke="#a85f5c" stroke-width="3" stroke-linecap="round"/>'}</g>`;
+  return `<g transform="${t}"><path d="M0 -14L-15 0M0 -14L15 0M0 -14V0" stroke="${CHROME}" stroke-width="3" stroke-linecap="round"/>${rr(-4,-18,8,8,2,'#8d93a0')}
+  ${rr(-50,-75,100,61,8,CHROME)}${rr(-48.4,-73.4,96.8,57.8,7,'#2c2430')}
+  <g clip-path="${c}"><rect x="-45" y="-70" width="90" height="51" fill="${G([[0,'#f4dfd2'],[1,'#e7c5bd']],'v')}"/>
+  ${who(-27,-42,.3,'#f0cbb1','#4a2f36','#7aa7bd',0,0)}${who(27,-42,.3,'#e9bd9d','#33262c','#d7a25f',1,0)}${who(0,-43,.36,'#f4d3bd','#6b4238','#1f7b84',0,1)}
+  <path d="M15 -70L45 -70L45 -40Z" fill="#fff" opacity=".13"/><rect x="-45" y="-27" width="90" height="9" fill="#2c2430" opacity=".5"/>${rr(-39,-23.6,78,2.2,1.1,'#fff','opacity=".45"')}${rr(-39,-23.6,30,2.2,1.1,'#fff')}<circle cx="-9" cy="-22.5" r="2.6" fill="#fff"/></g></g>`; };
+
+/* ───── 兩座塔：外面是剪影，點開是擺飾 ───── */
+const pairs = (pts) => 'M'+pts.map(([x,y])=>`${-x} ${y}`).join('L')+'L'+[...pts].reverse().map(([x,y])=>`${x} ${y}`).join('L')+'Z';
+const t101 = (A,B,C1) => { let s = `<path d="${pairs([[40,0],[40,-26],[34,-30]])}" fill="${B}"/><path d="${pairs([[30,-30],[21,-128]])}" fill="${A}"/>`;
+  for (let i=0;i<7;i++) s += `<path d="M${-(28-i*1.2)} ${-42-i*12}H${28-i*1.2}" stroke="${C1}" stroke-width="1" opacity=".6"/>`;
+  for (let i=0;i<8;i++) { const y = -128-i*23; s += `<path d="${pairs([[16,y],[22.5,y-20.5],[22.5,y-23]])}" fill="${A}"/><path d="M-22.5 ${y-21.7}H22.5" stroke="${B}" stroke-width="2.4"/><path d="M-18 ${y-7}H18M-20 ${y-14}H20" stroke="${C1}" stroke-width=".9" opacity=".65"/><path d="M-6 ${y}V${y-20}M6 ${y}V${y-20}" stroke="${C1}" stroke-width=".7" opacity=".5"/>`; }
+  return s + `<circle cy="-128" r="5.4" fill="${B}"/><circle cy="-128" r="2.6" fill="${C1}"/><path d="${pairs([[13,-312],[14,-330],[9,-331],[9,-343],[5.5,-344],[4.5,-356],[1.6,-358],[.6,-400]])}" fill="${A}"/><path d="M-14 -330H14M-9 -343H9" stroke="${B}" stroke-width="2"/>`; };
+const eiffel = (A,B) => { const hw = y => 3.4 + 72*Math.pow(1+y/322,2.75), inn = y => hw(y)*.5 - 1; // y 由 0 到 -322
+  const pts = (fn,a,b,n=14) => [...Array(n+1)].map((_,i)=>{const y=a+(b-a)*i/n;return [fn(y),y];});
+  const leg = (a,b) => [-1,1].map(d => { const o = pts(hw,a,b), q2 = pts(inn,a,b).reverse(); return `<path d="M${[...o,...q2].map(([x,y])=>(x*d).toFixed(1)+' '+y.toFixed(1)).join('L')}Z" fill="${A}" fill-opacity=".34" stroke="${A}" stroke-width="2.6" stroke-linejoin="round"/>`; }).join('');
+  const lat = (a,b,n) => { let d = ''; for (let i=0;i<n;i++) { const y = a+(b-a)*i/n, z = a+(b-a)*(i+1)/n; for (const k of [-1,1]) d += `M${(hw(y)*k).toFixed(1)} ${y.toFixed(1)}L${(inn(z)*k).toFixed(1)} ${z.toFixed(1)}M${(inn(y)*k).toFixed(1)} ${y.toFixed(1)}L${(hw(z)*k).toFixed(1)} ${z.toFixed(1)}`; } return `<path d="${d}" stroke="${A}" stroke-width="1.5" fill="none"/>`; };
+  let up = ''; for (let i=0;i<13;i++) { const y = -146-i*13, z = y-13; up += `M${(-hw(y)).toFixed(1)} ${y}L${hw(z).toFixed(1)} ${z}M${hw(y).toFixed(1)} ${y}L${(-hw(z)).toFixed(1)} ${z}`; }
+  const bar = (y,h,x) => rr(-hw(y)-x,y-h,(hw(y)+x)*2,h,1.2,A);
+  const o = pts(hw,-146,-322);
+  return leg(0,-68)+lat(0,-68,5)+`<path d="M${-inn(0)} 0C${-inn(0)+4} -62 ${inn(0)-4} -62 ${inn(0)} 0" fill="none" stroke="${A}" stroke-width="3.6"/>`+
+   bar(-66,9,4)+leg(-75,-138)+lat(-75,-138,6)+bar(-137,8,3)+
+   `<path d="M${[...o.map(([x,y])=>[-x,y]),...o.reverse()].map(([x,y])=>x.toFixed(1)+' '+y.toFixed(1)).join('L')}Z" fill="${A}" fill-opacity=".34" stroke="${A}" stroke-width="2.4"/><path d="${up}" stroke="${A}" stroke-width="1.2"/>`+
+   rr(-7,-329,14,6,1.4,A)+rr(-4,-338,8,9,2,A)+`<path d="M0 -338V-362" stroke="${A}" stroke-width="2" stroke-linecap="round"/>`+[-1,1].map(d=>rr(d>0?inn(0)-2:-hw(0)-2,-6,hw(0)-inn(0)+4,7,1,B)).join(''); };
+
+/* 城市：同一個底色往深處走 */
+const block = (x,y,w,h,c,wc,n) => { let s = rr(x,y,w,h,1,c); const cols = Math.floor(w/11); for (let r=0;r<n;r++) for (let i=0;i<cols;i++) if (rnd(x+r*7+i*3) > .3) s += rr(x+(w-cols*11)/2+i*11+3,y+9+r*13,5,6,.6,wc); return s; };
+const taipeiCity = (base) => { let s = ''; const b = [[0,44,46],[50,66,38],[92,38,52],[148,58,40],[192,84,34],[230,70,58],[292,98,42],[338,64,50],[392,110,36],[432,82,54],[490,128,40],[536,92,46],[716,96,48],[768,132,36],[808,80,48]];
+  b.forEach(([x,h,w],i)=>{ s += block(x,base-h,w,h+300,i%2?'#c9d5de':'#c1ced8','#dde7ee',Math.floor(h/13)+8); if (i%3===1) s += `<path d="M${x+w/2} ${base-h}v-16" stroke="#c1ced8" stroke-width="2"/>`+rr(x+6,base-h-8,10,8,1,'#c1ced8'); }); return s+rr(-10,base+28,880,300,0,'#c5d2db'); };
+const hills = (y,c) => `<path d="M-10 ${y+60}C60 ${y+10} 110 ${y-6} 180 ${y+22}C240 ${y+44} 290 ${y-24} 380 ${y-30}C460 ${y-34} 500 ${y+20} 580 ${y+14}C660 ${y+8} 700 ${y-40} 780 ${y-26}C830 ${y-16} 850 ${y+10} 870 ${y+20}V700H-10Z" fill="${c}"/>`;
+const roofs = (base,W) => { let s = ''; const R0 = [[-8,96,74],[62,78,60],[118,108,66],[180,84,62],[238,102,70],[304,76,58],[358,98,64]];
+  R0.forEach(([x,h,w],i)=>{ if (x > W) return; const y = base-h; s += rr(x+8,y-30,8,14,1,'#d9b6b2')+rr(x+w-18,y-26,9,12,1,'#d9b6b2')+`<path d="M${x} ${y}L${x+7} ${y-20}H${x+w-7}L${x+w} ${y}Z" fill="#cfaaab"/>`+rr(x,y,w,400,0,i%2?'#e8cdc8':'#e4c6c1');
+    const n = Math.floor(w/16); for (let k=0;k<n;k++) { const wx = x+(w-n*16)/2+k*16+4; s += `<path d="M${wx} ${y-3}v-8a4 4 0 0 1 8 0v8Z" fill="#f3dedb"/>`; for (let r=0;r<6;r++) s += rr(wx+.5,y+9+r*24,7,14,.8,'#f3dfdc'); }
+    s += `<path d="M${x} ${y+1}h${w}M${x} ${y+28}h${w}M${x} ${y+52}h${w}" stroke="#d6b1ad" stroke-width="1.4"/>`; }); return s+rr(-10,base+50,420,400,0,'#e6cac5'); };
+const sun = (x,y,r,c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const cloud = (x,y,s,c) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0H92A13 13 0 0 0 90 -26A17 17 0 0 0 62 -36A25 25 0 0 0 18 -24A13 13 0 0 0 0 0Z" fill="${c}"/>`;
+const T1 = ['#a9bdc9','#93aab8','#cfdce4'], E1 = ['#b98e8e','#a97c7d'];
+const skyTW = `<svg class="d-only" viewBox="0 0 846 540" preserveAspectRatio="none" aria-hidden="true">${cloud(470,120,1,'#e9eff4')}${cloud(170,86,.8,'#e6edf2')}${hills(312,'#cdd9e1')}${taipeiCity(420)}<g transform="translate(712 412) scale(.96)">${t101(...T1)}</g></svg>
+ <svg class="m" viewBox="0 0 366 384" aria-hidden="true">${cloud(150,64,.62,'#e9eff4')}<g transform="translate(-60 -70)">${hills(282,'#cdd9e1')}</g><g transform="translate(-200 -62)">${taipeiCity(352)}</g><g transform="translate(296 296) scale(.69)">${t101(...T1)}</g></svg>`;
+const skyPA = `<svg class="d-only" viewBox="0 0 404 540" preserveAspectRatio="none" aria-hidden="true">${cloud(132,150,.8,'#f8ebe8')}<g transform="translate(304 378) scale(.92)">${eiffel(...E1)}</g>${roofs(392,404)}</svg>
+ <svg class="m" viewBox="0 0 366 350" aria-hidden="true">${cloud(96,96,.6,'#f8ebe8')}<g transform="translate(286 204) scale(.5)">${eiffel(...E1)}</g><g transform="translate(0 -112)">${roofs(392,366)}</g></svg>`;
+
+/* ───── 主畫面 ───── */
+const GEO = [[24,214,72],[246,344,104],[598,224,156],[974,196,156],[1178,164,210]];
+const TAGY = [184,206,262,262,322];
+const you = (k,x,y,s) => use(k === at ? 'me' : 'seat',x,y,s);
+const art = k => { const w = GEO[k][1], b = 142;
+  if (!k) return deck('translate(52 128) scale(.86)')+reel('translate(166 128) scale(.8)')+you(0,107,b,1.75);
+  const a = [,()=>crowd(ROWS[1],w,97,b-2,.92,18.4),()=>crowd(ROWS[2],w,108,b-3,1.35,46),()=>crowd(ROWS[3],w,97,b-2,.94,19.4),()=>crowd(ROWS[4],w,106,b-4,1.35,44)][k]();
+  let s = ''; a.forEach((p,i) => { if (i !== a.me) s += use(tint(k,i),p.x,p.y,p.s); else if (k === 4) s += `<ellipse cx="${p.x}" cy="${p.y+4}" rx="21" ry="5.5" fill="#23404a" opacity=".16"/>`+rr(p.x-18,p.y-8,36,11,4,GOLD)+`<ellipse cx="${p.x}" cy="${p.y-8}" rx="18" ry="4.4" fill="#f8e2cf"/>`+you(k,p.x,p.y-8,p.s*1.08); else s += you(k,p.x,p.y,p.s*(k===2?1.08:1.2)); });
+  return s; };
+const sub = k => S[k].line || `${k===1||k===3?S[k].year+' 年 ':''}${S[k].from} 隊選 ${S[k].to} 隊`;
+const mark = k => `<span class="mark${S[k].sure?'':' est'}"></span>`;
+const md = d => `${d.getMonth()+1}/${d.getDate()}`;
+const step = k => { const [x,w,h] = GEO[k], s = S[k];
+  return `<button class="step${k===2||k===4?' few':''}" data-k="${k}" style="--x:${x};--w:${w};--h:${h}" aria-haspopup="dialog" aria-label="${s.name}，${s.when}，${s.sure?'已公布':'照往年推估'}，${sub(k)}${k===at?'，現在在這一關':''}">
+   <svg class="crowd" viewBox="0 0 ${w} 150" aria-hidden="true">${art(k)}</svg><div class="top"></div>
+   <div class="face"><b>${s.name}</b><span class="sub nw">${sub(k)}</span><span class="when">${mark(k)}${s.when}${s.sure?'':'<em>推估</em>'}</span></div></button>`; };
+const tag = () => { const k = at < 0 ? 4 : at, g = GEO[k];
+  const t = at < 0 ? '賽程待核' : k ? '' : left > 0 ? `交件還有 <b>${left}</b> 天` : '請確認截止時刻';
+  return `<div class="tag${k?' chip':''}" style="--tx:${Math.min(g[0]+g[1]/2,1250)};--ty:${TAGY[k]}"><p>今天 ${md(now)}</p>${t?`<p>${t}</p>`:''}</div>`; };
+$('#in').innerHTML = `<div class="land tw">${skyTW}</div><div class="land pa">${skyPA}</div><h2 class="place tw">台灣</h2>${tag()}${step(0)}${step(1)}${step(2)}
+ <div class="bridge"><svg viewBox="0 0 152 124" aria-hidden="true"><path class="d-only" d="M0 124L14 104H138L152 124Z" fill="#dcefe9"/>${use('seat1',76,117,2.35)}</svg><div class="plank"></div><p><b>台灣冠軍</b>近年只送 1 隊</p></div>
+ <h2 class="place pa">巴黎</h2>${step(3)}${step(4)}`;
+
+/* 時間線 */
+const cx = GEO.map(g => g[0]+g[1]/2), u = n => `calc(${n.toFixed(1)}*var(--u))`;
+const prevEnd = k => k ? day(S[k-1].until) : day(D.start);
+const nowX = at < 0 ? cx[4] : (() => { const a = k => k ? (cx[k-1]+cx[k])/2 : 0, t = Math.min(1,Math.max(0,(now-prevEnd(at))/(day(S[at].until)-prevEnd(at))));
+  return at === 0 ? 8+t*(cx[0]-8) : a(at)+(t)*((at<4?a(at+1):cx[4])-a(at)); })();
+$('#axis').innerHTML = `<i style="left:0;width:${u(cx[0])}"></i><i class="est" style="left:${u(cx[0])};width:${u(cx[4]-cx[0])}"></i><i class="gone" style="left:0;width:${u(nowX)}"></i>
+ ${S.map((s,k)=>`<span class="d" style="--cx:${cx[k]}">${mark(k)}${s.when}${s.sure?'':'<em>推估</em>'}</span>`).join('')}<span class="now" style="left:${u(nowX)}"></span>`;
+
+/* ───── 點開 ───── */
+const TOPY = 322, FACE = 410;
+const ped = num => { const t = G([[0,'#ffffff',.55],[.6,'#e2f3ee',.95],[1,'#c4e2da',1]],'v'), fc = G([[0,'#fbfffe'],[.04,'#fbfffe'],[.06,'#dcf0ea'],[.6,'#bfe0d7'],[.96,'#96c7ba'],[1,'#6ba797']],'v');
+  return {under:`<ellipse cx="230" cy="470" rx="214" ry="17" fill="${SHADOW}" opacity=".8"/><path d="M32 ${TOPY}H428L452 ${FACE}H8Z" fill="${t}"/>`, over:`<path d="M8 ${FACE}H452V460Q452 465 447 465H13Q8 465 8 460Z" fill="${fc}"/><text class="num" x="230" y="447">${num}</text>`}; };
+const JADE = [G([[0,'#2f7d74'],[.18,'#9ad6c6'],[.4,'#5fae9f'],[.62,'#c4ece0'],[1,'#2b6f68']]), GOLD, '#e9fbf5'];
+defs.push(`<linearGradient id="brass" gradientUnits="userSpaceOnUse" x1="-76" x2="76" y1="0" y2="0">${stopsOf([[0,'#a36a4e'],[.2,'#e9bd9b'],[.36,'#b97d5c'],[.5,'#f3d2b6'],[.62,'#c18865'],[.8,'#e6b592'],[1,'#8f5a42']])}</linearGradient>`);
+const bigArt = k => { const p = ped(k ? `${S[k].year} 年 ${S[k].from} 隊` : '3/1 前'); let s = p.under, a;
+  if (!k) s += `<ellipse cx="128" cy="372" rx="92" ry="8" fill="${SHADOW}"/><ellipse cx="338" cy="372" rx="76" ry="8" fill="${SHADOW}"/>`+deck('translate(130 370) scale(2.05)')+reel('translate(334 372) scale(1.95)')+use('me',232,399,2.7);
+  else {
+    if (k === 2) s += `<ellipse cx="230" cy="343" rx="62" ry="8" fill="${SHADOW}"/>`+rr(176,330,108,14,5,GOLD)+`<g transform="translate(230 331) scale(.8)">${t101(...JADE)}</g>`;
+    if (k === 4) s += `<ellipse cx="230" cy="343" rx="82" ry="8" fill="${SHADOW}"/>`+rr(152,331,156,13,5,matte('#7d4a58'))+`<g transform="translate(230 331) scale(.84)">${eiffel('url(#brass)','#a8745a')}</g>`;
+    a = k === 1 ? crowd(ROWS[1],460,TOPY+10,FACE-10,1.2,24) : k === 3 ? crowd(ROWS[3],460,TOPY+12,FACE-12,1.55,43) : k === 2 ? crowd([4,4],460,FACE-34,FACE-7,1.95,96) : crowd([3,3],460,FACE-34,FACE-7,1.95,104);
+    // 2 和 4 把中間讓給塔
+    const keep = new Set([a.me]); for (let j=1; keep.size < S[k].to; j++) keep.add(Math.floor(rnd(j*3+k*9)*a.length));
+    a.forEach((o,i) => { const me = i === a.me, gone = !keep.has(i); s += use(me?'me':tint(k,i),o.x,o.y,me?o.s*1.12:o.s,gone?'p lose':'p',gone?`transition-delay:${Math.round(rnd(i+9)*(k%2?900:450))}ms`:''); });
+  }
+  return s + p.over; };
+const cells = (t) => `<ul class="cells ${t}" aria-label="${D.score[t].t} ${D.score[t].n} 分">${D.score[t].items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+const KEY = 'brandstorm-route-checks';
+let got = {}; try { got = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const ready = () => { const n = D.checks.filter(c=>got[c.id]).length; const el = $('.step[data-k="0"] .sub'); el.textContent = n ? `備好 ${n}／${D.checks.length} 樣` : S[0].line; };
+ready();
+const links = s => `<ul class="srcs">${s.src.filter(u=>u.startsWith('http')).map(u=>`<li><a href="${u}" target="_blank" rel="noopener"><b>出處</b>${new URL(u).hostname.replace('www.','')}</a></li>`).join('')}</ul>`;
+const info = k => { const s = S[k];
+  if (!k) return `<h2 id="nm" tabindex="-1">${s.name}</h2><ul class="checks">${D.checks.map(c=>`<li><label><input type="checkbox" data-id="${c.id}"${got[c.id]?' checked':''}><span><b>${c.t}${c.score?`<i>${D.score[c.score].n} 分</i>`:''}</b><small>${c.d}</small></span></label>${c.score?cells(c.score):''}</li>`).join('')}</ul>
+   <a class="film" href="https://brandstorm.loreal.com/" target="_blank" rel="noopener">去官網報名</a>${links(s)}`;
+  return `<h2 id="nm" tabindex="-1">${s.name}</h2><dl><dt>時間</dt><dd>${s.when}${s.sure?'':'<span class="guess">推估</span>'}${s.note?`<br>${s.note}`:''}</dd><dt>要做</dt><dd>${s.do}</dd><dt>誰評</dt><dd>${s.judge}</dd><dt>過了</dt><dd>${s.win}</dd>${['work','team'].map(t=>`<dt>${D.score[t].t}</dt><dd class="sc">${cells(t)}<span class="nw">${D.score[t].n} 分</span></dd>`).join('')}</dl>${links(s)}`; };
+
+const dlg = $('#dlg'), big = $('#big'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+let cur = -1, timer = 0;
+const inkDefs = () => { $('#defs').innerHTML = `<defs>${defs.join('')}</defs>`; };
+const cache = S.map((_,k) => bigArt(k)); inkDefs();
+const sink = k => { clearTimeout(timer); if (!k) return; const num = big.querySelector('.num'), s = S[k];
+  timer = setTimeout(() => { big.querySelectorAll('.lose').forEach(e => e.classList.add('out'));
+    if (calm.matches) { num.textContent = `${s.year} 年 ${s.from} 隊選 ${s.to} 隊`; return; }
+    timer = setTimeout(() => { num.textContent = `${s.year} 年 ${s.from} 隊選 ${s.to} 隊`; }, k%2 ? 1000 : 600); }, calm.matches ? 0 : 650); };
+const hash = h => history.replaceState(null,'',h || location.pathname + location.search);
+const fill = k => { cur = k; big.setAttribute('viewBox', [`0 120 460 370`,`0 236 460 254`,`0 0 460 490`,`0 224 460 266`,`0 0 460 490`][k]); big.innerHTML = cache[k]; $('.info').innerHTML = info(k); dlg.scrollTop = 0; $('#prev').hidden = !k; $('#next').hidden = k === S.length-1; hash('#open='+k); $('#nm').focus({preventScroll:true}); sink(k); };
+const open = k => { document.documentElement.style.overflow = 'hidden'; dlg.showModal(); document.body.classList.add('away'); fill(k); dlg.offsetWidth; dlg.classList.add('on'); };
+const close = () => { if (cur < 0) return; const k = cur; cur = -1; clearTimeout(timer); dlg.classList.remove('on'); document.body.classList.remove('away');
+  setTimeout(() => { dlg.close(); document.documentElement.style.overflow = ''; hash(''); $(`.step[data-k="${k}"]`).focus({preventScroll:true}); }, calm.matches ? 0 : 240); };
+const go = d => { const n = cur + d; if (cur < 0 || !S[n]) return; fill(n);
+  if (!calm.matches) [big,$('.info')].forEach(e => e.animate([{opacity:0,translate:`${28*d}px 0`},{opacity:1,translate:'0 0'}],{duration:280,easing:'cubic-bezier(.16,1,.3,1)'})); };
+$('#in').addEventListener('click', e => { const b = e.target.closest('.step'); if (b) open(+b.dataset.k); });
+$('#x').onclick = close; $('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
+dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+dlg.addEventListener('click', e => { if (e.target === dlg || e.target.matches('.view')) close(); });
+dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); });
+dlg.addEventListener('change', e => { const id = e.target.dataset.id; if (!id) return; got[id] = e.target.checked; try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (err) {} ready(); });
+if (S[q.get('open')]) open(+q.get('open'));
+})();
+</script></body></html>
