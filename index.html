@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="Brandstorm 2027｜我們的賽前功課"><meta property="og:description" content="要過幾關、萊雅要什麼、別人做過什麼。2/28 前交件。"><meta property="og:image" content="https://b09901017.github.io/brandstorm-2027-team-notes/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://b09901017.github.io/brandstorm-2027-team-notes/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><title>Brandstorm 2027｜我們的賽前功課</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap"><style>/* 五頁共用：顏色、字、導覽。規格在 ../../DESIGN.md */
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="Brandstorm 2027｜賽前功課"><meta property="og:description" content="要過幾關、萊雅要什麼、別人做過什麼。2/28 前交件。"><meta property="og:image" content="https://b09901017.github.io/brandstorm-2027-team-notes/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://b09901017.github.io/brandstorm-2027-team-notes/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><title>Brandstorm 2027｜賽前功課</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap"><style>/* 五頁共用：顏色、字、導覽。規格在 ../../DESIGN.md */
 :root{
   color-scheme:light;
   --wall:#FBFCFC; --ink:#22313A; --soft:#5A6A73; --line:#C9D2D6; --teal:#1B666D; --wash:#EAF0F1;
@@ -24,7 +24,8 @@ svg{display:block}
 .nav a span{padding:6px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .28s var(--out)}
 .nav a[aria-current]{color:var(--ink);font-weight:500}
 .nav a[aria-current] span{background-size:100% 2px}
-h1{font-size:28px;font-weight:500;line-height:1.3}
+.nav i{font-style:normal}.nav .ns{display:none}
+h1{font-size:28px;font-weight:500;line-height:1.3;text-wrap:balance}
 h2{font-weight:500;line-height:1.3;text-wrap:balance}
 
 .film{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px 0 18px;border-radius:6px;background:var(--ink);color:#fff;text-decoration:none;transition:transform .15s,background-color .15s}
@@ -33,9 +34,9 @@ h2{font-weight:500;line-height:1.3;text-wrap:balance}
 @media (hover:hover){.nav a:hover{color:var(--ink)}.film:hover{background:var(--teal)}}
 @media (max-width:719px){
   :root{--pad:20px;--nav:52px}
-  .nav{justify-content:space-between;gap:0;padding:0 8px}
-  .nav a{padding:0 6px;font-size:14px}
-  .nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.nav a{flex:none}.nav a[aria-current]{scroll-margin-inline:80px}
+  .nav{justify-content:space-between;gap:0;padding:0 6px;overflow-x:auto;scrollbar-width:none}
+  .nav a{flex:1;justify-content:center;padding:0 2px;font-size:15px}
+  .nav .nl{display:none}.nav .ns{display:inline}
   h1{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
@@ -76,28 +77,40 @@ h2 span{font-size:16px;font-weight:400;color:var(--soft);margin-left:14px}
 .six strong{font-size:21px;font-weight:500;line-height:1.35;margin-top:4px;text-wrap:balance}
 .six .a{margin-top:10px;font-size:16px;line-height:1.5}
 .six .a{margin-bottom:12px}
-.six .first{margin-top:auto;align-self:flex-start;font-size:14px;line-height:26px;padding:0 10px;border-radius:4px;background:var(--teal);color:#fff}
+.six .txt{justify-content:center}.six strong{font-size:24px}
+.six .first{margin-top:14px;align-self:flex-start;font-size:14px;line-height:26px;padding:0 10px;border-radius:4px;background:var(--teal);color:#fff}
 .foot{margin-top:56px;color:var(--soft);font-size:15px;max-width:46em;text-wrap:pretty}
 .six a:active{transform:scale(.985)}
 @media (hover:hover){.six a:hover{transform:translateY(-4px)}}
 @media (max-width:1180px) and (min-width:720px){.six{grid-template-columns:1fr 1fr}}
+.m{display:none}
 @media (max-width:719px){
-  main{padding:28px var(--pad) 48px}h1{font-size:29px}.lead{font-size:17px}
-  .dates{grid-template-columns:1fr;margin-top:24px}.dates li{padding:14px 0}.dates li+li{padding-left:0;border-left:0;border-top:1px solid var(--line)}.dates b{font-size:23px}
-  h2{font-size:21px;margin-top:36px}h2 span{display:block;margin:4px 0 0;font-size:15px}
-  .six{grid-template-columns:1fr;gap:14px}.six a{min-height:176px;grid-template-columns:38% 1fr}.six .txt{padding:18px 16px 18px 14px}.six strong{font-size:19px}
+  .w{display:none}.m{display:inline}
+  main{padding:26px var(--pad) 40px}
+  h1{font-size:19px;font-weight:500;color:var(--soft);line-height:1.3}h1 span{display:block;font-size:34px;color:var(--ink);margin-top:2px}
+  .lead{font-size:16px;margin-top:10px}
+  .dates{margin-top:22px}.dates li{padding:14px 8px 14px 0;font-size:15px;line-height:1.45}.dates li+li{padding-left:12px}
+  .dates b{font-size:20px;white-space:nowrap}.dates b small,.dates em{display:none}
+  .dates .m{display:block;margin-top:2px}.dates .m+.m{color:var(--soft);font-size:13px;margin-top:0}
+  h2{font-size:20px;margin-top:30px}h2 span{display:block;margin:4px 0 0;font-size:14px}
+  .six{grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .six a{grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:0;position:relative}
+  .six .pic{height:112px;padding:12px 0 0;overflow:hidden}.six .pic svg{width:auto;height:118px;max-width:none}
+  .six .txt{padding:10px 12px 14px}.six i,.six .a{display:none}
+  .six strong{font-size:16px;margin-top:0;line-height:1.4}
+  .six .first{position:absolute;top:8px;left:8px;margin:0;font-size:12px;line-height:22px;padding:0 7px}
+  .foot{margin-top:32px;font-size:13px}
 }
-</style></head><body><nav class="nav" aria-label="全部頁面"><a href="index.html" aria-current=page><span>總覽</span></a><a href="route.html"><span>晉級路線</span></a><a href="loreal.html"><span>萊雅要什麼</span></a><a href="works.html"><span>歷年作品</span></a><a href="taiwan.html"><span>台灣隊伍</span></a><a href="films.html"><span>影片拆解</span></a><a href="lessons.html"><span>參賽心得</span></a></nav><script>{const n=document.querySelector(".nav"),a=n.querySelector("[aria-current]");if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}</script><main>
-<h1>Brandstorm 2027，我們的賽前功課</h1>
-<p class="lead">Brandstorm 是萊雅每年辦的創新比賽。今年的題目是「用 AI 照顧皮膚健康」，台灣冠軍去巴黎比賽。</p>
+</style></head><body><nav class="nav" aria-label="全部頁面"><a href="index.html" aria-current=page><span><i class="nl">總覽</i><i class="ns" aria-hidden="true">總覽</i></span></a><a href="route.html"><span><i class="nl">晉級路線</i><i class="ns" aria-hidden="true">路線</i></span></a><a href="loreal.html"><span><i class="nl">萊雅要什麼</i><i class="ns" aria-hidden="true">萊雅</i></span></a><a href="works.html"><span><i class="nl">歷年作品</i><i class="ns" aria-hidden="true">作品</i></span></a><a href="taiwan.html"><span><i class="nl">台灣隊伍</i><i class="ns" aria-hidden="true">台灣</i></span></a><a href="films.html"><span><i class="nl">影片拆解</i><i class="ns" aria-hidden="true">影片</i></span></a><a href="lessons.html"><span><i class="nl">參賽心得</i><i class="ns" aria-hidden="true">心得</i></span></a></nav><script>{const n=document.querySelector(".nav"),a=n.querySelector("[aria-current]");if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}</script><main>
+<h1>Brandstorm 2027 <span>賽前功課</span></h1>
 <ul class="dates">
-  <li><b>2/28 前<small id="left"></small></b>交 3 頁簡報、3 分鐘影片</li>
-  <li><b>3/16–18</b>台灣初賽，三個人都要到現場</li>
-  <li><b>約 5/5<em>官方還沒公布</em></b>台灣決賽，只選一隊去巴黎</li>
+  <li><b>2/28 前<small id="left"></small></b><span class="w">交 3 頁簡報、3 分鐘影片</span><span class="m">交簡報＋影片</span><span class="m" id="left2"></span></li>
+  <li><b>3/16–18</b><span class="w">台灣初賽，三個人都要到現場</span><span class="m">初賽</span><span class="m">三人到現場</span></li>
+  <li><b>約 5/5<em>官方還沒公布</em></b><span class="w">台灣決賽，只選一隊去巴黎</span><span class="m">決賽</span><span class="m">日期未公布</span></li>
 </ul>
-<h2>六個問題<span>只有五分鐘，先看標「先看」的三個</span></h2>
+<h2>六個問題</h2>
 <div class="six" id="six"></div>
-<p class="foot">資料整理到 2026 年 12 月 14 日，來源放在每一頁點開的地方。產品圖是照描述畫的示意圖，標「推估」「推測」「我們的解讀」的不是官方說法。</p>
+<p class="foot">資料到 2026/12/14・圖為示意</p>
 </main>
 <script>
 (()=>{
@@ -485,9 +498,9 @@ const SIX=[
  ['taiwan','c3',()=>ART.washer(),'4 台灣隊伍','台灣隊走到多遠？','目前最遠到全球前十'],
  ['films','c4',()=>ART.l_eng(),'5 影片拆解','三分鐘要怎麼講？','先講痛點，再抽題練問答'],
  ['lessons','c5',()=>ART.l_pick(),'6 參賽心得','前人踩過哪些坑？','最多人說：找人挑毛病',1]];
-document.getElementById('six').innerHTML=SIX.map(([k,c,a,n,q,t,f])=>`<a href="${LINK[k]}" style="--bg:var(--${c})"><span class="pic" aria-hidden="true"><svg viewBox="0 0 240 280">${a()}</svg></span><span class="txt"><i>${n}</i><strong>${q}</strong><span class="a">${t}</span>${f?'<span class="first">先看</span>':''}</span></a>`).join('');
+document.getElementById('six').innerHTML=SIX.map(([k,c,a,n,q,t,f])=>`<a href="${LINK[k]}" style="--bg:var(--${c})"><span class="pic" aria-hidden="true"><svg viewBox="0 0 240 280">${a()}</svg></span><span class="txt"><strong>${q}</strong>${f?'<span class="first">先看</span>':''}</span></a>`).join('');
 const holder=document.createElementNS('http://www.w3.org/2000/svg','svg');holder.setAttribute('width',0);holder.setAttribute('height',0);holder.style.position='absolute';holder.innerHTML='<defs>'+defs.join('')+'</defs>';document.body.prepend(holder);
 const now=new Date(),days=Math.round((new Date(2027,1,28)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
-if(days>=0)document.getElementById('left').textContent=`還有 ${days} 天`;
+if(days>=0)document.getElementById('left').textContent=document.getElementById('left2').textContent=`還有 ${days} 天`;
 })();
 </script></body></html>

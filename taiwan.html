@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="Brandstorm 2027｜我們的賽前功課"><meta property="og:description" content="要過幾關、萊雅要什麼、別人做過什麼。2/28 前交件。"><meta property="og:image" content="https://b09901017.github.io/brandstorm-2027-team-notes/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://b09901017.github.io/brandstorm-2027-team-notes/taiwan.html"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><title>台灣隊伍</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap"><style>/* 五頁共用：顏色、字、導覽。規格在 ../../DESIGN.md */
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="Brandstorm 2027｜賽前功課"><meta property="og:description" content="要過幾關、萊雅要什麼、別人做過什麼。2/28 前交件。"><meta property="og:image" content="https://b09901017.github.io/brandstorm-2027-team-notes/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://b09901017.github.io/brandstorm-2027-team-notes/taiwan.html"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><title>台灣隊伍</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap"><style>/* 五頁共用：顏色、字、導覽。規格在 ../../DESIGN.md */
 :root{
   color-scheme:light;
   --wall:#FBFCFC; --ink:#22313A; --soft:#5A6A73; --line:#C9D2D6; --teal:#1B666D; --wash:#EAF0F1;
@@ -24,7 +24,8 @@ svg{display:block}
 .nav a span{padding:6px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .28s var(--out)}
 .nav a[aria-current]{color:var(--ink);font-weight:500}
 .nav a[aria-current] span{background-size:100% 2px}
-h1{font-size:28px;font-weight:500;line-height:1.3}
+.nav i{font-style:normal}.nav .ns{display:none}
+h1{font-size:28px;font-weight:500;line-height:1.3;text-wrap:balance}
 h2{font-weight:500;line-height:1.3;text-wrap:balance}
 
 .film{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px 0 18px;border-radius:6px;background:var(--ink);color:#fff;text-decoration:none;transition:transform .15s,background-color .15s}
@@ -33,9 +34,9 @@ h2{font-weight:500;line-height:1.3;text-wrap:balance}
 @media (hover:hover){.nav a:hover{color:var(--ink)}.film:hover{background:var(--teal)}}
 @media (max-width:719px){
   :root{--pad:20px;--nav:52px}
-  .nav{justify-content:space-between;gap:0;padding:0 8px}
-  .nav a{padding:0 6px;font-size:14px}
-  .nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.nav a{flex:none}.nav a[aria-current]{scroll-margin-inline:80px}
+  .nav{justify-content:space-between;gap:0;padding:0 6px;overflow-x:auto;scrollbar-width:none}
+  .nav a{flex:1;justify-content:center;padding:0 2px;font-size:15px}
+  .nav .nl{display:none}.nav .ns{display:inline}
   h1{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
@@ -185,8 +186,8 @@ h2{font-size:28px}
 @media (max-width:819px){
   section{padding:36px 20px}
   h2{font-size:22px}
-  #far{grid-template-columns:repeat(11,118px);gap:10px;height:540px;overflow-x:auto;overflow-y:hidden;margin:0 -20px;padding:0 20px 8px;scroll-snap-type:x proximity}
-  .top3{left:20px;right:auto;width:1398px;top:60px}
+  #far{grid-template-columns:repeat(11,118px);gap:10px;height:470px;overflow-x:auto;overflow-y:hidden;margin:0 -20px;padding:0 20px 8px;scroll-snap-type:x proximity}
+  .top3{left:20px;right:auto;width:1398px;top:4px;display:none}
   .walk{display:block}
   #hero,.walk .ped .refl svg{height:220px}
   .walk .ped{max-width:250px}
@@ -195,10 +196,10 @@ h2{font-size:28px}
   .ctl{justify-content:space-between}
   .vids{grid-template-columns:1fr;gap:26px}
 }
-</style></head><body><nav class="nav" aria-label="全部頁面"><a href="index.html"><span>總覽</span></a><a href="route.html"><span>晉級路線</span></a><a href="loreal.html"><span>萊雅要什麼</span></a><a href="works.html"><span>歷年作品</span></a><a href="taiwan.html" aria-current=page><span>台灣隊伍</span></a><a href="films.html"><span>影片拆解</span></a><a href="lessons.html"><span>參賽心得</span></a></nav><script>{const n=document.querySelector(".nav"),a=n.querySelector("[aria-current]");if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}</script>
+</style></head><body><nav class="nav" aria-label="全部頁面"><a href="index.html"><span><i class="nl">總覽</i><i class="ns" aria-hidden="true">總覽</i></span></a><a href="route.html"><span><i class="nl">晉級路線</i><i class="ns" aria-hidden="true">路線</i></span></a><a href="loreal.html"><span><i class="nl">萊雅要什麼</i><i class="ns" aria-hidden="true">萊雅</i></span></a><a href="works.html"><span><i class="nl">歷年作品</i><i class="ns" aria-hidden="true">作品</i></span></a><a href="taiwan.html" aria-current=page><span><i class="nl">台灣隊伍</i><i class="ns" aria-hidden="true">台灣</i></span></a><a href="films.html"><span><i class="nl">影片拆解</i><i class="ns" aria-hidden="true">影片</i></span></a><a href="lessons.html"><span><i class="nl">參賽心得</i><i class="ns" aria-hidden="true">心得</i></span></a></nav><script>{const n=document.querySelector(".nav"),a=n.querySelector("[aria-current]");if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}</script>
 <main id="room">
   <h1 class="sr">台灣隊伍</h1>
-  <section aria-labelledby="h1a"><h2 id="h1a">台灣隊最遠走到全球前十</h2><div id="far"></div><p class="rest">蓋著布是作品沒公開。虛線是隊員或校內文件的說法。2016、2018、2020 的冠軍沒有公開</p></section>
+  <section aria-labelledby="h1a"><h2 id="h1a">台灣隊最遠走到全球前十</h2><div id="far"></div></section>
   <section id="path" aria-labelledby="h2a"><h2 id="h2a" style="max-width:1120px;margin:auto">2022 台灣冠軍怎麼走過來</h2>
     <div class="walk"><div class="stand"><svg id="hero" viewBox="0 0 240 280" aria-hidden="true"><use/></svg><div class="ped"><div class="top"></div><div class="refl"><svg viewBox="0 0 240 280" aria-hidden="true"><use/></svg></div><div class="face"></div></div></div>
       <div><div class="say" aria-live="polite"></div><div class="dots"></div>
@@ -2415,7 +2416,7 @@ Stage.view=k=>workView(W[k]);
 
 const far=$('#far');
 far.innerHTML='<div class="top3">全球前三</div>'+FAR.map(([y,id,lv,maybe])=>`<button class="p${maybe?' maybe':''}" data-k="${id}" style="--ht:${lv===2?236:112}px" aria-haspopup="dialog" aria-label="${y} 年，${esc(W[id].work||W[id].team||W[id].school)}，${esc(W[id].one)}"><span class="art">${use(id)}</span><span class="ptop"></span><span class="pface"><b>${y}</b><span>${lv===2?'全球前十':'台灣冠軍'}</span><small>${esc(W[id].work||W[id].team||W[id].school)}</small></span></button>`).join('')+`<div class="p you" style="--ht:350px"><span class="art">${use('next')}</span><span class="pface"><b>2027</b><span>我們</span></span></div>`;
-if(far.scrollWidth>far.clientWidth){const b=far.querySelector('[data-k=washer]');far.scrollLeft=b.offsetLeft+b.offsetWidth-far.clientWidth+16}
+if(far.scrollWidth>far.clientWidth){const b=far.querySelector('[data-k=uglyveg]');far.scrollLeft=b.offsetLeft-9}
 const list=FAR.map(f=>f[1]);
 const find=k=>far.querySelector(`[data-k="${k}"] .art svg`);
 far.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)Stage.open(b.dataset.k,find,list)});

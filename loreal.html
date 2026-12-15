@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="Brandstorm 2027｜我們的賽前功課"><meta property="og:description" content="要過幾關、萊雅要什麼、別人做過什麼。2/28 前交件。"><meta property="og:image" content="https://b09901017.github.io/brandstorm-2027-team-notes/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://b09901017.github.io/brandstorm-2027-team-notes/loreal.html"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><title>萊雅要什麼</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap"><style>/* 五頁共用：顏色、字、導覽。規格在 ../../DESIGN.md */
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="Brandstorm 2027｜賽前功課"><meta property="og:description" content="要過幾關、萊雅要什麼、別人做過什麼。2/28 前交件。"><meta property="og:image" content="https://b09901017.github.io/brandstorm-2027-team-notes/cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://b09901017.github.io/brandstorm-2027-team-notes/loreal.html"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><title>萊雅要什麼</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap"><style>/* 五頁共用：顏色、字、導覽。規格在 ../../DESIGN.md */
 :root{
   color-scheme:light;
   --wall:#FBFCFC; --ink:#22313A; --soft:#5A6A73; --line:#C9D2D6; --teal:#1B666D; --wash:#EAF0F1;
@@ -24,7 +24,8 @@ svg{display:block}
 .nav a span{padding:6px 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;transition:background-size .28s var(--out)}
 .nav a[aria-current]{color:var(--ink);font-weight:500}
 .nav a[aria-current] span{background-size:100% 2px}
-h1{font-size:28px;font-weight:500;line-height:1.3}
+.nav i{font-style:normal}.nav .ns{display:none}
+h1{font-size:28px;font-weight:500;line-height:1.3;text-wrap:balance}
 h2{font-weight:500;line-height:1.3;text-wrap:balance}
 
 .film{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px 0 18px;border-radius:6px;background:var(--ink);color:#fff;text-decoration:none;transition:transform .15s,background-color .15s}
@@ -33,9 +34,9 @@ h2{font-weight:500;line-height:1.3;text-wrap:balance}
 @media (hover:hover){.nav a:hover{color:var(--ink)}.film:hover{background:var(--teal)}}
 @media (max-width:719px){
   :root{--pad:20px;--nav:52px}
-  .nav{justify-content:space-between;gap:0;padding:0 8px}
-  .nav a{padding:0 6px;font-size:14px}
-  .nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.nav a{flex:none}.nav a[aria-current]{scroll-margin-inline:80px}
+  .nav{justify-content:space-between;gap:0;padding:0 6px;overflow-x:auto;scrollbar-width:none}
+  .nav a{flex:1;justify-content:center;padding:0 2px;font-size:15px}
+  .nav .nl{display:none}.nav .ns{display:inline}
   h1{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
@@ -310,16 +311,17 @@ dd{margin:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:1100px) and (min-width:720px){.top{flex-direction:column;gap:14px}.key{margin-top:0}}
-@media (max-width:719px){.open{padding:26px var(--pad) 0}.open h1{font-size:26px}.ans{font-size:17px;margin-top:10px}.ans .guess{margin-left:6px}.how{margin-top:20px;font-size:15px}
-.five{grid-template-columns:1fr 1fr;gap:8px}.five a{min-height:48px;padding:0 12px;font-size:16px;gap:9px}.five a:last-child{grid-column:1/-1}.key{margin-top:4px}.q{font-size:15px}.so{font-size:16px}}
+@media (max-width:719px){.open{padding:26px var(--pad) 0}.open h1{font-size:26px}.ans{font-size:16px;margin-top:10px}.ans .guess{margin-left:6px}.how{display:none}
+.five{grid-template-columns:repeat(5,1fr);gap:6px;margin-top:20px}.five a{flex-direction:column;justify-content:flex-start;gap:6px;min-height:76px;padding:10px 2px 8px;font-size:13px;line-height:1.3;text-align:center;font-weight:500;text-wrap:balance}
+.key{margin-top:8px;font-size:13px;gap:6px 14px}.key li{gap:6px}.q{font-size:14px;margin-bottom:4px;gap:8px}.q b{width:22px;height:22px;font-size:12px}.so{font-size:15px;margin-top:6px}.so b{font-size:12px;line-height:22px;padding:0 7px;margin-right:8px}}
 #a4 .hd h2{margin-bottom:0}@media (max-width:719px){#a4 .run{margin-top:56px}.ans{max-width:none}}
-</style></head><body><nav class="nav" aria-label="全部頁面"><a href="index.html"><span>總覽</span></a><a href="route.html"><span>晉級路線</span></a><a href="loreal.html" aria-current=page><span>萊雅要什麼</span></a><a href="works.html"><span>歷年作品</span></a><a href="taiwan.html"><span>台灣隊伍</span></a><a href="films.html"><span>影片拆解</span></a><a href="lessons.html"><span>參賽心得</span></a></nav><script>{const n=document.querySelector(".nav"),a=n.querySelector("[aria-current]");if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}</script><main>
-<header class="open"><h1>萊雅想要什麼樣的點子？</h1><p class="ans">用得上理膚寶水這類皮膚科品牌，幫到在藥局或做醫美的人，出錯時講得出誰負責。<span class="guess">我們的解讀</span></p><p class="how">怎麼得出來的？往下看五件事</p><nav class="five" aria-label="這頁的五件事"><a href="#a1"><b>1</b>誰最會賺</a><a href="#a2"><b>2</b>哪一步沒人接</a><a href="#a3"><b>3</b>錢花去哪</a><a href="#a4"><b>4</b>環保差多少</a><a href="#a5"><b>5</b>會問什麼</a></nav></header>
-<section class="act" id="a1"><div class="top"><div class="hd"><p class="q"><b>1</b>萊雅有四個部門，誰最會賺？</p><h2>皮膚科：每賣 100 元，賺 28 元</h2><p class="so"><b>對我們</b>今年就是這個部門出題。點子要接得上理膚寶水、CeraVe、修麗可</p></div><ul class="key" id="key"></ul></div><div class="shelf bottles" id="bottles"></div></section>
-<section class="act" id="a2"><div class="top"><div class="hd"><p class="q"><b>2</b>一個人照顧皮膚，會走過哪些站？</p><h2>每一步都有產品，做完卻常沒人帶去下一步</h2><p class="so"><b>對我們</b>三條裂縫，是我們找題目的起點。點開看證據有多強</p></div><ul class="key" id="who"></ul></div><div class="shelf trip" id="trip"></div></section>
-<section class="act" id="a3"><div class="top"><div class="hd"><p class="q"><b>3</b>萊雅近年把錢花去哪？</p><h2>買公司花最多錢的，是醫美</h2><p class="so"><b>對我們</b>今年題目也新加了「醫美前後」，跟花錢的方向一致</p></div><ul class="key"><li><svg width="26" height="20" viewBox="0 0 26 20"><path d="M2 12H9V19H2ZM13 4H24V19H13Z" fill="#8aa0a8"/></svg>價錢</li><li><svg width="17" height="20" viewBox="0 0 17 20"><path d="M1.500 5H15.500V19H1.500Z" fill="none" stroke="#5A6A73" stroke-width="1.600" stroke-dasharray="3.500 2.500"/></svg>未列金額</li><li><i class="dot" style="background:#2c7a80"></i>皮膚</li></ul></div><div class="buy" id="buy"></div></section>
-<section class="act" id="a4"><div class="top"><div class="hd"><p class="q"><b>4</b>答應要做的環保，做到哪了？</p><h2>2030 年的七項目標：一項達標，一項倒退</h2><p class="so"><b>對我們</b>作品 25 分裡有 5 分看永續。包裝是我們比較碰得到的</p></div></div><ul class="run" id="run"></ul></section>
-<section class="act" id="a5"><div class="top"><div class="hd"><p class="q"><b>5</b>評審會怎麼考我們？</p><h2>先想好這七題<span class="guess">推測</span></h2><p class="so"><b>對我們</b>點一張，看可以怎麼回答</p></div></div><div class="fan" id="fan"></div></section>
+</style></head><body><nav class="nav" aria-label="全部頁面"><a href="index.html"><span><i class="nl">總覽</i><i class="ns" aria-hidden="true">總覽</i></span></a><a href="route.html"><span><i class="nl">晉級路線</i><i class="ns" aria-hidden="true">路線</i></span></a><a href="loreal.html" aria-current=page><span><i class="nl">萊雅要什麼</i><i class="ns" aria-hidden="true">萊雅</i></span></a><a href="works.html"><span><i class="nl">歷年作品</i><i class="ns" aria-hidden="true">作品</i></span></a><a href="taiwan.html"><span><i class="nl">台灣隊伍</i><i class="ns" aria-hidden="true">台灣</i></span></a><a href="films.html"><span><i class="nl">影片拆解</i><i class="ns" aria-hidden="true">影片</i></span></a><a href="lessons.html"><span><i class="nl">參賽心得</i><i class="ns" aria-hidden="true">心得</i></span></a></nav><script>{const n=document.querySelector(".nav"),a=n.querySelector("[aria-current]");if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}</script><main>
+<header class="open"><h1>萊雅想要什麼樣的點子？</h1><p class="ans">用得上理膚寶水這類皮膚科品牌，幫到在藥局或做醫美的人，出錯時講得出誰負責。<span class="guess">我們的解讀</span></p><nav class="five" aria-label="這頁的五件事"><a href="#a1"><b>1</b>誰最會賺</a><a href="#a2"><b>2</b>哪一步沒人接</a><a href="#a3"><b>3</b>錢花去哪</a><a href="#a4"><b>4</b>環保差多少</a><a href="#a5"><b>5</b>會問什麼</a></nav></header>
+<section class="act" id="a1"><div class="top"><div class="hd"><h2>皮膚科：每賣 100 元，賺 28 元</h2></div><ul class="key" id="key"></ul></div><div class="shelf bottles" id="bottles"></div></section>
+<section class="act" id="a2"><div class="top"><div class="hd"><h2>每一步都有產品，做完卻常沒人帶去下一步</h2></div><ul class="key" id="who"></ul></div><div class="shelf trip" id="trip"></div></section>
+<section class="act" id="a3"><div class="top"><div class="hd"><h2>買公司花最多錢的，是醫美</h2></div><ul class="key"><li><svg width="26" height="20" viewBox="0 0 26 20"><path d="M2 12H9V19H2ZM13 4H24V19H13Z" fill="#8aa0a8"/></svg>價錢</li><li><svg width="17" height="20" viewBox="0 0 17 20"><path d="M1.500 5H15.500V19H1.500Z" fill="none" stroke="#5A6A73" stroke-width="1.600" stroke-dasharray="3.500 2.500"/></svg>未列金額</li><li><i class="dot" style="background:#2c7a80"></i>皮膚</li></ul></div><div class="buy" id="buy"></div></section>
+<section class="act" id="a4"><div class="top"><div class="hd"><h2>2030 年的七項目標：一項達標，一項倒退</h2></div></div><ul class="run" id="run"></ul></section>
+<section class="act" id="a5"><div class="top"><div class="hd"><h2>先想好這七題<span class="guess">推測</span></h2></div></div><div class="fan" id="fan"></div></section>
 </main>
 <dialog id="dlg" aria-labelledby="dt"></dialog><div class="tip" id="tip" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
@@ -1337,10 +1339,10 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches, phoneW=matchM
 const bottle=D.div.map(bigBottle);
 $('key').innerHTML=[
  ['1–9 月占營收',`<svg width="18" height="24" viewBox="0 0 18 24"><rect x="1" y="1" width="16" height="22" rx="4" fill="#fff" stroke="#9fb6b8" stroke-width="1.300"/><path d="M2 12H16V19Q16 22 13 22H5Q2 22 2 19Z" fill="#5a9a98"/></svg>`],
- ['上半年利益率',`<svg width="42" height="14" viewBox="0 0 42 14">${[21,24.500,28.400].map((m,i)=>`<circle cx="${7+i*14}" cy="7" r="6.500" fill="${liquid(m)}"/>`).join('')}</svg>`],
+ ['每 100 元賺幾元',`<svg width="42" height="14" viewBox="0 0 42 14">${[21,24.500,28.400].map((m,i)=>`<circle cx="${7+i*14}" cy="7" r="6.500" fill="${liquid(m)}"/>`).join('')}</svg>`],
  ['1–9 月成長',`<svg width="26" height="20" viewBox="0 0 26 20"><circle cx="7" cy="13" r="5.500" fill="#d9eeec" stroke="#6fa5a5" stroke-width="1.200"/><circle cx="18" cy="8" r="4" fill="#d9eeec" stroke="#6fa5a5" stroke-width="1.200"/><circle cx="20" cy="17" r="2.300" fill="#d9eeec" stroke="#6fa5a5" stroke-width="1.200"/></svg>`]
 ].map(([t,s])=>`<li>${s}${t}</li>`).join('');
-$('bottles').innerHTML=D.div.map((d,i)=>`<button class="unit" data-k="div" data-i="${i}" aria-label="${d.name}：占營收 ${d.share}%，上半年營業利益率 ${d.margin}%，成長 ${d.grow}%"><span class="glass"><b style="top:${LV(d.share)/400*100-1.5}%"><small style="display:block;font-size:13px;font-weight:400;line-height:18px;color:var(--soft)">占營收</small>${d.share}%</b>${svg(200,400,bottle[i])}</span><span class="rail"><strong>${d.name}</strong><span><i class="dot" style="background:${liquid(d.margin)}"></i>利益率 ${d.margin}%</span></span></button>`).join('');
+$('bottles').innerHTML=D.div.map((d,i)=>`<button class="unit" data-k="div" data-i="${i}" aria-label="${d.name}：占營收 ${d.share}%，上半年營業利益率 ${d.margin}%，成長 ${d.grow}%"><span class="glass"><b style="top:${LV(d.share)/400*100-1.5}%"><small style="display:block;font-size:13px;font-weight:400;line-height:18px;color:var(--soft)">占營收</small>${d.share}%</b>${svg(200,400,bottle[i])}</span><span class="rail"><strong>${d.name}</strong><span><i class="dot" style="background:${liquid(d.margin)}"></i>賺 ${d.margin}元</span></span></button>`).join('');
 /* ── 二 ── */
 const KIND=['萊雅','歷屆作品','別家'];
 $('who').innerHTML=[
